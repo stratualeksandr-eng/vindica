@@ -2,5 +2,7 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('__VINDICA_DESKTOP', {
   show: () => ipcRenderer.send('vindica:show'),
+  /* «Книги»: the books lying in the folder «Загрузки», and one of them read when chosen */
+  books: { list: () => ipcRenderer.invoke('vindica:books:list'), read: (name) => ipcRenderer.invoke('vindica:books:read', name) },
   platform: process.platform
 });

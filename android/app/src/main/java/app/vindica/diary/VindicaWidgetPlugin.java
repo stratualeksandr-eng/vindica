@@ -2,6 +2,16 @@ package app.vindica.diary;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.net.Uri;
+import android.provider.OpenableColumns;
+import android.util.Base64;
+import android.view.WindowManager;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -190,6 +200,69 @@ public class VindicaWidgetPlugin extends Plugin {
             }
             call.resolve(r);
         });
+    }
+
+    /* «Книги»: the files opened «with» the app or shared to it, read now while the app may still read them */
+    private static final long BOOK_MAX = 60L * 1048576;
+
+    @PluginMethod
+    public void takeBooks(PluginCall call) {
+        final List<Uri> list;
+        synchronized (MainActivity.BOOKS) {
+            list = new ArrayList<>(MainActivity.BOOKS);
+            MainActivity.BOOKS.clear();
+        }
+        final Context ctx = getContext();
+        new Thread(() -> {
+            JSArray arr = new JSArray();
+            long total = 0;
+            for (Uri u : list) {
+                try {
+                    String name = "book";
+                    long size = -1;
+                    try (Cursor c = ctx.getContentResolver().query(u, new String[]{OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE}, null, null, null)) {
+                        if (c != null && c.moveToFirst()) {
+                            int i = c.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                            if (i >= 0 && !c.isNull(i)) name = c.getString(i);
+                            int j = c.getColumnIndex(OpenableColumns.SIZE);
+                            if (j >= 0 && !c.isNull(j)) size = c.getLong(j);
+                        }
+                    } catch (Exception e) { /* the name stays plain */ }
+                    if (size > BOOK_MAX) continue;
+                    ByteArrayOutputStream out = new ByteArrayOutputStream();
+                    try (InputStream in = ctx.getContentResolver().openInputStream(u)) {
+                        if (in == null) continue;
+                        byte[] buf = new byte[65536];
+                        int n;
+                        while ((n = in.read(buf)) > 0) {
+                            out.write(buf, 0, n);
+                            if (out.size() > BOOK_MAX) break;
+                        }
+                    }
+                    if (out.size() == 0 || out.size() > BOOK_MAX) continue;
+                    total += out.size();
+                    if (total > 2 * BOOK_MAX) break;
+                    JSObject x = new JSObject();
+                    x.put("name", name);
+                    x.put("data", Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP));
+                    arr.put(x);
+                } catch (Exception e) { /* a file that cannot be read is left out */ }
+            }
+            JSObject r = new JSObject();
+            r.put("books", arr);
+            call.resolve(r);
+        }).start();
+    }
+
+    /* the screen stays on while a book is open or read aloud */
+    @PluginMethod
+    public void keepScreen(PluginCall call) {
+        final boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        getActivity().runOnUiThread(() -> {
+            if (on) getActivity().getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            else getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        });
+        call.resolve();
     }
 
     @PluginMethod

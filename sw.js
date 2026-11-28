@@ -1,5 +1,5 @@
-/* «Верни себя себе»: работа без сети. Сборка 1e183601231f */
-const V = 'vindica-1e183601231f';
+/* «Верни себя себе»: работа без сети. Сборка 22cb0aeec3b8 */
+const V = 'vindica-22cb0aeec3b8';
 const CORE = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "maskable-512.png", "sc-idea.png", "sc-idea-mask.png", "sc-morning.png", "sc-evening.png", "sc-voice.png"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -12,7 +12,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   if (new URL(r.url).origin !== self.location.origin) return; /* погода идёт в сеть как есть */
   if (r.mode === 'navigate') { e.respondWith(caches.open(V).then(c => c.match('index.html')).then(m => m || fetch(r))); return; }
-  e.respondWith(caches.open(V).then(c => c.match(r, { ignoreSearch: true })).then(m => m || fetch(r)));
+  e.respondWith(caches.open(V).then(c => c.match(r, { ignoreSearch: true }).then(m => m || fetch(r).then(x => { if (x.ok && /\/lib\//.test(r.url)) c.put(r, x.clone()); return x; }))));
 });
 /* напоминание из «Плана»: нажатие открывает приложение на этом дне */
 self.addEventListener('notificationclick', e => {

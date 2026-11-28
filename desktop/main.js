@@ -117,6 +117,32 @@ app.whenReady().then(() => {
 });
 
 ipcMain.on('vindica:show', () => show());
+// «Книги»: only the folder «Загрузки», only files that can be books, only by their own name there
+const BOOKX = /\.(epub|fb2|fbz|txt|pdf|docx|htm|html)$|\.fb2\.zip$/i, BOOKMAX = 60 * 1048576;
+// the system's own «Загрузки»; where it is not set up, the usual folder in the home one
+const dlDir = () => {
+  let d = ''; try { d = app.getPath('downloads'); } catch (e) {}
+  const h = require('os').homedir();
+  if (!d || path.resolve(d) === path.resolve(h)) for (const n of ['Downloads', 'Загрузки', 'Descărcări', 'Download']) { const p = path.join(h, n); if (fs.existsSync(p)) return p; }
+  return d || path.join(h, 'Downloads');
+};
+ipcMain.handle('vindica:books:list', () => {
+  const dir = dlDir(), out = [];
+  try {
+    for (const n of fs.readdirSync(dir)) {
+      if (!BOOKX.test(n)) continue;
+      try { const st = fs.statSync(path.join(dir, n)); if (st.isFile() && st.size > 0 && st.size <= BOOKMAX) out.push({ name: n, size: st.size, at: st.mtimeMs }); } catch (e) {}
+    }
+  } catch (e) {}
+  return out.sort((a, b) => b.at - a.at).slice(0, 100);
+});
+ipcMain.handle('vindica:books:read', (e, name) => {
+  const dir = dlDir(), n = path.basename(String(name || ''));
+  if (!n || !BOOKX.test(n)) throw new Error('not a book');
+  const f = path.join(dir, n), st = fs.statSync(f);
+  if (!st.isFile() || st.size > BOOKMAX) throw new Error('too large');
+  return new Uint8Array(fs.readFileSync(f));
+});
 app.on('before-quit', () => { quitting = true; });
 app.on('activate', () => show());
 app.on('window-all-closed', () => { /* stays in the tray */ });

@@ -1,11 +1,17 @@
 package app.vindica.diary;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    /* «Книги»: files opened «with» the app or shared to it, waiting for the page to take them */
+    static final List<Uri> BOOKS = new ArrayList<>();
     private boolean restoring;
     private boolean ready;
 
@@ -16,7 +22,10 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(VindicaWidgetPlugin.class);
         super.onCreate(savedInstanceState);
         /* opened by a widget from cold: the page picks the request up once its data is in */
-        if (!restoring) keepOpen(getIntent());
+        if (!restoring) {
+            keepOpen(getIntent());
+            keepBook(getIntent());
+        }
         restoring = false;
         ready = true;
     }
@@ -24,9 +33,37 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (restoring || !keepOpen(intent)) return;
+        if (restoring) return;
         /* the app was already running: tell the page right away */
+        if (keepBook(intent) && ready && getBridge() != null) getBridge().triggerWindowJSEvent("vindicabook");
+        if (!keepOpen(intent)) return;
         if (ready && getBridge() != null) getBridge().triggerWindowJSEvent("vindicawidget");
+    }
+
+    /* a book opened «with» the app from the downloads, or shared to it: kept until the page asks for it */
+    @SuppressWarnings("deprecation")
+    private boolean keepBook(Intent intent) {
+        if (intent == null) return false;
+        String a = intent.getAction();
+        List<Uri> got = new ArrayList<>();
+        if (Intent.ACTION_VIEW.equals(a)) {
+            Uri u = intent.getData();
+            if (u != null && "content".equals(u.getScheme())) got.add(u);
+        } else if (Intent.ACTION_SEND.equals(a)) {
+            Uri u = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+            if (u != null) got.add(u);
+        } else if (Intent.ACTION_SEND_MULTIPLE.equals(a)) {
+            ArrayList<Uri> us = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
+            if (us != null) got.addAll(us);
+        }
+        if (got.isEmpty()) return false;
+        synchronized (BOOKS) {
+            BOOKS.addAll(got);
+        }
+        intent.setAction(Intent.ACTION_MAIN);
+        intent.setData(null);
+        intent.removeExtra(Intent.EXTRA_STREAM);
+        return true;
     }
 
     /* a widget asked to open the shopping list («shop»), to add to it («add») or «Сегодня» («today»): the page picks it up when it is ready */
