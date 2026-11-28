@@ -111,11 +111,17 @@ final class HeroPlace {
         return tz == 2 || tz == 3;
     }
 
-    /* the place the sky stands over: the phone's own, else Brașov on a Romanian clock, else none */
+    /* the place the sky stands over: the phone's own, else Brașov on a Romanian clock for those who used the app
+       before the first-start setup (the page says so with «bv»), else none: a newcomer's sky waits for their own town */
     static double[] where(Context ctx) {
         Place p = load(ctx);
         if (p != null) return new double[]{p.lat, p.lon};
-        return roClock() ? new double[]{45.65, 25.6} : null;
+        return roClock() && brasov(ctx) ? new double[]{45.65, 25.6} : null;
+    }
+
+    private static boolean brasov(Context ctx) {
+        HeroData d = HeroData.load(ctx);
+        return d.has() && d.o.optInt("bv", 1) == 1;
     }
 
     static double km(double a, double b, double c, double d) {
