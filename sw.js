@@ -1,5 +1,5 @@
-/* «Верни себя себе»: работа без сети. Сборка 9285358f57b7 */
-const V = 'vindica-9285358f57b7';
+/* «Верни себя себе»: работа без сети. Сборка 22ac31204cb7 */
+const V = 'vindica-22ac31204cb7';
 const CORE = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "maskable-512.png", "sc-idea.png", "sc-idea-mask.png", "sc-morning.png", "sc-evening.png", "sc-voice.png"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
