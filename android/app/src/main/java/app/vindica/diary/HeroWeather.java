@@ -125,6 +125,31 @@ final class HeroWeather {
         return phrase(n.code, lang) + ", " + (t > 0 ? "+" : t < 0 ? "−" : "") + Math.abs(t) + "°";
     }
 
+    /* rain or snow now, by the WMO code: {kind, how hard}; kind 0 nothing, 1 rain, 2 snow, 3 both (sleet, freezing
+       drizzle and rain), how hard 1 to 3. Shown only while the answer is under an hour and a half old and for here */
+    static int[] precip(int c) {
+        if (c >= 51 && c <= 55) return new int[]{1, c == 55 ? 2 : 1};
+        if (c == 56 || c == 57) return new int[]{3, 1};
+        if (c == 61) return new int[]{1, 1};
+        if (c == 63) return new int[]{1, 2};
+        if (c == 65) return new int[]{1, 3};
+        if (c == 66 || c == 67) return new int[]{3, c == 66 ? 1 : 2};
+        if (c == 71 || c == 77) return new int[]{2, 1};
+        if (c == 73) return new int[]{2, 2};
+        if (c == 75) return new int[]{2, 3};
+        if (c >= 80 && c <= 82) return new int[]{1, c - 79};
+        if (c == 85) return new int[]{2, 2};
+        if (c == 86) return new int[]{2, 3};
+        if (c >= 95) return new int[]{1, 3};
+        return new int[]{0, 0};
+    }
+
+    static int[] precipNow(Context ctx, long now) {
+        Now n = get(ctx);
+        if (n == null || now - n.at > 90 * 60000L || !here(ctx, n)) return new int[]{0, 0};
+        return precip(n.code);
+    }
+
     static double cover(Context ctx, long now) {
         Now n = get(ctx);
         return n == null || now - n.at > OLD || !here(ctx, n) ? 0 : n.cover;

@@ -298,6 +298,13 @@ final class SkyScene {
         boolean wide = "ro".equals(lang) || "en".equals(lang);
         HeroMath.Ink k = ink;
         sky(ctx, c, w, h, now, z, cover);
+        /* rain or snow while it falls here: another scatter each minute */
+        int[] pr = HeroWeather.precipNow(ctx, now);
+        if (pr[0] > 0) {
+            Bitmap px = HeroDraw.precip(w, h, pr[0], pr[1], dark, now / 60000, ctx.getResources().getDisplayMetrics().density);
+            c.drawBitmap(px, null, new RectF(0, 0, w, h), new Paint(Paint.FILTER_BITMAP_FLAG));
+            px.recycle();
+        }
 
         /* the date and the day of life */
         float y = Math.max(44 * u, h * .045f);

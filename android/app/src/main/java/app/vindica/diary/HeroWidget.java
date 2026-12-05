@@ -126,6 +126,9 @@ public class HeroWidget extends AppWidgetProvider {
             cancel(app);
             return;
         }
+        /* the weather where the phone is, asked anew when the last answer is older than half an hour; when it comes,
+           the widgets are drawn again with it */
+        HeroWeather.refresh(app, false, () -> renderAll(app));
         Frame f = new Frame(app, System.currentTimeMillis());
         boolean quick = false;
         for (int id : big) {
@@ -177,6 +180,15 @@ public class HeroWidget extends AppWidgetProvider {
             v.setViewPadding(R.id.hero_moon_box, Math.max(0, x), Math.max(0, y), 0, 0);
         } else {
             v.setViewVisibility(R.id.hero_moon, View.GONE);
+        }
+
+        /* rain or snow over the sky while it falls where the phone is; another scatter each minute */
+        int[] pr = HeroWeather.precipNow(ctx, f.now);
+        if (pr[0] > 0) {
+            v.setViewVisibility(R.id.hero_wx, View.VISIBLE);
+            v.setImageViewBitmap(R.id.hero_wx, HeroDraw.precip(wPx, hPx, pr[0], pr[1], f.dark, f.now / MIN * 31 + id, dn));
+        } else {
+            v.setViewVisibility(R.id.hero_wx, View.GONE);
         }
 
         /* the sundial */
@@ -349,11 +361,15 @@ public class HeroWidget extends AppWidgetProvider {
         v.setImageViewBitmap(R.id.hero_hello, HeroDraw.helloCached(ctx, l1, l2, dp(roomDp, dn), sizeDp * dn, k.ink));
         v.setContentDescription(R.id.hero_hello, (l1 + " " + l2).trim());
 
-        /* the hour: the night watch, or the sun's own time by day */
+        /* the hour: the night watch, or the sun's own time by day; then the town and its weather, as the page has them */
         JSONArray hour = d.cur("hour", f.now);
-        if (hour != null) {
+        String ht = hour != null ? HeroData.at(hour, 1).replace("{S}", HeroMath.fmtM(f.sp.tst)) : "";
+        String wx = HeroWeather.text(ctx, lg, f.now), town = HeroPlace.name(ctx, lg);
+        String wl = wx.isEmpty() ? town : town.isEmpty() ? wx : town + ": " + low1(wx);
+        if (!wl.isEmpty()) ht = (ht.isEmpty() ? "" : ht + " ") + wl + ".";
+        if (!ht.isEmpty()) {
             v.setViewVisibility(R.id.hero_hour, View.VISIBLE);
-            v.setTextViewText(R.id.hero_hour, HeroData.at(hour, 1).replace("{S}", HeroMath.fmtM(f.sp.tst)));
+            v.setTextViewText(R.id.hero_hour, ht);
             v.setTextColor(R.id.hero_hour, k.mut);
         } else {
             v.setViewVisibility(R.id.hero_hour, View.GONE);
@@ -390,6 +406,10 @@ public class HeroWidget extends AppWidgetProvider {
             v.setTextColor(R.id.hero_astro, k.ink);
             v.setInt(R.id.hero_astro, "setMaxLines", lines);
         }
+    }
+
+    private static String low1(String s) {
+        return s.isEmpty() ? s : s.substring(0, 1).toLowerCase(Locale.ROOT) + s.substring(1);
     }
 
     /* the date when the page has not said it yet: «Суббота, 28 ноября», «Sâmbătă, 28 noiembrie», «Saturday, 28 November» */

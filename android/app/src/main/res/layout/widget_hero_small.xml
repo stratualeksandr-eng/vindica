@@ -21,6 +21,15 @@
         android:scaleType="centerCrop"
         android:src="@drawable/hero_stars" />
 
+    <!-- rain or snow while it falls where the phone is -->
+    <ImageView
+        android:id="@+id/hero_wx"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:visibility="gone" />
+
     <FrameLayout
         android:id="@+id/hero_moon_box"
         android:layout_width="match_parent"

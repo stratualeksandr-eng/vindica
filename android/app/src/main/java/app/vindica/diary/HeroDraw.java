@@ -59,6 +59,46 @@ final class HeroDraw {
         return b;
     }
 
+    /* rain or snow over the sky, at half the size it is shown: drops slanting a little, flakes of several sizes with a faint
+       grey edge on a light sky. The seed changes every minute, so between looks the flakes have moved.
+       kind 1 rain, 2 snow, 3 both; lvl 1 light to 3 heavy; as many as the page has on a phone screen of that size */
+    static Bitmap precip(int wPx, int hPx, int kind, int lvl, boolean dark, long seed, float density) {
+        int w = Math.max(8, wPx / 2), h = Math.max(8, hPx / 2);
+        float s = Math.max(.5f, density / 2f);
+        Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(b);
+        java.util.Random r = new java.util.Random(seed);
+        double area = Math.max(.3, Math.min(4, (w / s) * (h / s) / (390.0 * 844.0)));
+        double mult = lvl <= 1 ? .6 : lvl == 2 ? 1 : 1.7;
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        if (kind == 1 || kind == 3) {
+            int n = (int) Math.round(80 * mult * area * (kind == 3 ? .5 : 1));
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeCap(Paint.Cap.ROUND);
+            p.setStrokeWidth(Math.max(1f, 1.1f * s));
+            p.setColor(dark ? HeroMath.alpha(HeroMath.hex("#D6E2F2"), .55) : HeroMath.alpha(HeroMath.hex("#405068"), .42));
+            for (int i = 0; i < n; i++) {
+                float x = r.nextFloat() * (w + 20 * s), y = r.nextFloat() * h, l = (9 + r.nextFloat() * 13) * s;
+                c.drawLine(x, y, x + l * .18f, y - l, p);
+            }
+        }
+        if (kind == 2 || kind == 3) {
+            int n = (int) Math.round(75 * mult * area * (kind == 3 ? .5 : 1));
+            p.setStyle(Paint.Style.FILL);
+            int rim = HeroMath.alpha(HeroMath.hex("#485468"), .2);
+            for (int i = 0; i < n; i++) {
+                float z = r.nextFloat(), x = r.nextFloat() * w, y = r.nextFloat() * h, rr = (1.3f + z * 2.4f) * s;
+                if (!dark) {
+                    p.setColor(rim);
+                    c.drawCircle(x, y, rr + .9f * s, p);
+                }
+                p.setColor(HeroMath.alpha(0xFFFFFFFF, .72 + z * .28));
+                c.drawCircle(x, y, rr, p);
+            }
+        }
+        return b;
+    }
+
     /* the moon in its phase: lit on the right while it waxes; a soft halo at night */
     static Bitmap moon(int px, double phase, boolean dark) {
         Bitmap b = Bitmap.createBitmap(Math.max(4, px), Math.max(4, px), Bitmap.Config.ARGB_8888);
