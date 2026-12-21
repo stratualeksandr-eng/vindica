@@ -154,7 +154,7 @@ final class SkyScene {
         String lang = d.str("lang", Locale.getDefault().getLanguage());
         String wx = HeroWeather.text(ctx, lang, now);
         double cover = HeroWeather.cover(ctx, now);
-        String key = w + "x" + h + "|" + (now / 60000) + "|" + dark + "|" + day + "|" + flipped + "|" + unit + "|" + System.identityHashCode(d) + "|" + wx + "|" + cover + "|" + HeroPlace.key(ctx);
+        String key = w + "x" + h + "|" + (now / 60000) + "|" + dark + "|" + day + "|" + flipped + "|" + unit + "|" + System.identityHashCode(d) + "|" + wx + "|" + cover + "|" + HeroPlace.key(ctx) + "|" + HeroArms.key(ctx);
         if (base == null || base.getWidth() != w || base.getHeight() != h) {
             base = Bitmap.createBitmap(Math.max(1, w), Math.max(1, h), Bitmap.Config.ARGB_8888);
             baseKey = "";
@@ -168,8 +168,18 @@ final class SkyScene {
         paintLive(c, now, d);
     }
 
-    /* the sky: its colours by the sun's altitude, greyer under cloud, the stars by night, the sun's glow, the moon */
+    /* the sky: its colours by the sun's altitude, greyer under cloud, the stars by night, the sun's glow, the moon;
+       where the town's arms on the country's flag are found (HeroArms), they instead, with no town under them */
     private void sky(Context ctx, Canvas c, int w, int h, long now, TimeZone z, double cover) {
+        double alt0 = HeroMath.sunAlt(HeroMath.sunPos(now, z));
+        if (HeroArms.draw(ctx, c, w, h, dark, HeroMath.cl((-.833 - alt0) / 8, 0, 1))) {
+            landCity = null;
+            landBase = mzTopOf(h);
+            landK = Math.min(w / 940f, h * .24f / 432f);
+            landC2 = dark ? HeroMath.hex("#2A2420") : HeroMath.hex("#F8F5EF");
+            landNight = HeroMath.cl((-3 - alt0) / 5, 0, 1);
+            return;
+        }
         HeroMath.Sky k = HeroMath.sky(now, z, dark);
         int[] col = k.c.clone();
         double st = k.stars, cv = HeroMath.cl(cover, 0, 1);

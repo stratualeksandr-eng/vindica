@@ -1,0 +1,49 @@
+# Проверяет фон «герб города на флаге страны» на настоящих сервисах (OpenStreetMap, Wikidata, Wikimedia Commons):
+# что находят обои (ArmsFind.java) и что показывает страница в Chrome для нескольких мест.
+# Снимки и найденное — в ветке gerb-check. Запуск: загрузка в ветку gerb-dev или кнопка «Run workflow».
+name: Проверка гербов
+
+on:
+  push:
+    branches: [gerb-dev]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    name: Гербы и флаги
+    runs-on: ubuntu-latest
+    env:
+      PLACES: Брашов=45.65,25.61 Бузэу=45.15,26.82 Бухарест=44.43,26.10 Кишинёв=47.01,28.86 Ао_Нанг=8.03,98.82 Бангкок=13.75,100.50
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Обои (Java)
+        run: |
+          mkdir -p results jb
+          curl -sSfL -o jb/json.jar https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
+          javac -nowarn -cp jb/json.jar -d jb android/app/src/main/java/app/vindica/diary/ArmsFind.java scripts/ArmsCheck.java
+          java -Djava.awt.headless=true -cp jb/json.jar:jb app.vindica.diary.ArmsCheck results/java.json $PLACES
+      - name: Страница (Chrome)
+        run: |
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm init -y >/dev/null && npm i --silent playwright-core@1)
+          (python3 -m http.server 8080 >/dev/null 2>&1 &)
+          sleep 1
+          NODE_PATH=/tmp/pw/node_modules node scripts/gb-check.js http://127.0.0.1:8080/index.html results $PLACES
+      - name: Результаты в ветку gerb-check
+        if: always()
+        run: |
+          cd results
+          git init -q
+          git checkout -q -b gerb-check
+          git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "Проверка ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gerb-check
