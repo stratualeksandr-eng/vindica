@@ -458,7 +458,7 @@ final class SkyScene {
         rLife.setEmpty();
         if (lv != null) {
             float y0 = y;
-            lv.draw(c, w / 2f, x0, y, unit);
+            lv.draw(c, w / 2f, x0, y, unit, now, d.o.optJSONObject("tn"), d.o.optString("lang", lang));
             y += lv.h + gap;
             rLife.set(x0, y0 - 6 * u, x1, y - gap + 6 * u);
         }
@@ -495,6 +495,28 @@ final class SkyScene {
             p.lineTo(x + 13 * u, mzTop + 4.5f * u);
         }
         c.drawPath(p, mz);
+    }
+
+    /* «149 753» with the page's own thousands separator */
+    static String group(long v, String sep) {
+        String s = String.valueOf(Math.abs(v));
+        StringBuilder b = new StringBuilder(v < 0 ? "-" : "");
+        for (int i = 0; i < s.length(); i++) {
+            if (i > 0 && (s.length() - i) % 3 == 0) b.append(sep);
+            b.append(s.charAt(i));
+        }
+        return b.toString();
+    }
+
+    /* which of the page's four words (for 1, 2, 5 and 20) a number takes: Russian by its last digits, Romanian adds «de»
+       from 20 on, English has two */
+    static int form(long n, String lang) {
+        long a = Math.abs(n), y = a % 100, z = a % 10;
+        if ("en".equals(lang)) return a == 1 ? 0 : 1;
+        if ("ro".equals(lang)) return a == 1 ? 0 : (y >= 20 || (y == 0 && a > 0)) ? 3 : 1;
+        if (z == 1 && y != 11) return 0;
+        if (z >= 2 && z <= 4 && (y < 12 || y > 14)) return 1;
+        return 2;
     }
 
     /* the life panel, measured once and drawn centred */
@@ -578,7 +600,7 @@ final class SkyScene {
             return lines.size();
         }
 
-        void draw(Canvas c, float cx, float x0, float y, int unit) {
+        void draw(Canvas c, float cx, float x0, float y, int unit, long now, JSONObject tn, String lang) {
             TextPaint hp = tp(forum, 9.5f * u, k.brz, .26f);
             hp.setTextAlign(Paint.Align.CENTER);
             c.drawText(head, cx, y + 9 * u, hp);
@@ -586,6 +608,17 @@ final class SkyScene {
             JSONArray big = o.optJSONArray("big");
             JSONArray b = big == null ? null : big.optJSONArray(Math.min(unit, big.length() - 1));
             String n = b == null ? "" : b.optString(0), un = b == null ? "" : b.optString(1);
+            /* weeks and hours go on from TEMPVS NOSTRVM, so the two agree even when the app has not been opened for days */
+            JSONObject pl = o.optJSONObject("pl");
+            JSONArray f = pl == null || unit < 1 ? null : pl.optJSONArray(unit == 1 ? "w" : "h");
+            if (f != null && f.length() >= 4 && tn != null && tn.optDouble("v", 0) > 0) {
+                double sec = tn.optDouble("v", 0) - tn.optDouble("r", 0) * (now - tn.optLong("at")) / 1000.0;
+                if (sec > 0) {
+                    long hrs = (long) Math.floor(sec / 3600), val = unit == 1 ? Math.round(hrs / 168.0) : hrs;
+                    n = group(val, tn.optString("sep", " "));
+                    un = f.optString(form(val, lang), un);
+                }
+            }
             TextPaint np = tp(forum, 46 * u, k.brz, 0), up = tp(forum, 20 * u, k.mut, 0);
             float nw = np.measureText(n), uw = up.measureText(un), sp = 8 * u, x = cx - (nw + sp + uw) / 2, base = y + 42 * u;
             c.drawText(n, x, base, np);

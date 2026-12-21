@@ -77,9 +77,51 @@ final class HeroMath {
         return new double[]{DX + r * Math.sin(a * RD), DY - r * Math.cos(a * RD)};
     }
 
+    /* the hours a horizontal dial carries at this latitude: those the sun can light in the course of a year, half an
+       hour more, at most 4 to 20; and the numerals that fit: noon and the two sixes first, then from the outside in,
+       each where it runs into no other and keeps off SINE SOLE SILEO. Below 5° of latitude the plate is drawn as at 5°:
+       at the equator a horizontal dial has no hour lines at all. The page does the same (dialHours, dialLabels) */
+    static double dlat(double lat) {
+        return Math.abs(lat) < 5 ? (lat < 0 ? -5 : 5) : lat;
+    }
+
+    static int[] dialHours(double lat) {
+        double t = -Math.tan(Math.abs(dlat(lat)) * RD) * Math.tan(23.44 * RD);
+        double D = t <= -1 ? 12 : t >= 1 ? 0 : Math.acos(t) / RD / 15;
+        return new int[]{(int) Math.max(4, Math.ceil(12 - D - .5)), (int) Math.min(20, Math.floor(12 + D + .5))};
+    }
+
+    private static final int[] DIAL_ORDER = {12, 6, 18, 9, 15, 4, 20, 5, 19, 7, 17, 8, 16, 10, 14, 11, 13};
+
+    static boolean[] dialLabels(double lat) {
+        double dl = dlat(lat);
+        int[] r = dialHours(lat);
+        boolean[] on = new boolean[25];
+        java.util.ArrayList<double[]> put = new java.util.ArrayList<>();
+        for (int h : DIAL_ORDER) {
+            if (h < r[0] || h > r[1]) continue;
+            double a = hla((h - 12) * 15, dl);
+            if (Math.abs(a) > 133) continue;
+            double[] q = dpt(a, DNUM);
+            double w = 0;
+            for (char ch : ROMH[h % 12].toCharArray()) w += ch == 'I' ? 4.6 : 9.6;
+            boolean hit = false;
+            for (double[] p : put) {
+                if (Math.abs(p[0] - q[0]) < (p[2] + w) / 2 + 4 && Math.abs(p[1] - q[1]) < 14) {
+                    hit = true;
+                    break;
+                }
+            }
+            if (hit) continue;
+            put.add(new double[]{q[0], q[1], w});
+            on[h] = true;
+        }
+        return on;
+    }
+
     /* the tip of the gnomon's shadow on the dial */
     static double[] shadowTip(double H, Sun p) {
-        double la = p.lat * RD, d = p.de, h = H * RD;
+        double la = dlat(p.lat) * RD, d = p.de, h = H * RD;
         double sx = -Math.cos(d) * Math.sin(h), sy = Math.sin(d) * Math.cos(la) - Math.cos(d) * Math.cos(h) * Math.sin(la),
             sz = Math.sin(d) * Math.sin(la) + Math.cos(d) * Math.cos(h) * Math.cos(la);
         double k = Math.min(5000, DGN * Math.tan(la) / Math.max(sz, .02));

@@ -236,14 +236,19 @@ final class HeroDraw {
         num.setTextSize(15);
         num.setTextAlign(Paint.Align.CENTER);
         int hr = (int) Math.floor(p.tst / 60);
-        for (int h = 4; h <= 20; h++) {
-            double a = HeroMath.hla((h - 12) * 15, p.lat);
+        /* the hours the sun can light here, and only the numerals that fit (near the equator they crowd round noon) */
+        double dl = HeroMath.dlat(p.lat);
+        int[] hrs = HeroMath.dialHours(p.lat);
+        boolean[] lb = HeroMath.dialLabels(p.lat);
+        for (int h = hrs[0]; h <= hrs[1]; h++) {
+            double a = HeroMath.hla((h - 12) * 15, dl);
             ray(c, st, a, 22, HeroMath.DRING, k.ink, day ? .3 : .24, 1f);
+            if (!lb[h]) continue;
             double[] q = HeroMath.dpt(a, HeroMath.DNUM);
             num.setColor(day && h == hr ? k.red : k.mut);
             c.drawText(HeroMath.ROMH[h % 12], (float) q[0], (float) q[1] + 5, num);
         }
-        for (double h = 4.5; h < 20; h++) ray(c, st, HeroMath.hla((h - 12) * 15, p.lat), HeroMath.DRING - 10, HeroMath.DRING, k.ink, day ? .42 : .32, 1f);
+        for (double h = hrs[0] + .5; h < hrs[1]; h++) ray(c, st, HeroMath.hla((h - 12) * 15, dl), HeroMath.DRING - 10, HeroMath.DRING, k.ink, day ? .42 : .32, 1f);
         /* SINE SOLE SILEO: «without the sun I am silent» */
         float R = (float) HeroMath.DNUM + 4;
         Path arc = new Path();
