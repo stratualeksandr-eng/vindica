@@ -176,6 +176,20 @@ final class HeroArms {
         return BitmapFactory.decodeFile(p, o);
     }
 
+    /* arms on an even light ground: the ground made transparent and the margins cut (ArmsFind.clean) */
+    private static Bitmap clean(Bitmap b) {
+        if (b == null) return null;
+        int w = b.getWidth(), h = b.getHeight();
+        int[] p = new int[w * h];
+        b.getPixels(p, 0, w, 0, 0, w, h);
+        int[] r = ArmsFind.clean(p, w, h);
+        if (r == null) return b;
+        Bitmap o = Bitmap.createBitmap(r[2], r[3], Bitmap.Config.ARGB_8888);
+        o.setPixels(p, r[1] * w + r[0], w, 0, 0, r[2], r[3]);
+        b.recycle();
+        return o;
+    }
+
     /* the veil: by day lighter, by night darker; in the light scheme a light one. The page's gbVeil */
     static int veil(boolean dark, double night) {
         return dark ? HeroMath.alpha(HeroMath.hex("#0E0C0A"), .5 + .16 * night) : HeroMath.alpha(HeroMath.hex("#F8F5EF"), .52);
@@ -191,7 +205,7 @@ final class HeroArms {
             if (!img.equals(bmKey) || flag == null) {
                 Bitmap f = decode(ctx, cur.optString("ff"), 2048);
                 if (f == null) return false;
-                Bitmap a = decode(ctx, cur.optString("af"), 1100);
+                Bitmap a = clean(decode(ctx, cur.optString("af"), 1100));
                 flag = f;
                 arms = a;
                 bmKey = img;

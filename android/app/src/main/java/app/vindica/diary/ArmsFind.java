@@ -228,6 +228,66 @@ final class ArmsFind {
         return out;
     }
 
+    /* a picture of arms on an even light ground (white or grey, as some raster ones on Commons are): the ground that
+       touches the edges becomes transparent (softly near its colour), then the empty margins are cut away. p: the
+       pixels as ARGB, not premultiplied, changed in place. Returns {x, y, w, h} of what to keep, or null when nothing
+       needs doing. The page's gbClean does the same */
+    static int[] clean(int[] p, int w, int h) {
+        if (w < 2 || h < 2) return null;
+        int c0 = p[0], R = (c0 >> 16) & 255, G = (c0 >> 8) & 255, B = c0 & 255;
+        boolean even = R + G + B >= 540;
+        for (int k : new int[]{0, w - 1, (h - 1) * w, h * w - 1}) {
+            int c = p[k];
+            if ((c >>> 24) < 250 || Math.abs(((c >> 16) & 255) - R) + Math.abs(((c >> 8) & 255) - G) + Math.abs((c & 255) - B) > 30) even = false;
+        }
+        boolean changed = false;
+        if (even) {
+            final int T = 60;
+            boolean[] seen = new boolean[w * h];
+            int[] q = new int[w * h];
+            int qh = 0, qt = 0;
+            for (int i = 0; i < w; i++) {
+                for (int n : new int[]{i, (h - 1) * w + i}) if (!seen[n]) { seen[n] = true; q[qt++] = n; }
+            }
+            for (int j = 0; j < h; j++) {
+                for (int n : new int[]{j * w, j * w + w - 1}) if (!seen[n]) { seen[n] = true; q[qt++] = n; }
+            }
+            while (qh < qt) {
+                int n = q[qh++], c = p[n];
+                int dd = Math.abs(((c >> 16) & 255) - R) + Math.abs(((c >> 8) & 255) - G) + Math.abs((c & 255) - B);
+                if (dd > T) continue;
+                int a = dd <= T / 2 ? 0 : Math.min(c >>> 24, Math.round(255f * (dd - T / 2f) / (T / 2f)));
+                p[n] = (a << 24) | (c & 0xFFFFFF);
+                int i = n % w;
+                if (i > 0 && !seen[n - 1]) { seen[n - 1] = true; q[qt++] = n - 1; }
+                if (i < w - 1 && !seen[n + 1]) { seen[n + 1] = true; q[qt++] = n + 1; }
+                if (n >= w && !seen[n - w]) { seen[n - w] = true; q[qt++] = n - w; }
+                if (n < w * (h - 1) && !seen[n + w]) { seen[n + w] = true; q[qt++] = n + w; }
+            }
+            changed = true;
+        }
+        int x0 = w, y0 = h, x1 = -1, y1 = -1;
+        for (int j = 0; j < h; j++) {
+            for (int i = 0; i < w; i++) {
+                if ((p[j * w + i] >>> 24) > 16) {
+                    if (i < x0) x0 = i;
+                    if (i > x1) x1 = i;
+                    if (j < y0) y0 = j;
+                    if (j > y1) y1 = j;
+                }
+            }
+        }
+        if (x1 < 0) return null;
+        int m = Math.round(Math.max(x1 - x0, y1 - y0) * .01f);
+        x0 = Math.max(0, x0 - m);
+        y0 = Math.max(0, y0 - m);
+        x1 = Math.min(w - 1, x1 + m);
+        y1 = Math.min(h - 1, y1 + m);
+        int cw = x1 - x0 + 1, ch = y1 - y0 + 1;
+        if (!changed && cw >= w * .96f && ch >= h * .96f) return null;
+        return new int[]{x0, y0, cw, ch};
+    }
+
     /* what to show at a place: {cc, cq, tq, town, flag {f, u, w, h}, arms {…} or none, at}. device: the place is the
        phone's own, so BigDataCloud may be asked when Nominatim fails. memo, in and out: {cc: {RO: {q, flag, arms, at}},
        tw: {Q…: {arms, at}}} */

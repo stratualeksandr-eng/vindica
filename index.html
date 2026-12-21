@@ -9154,7 +9154,7 @@ addEventListener('resize',()=>landFit());
    pictures from Wikimedia Commons at 1280 pixels. Kept in vindica.gb for a month per place, country and town. Only in
    the app; until the pictures come, and without a network, the sky stays. The wallpaper finds the same by itself
    (ArmsFind.java) */
-var GBK='vindica.gb',GB={want:'',busy:'',fail:{},shown:'',r:0},GB_WIDE=/^(country|state|region|province|county|state_district|district|continent|archipelago|island|islet|sea|ocean)$/;
+var GBK='vindica.gb',GB={want:'',busy:'',fail:{},shown:'',r:0,blob:''},GB_WIDE=/^(country|state|region|province|county|state_district|district|continent|archipelago|island|islet|sea|ocean)$/;
 function gbStore(){try{const o=JSON.parse(localStorage.getItem(GBK)||'null');if(o&&o.v===1&&o.pl&&o.cc&&o.tw)return o}catch(e){}return{v:1,pl:{},cc:{},tw:{}}}
 function gbSave(o){try{const k=Object.keys(o.pl);if(k.length>60){k.sort((a,b)=>o.pl[a].at-o.pl[b].at);k.slice(0,k.length-60).forEach(x=>delete o.pl[x])}localStorage.setItem(GBK,JSON.stringify(o))}catch(e){}}
 function gbPlace(){const P=window.__PLACE||(plDef()?{lat:45.65,lon:25.6,src:'tz'}:null);return P&&isFinite(+P.lat)&&isFinite(+P.lon)?P:null}
@@ -9241,22 +9241,57 @@ function gbGo(){
   gbFind(P).then(F=>{if(GB.want===k)gbShow(F)},()=>{GB.fail[k]=Date.now()}).finally(()=>{GB.busy='';if(GB.want!==k)gbGo()});
 }
 addEventListener('online',()=>{GB.fail={};gbGo()});
-function gbImg(u){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('image'));i.src=u})}
+function gbImg(u,cors){return new Promise((res,rej)=>{const i=new Image();if(cors)i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>rej(new Error('image'));i.src=u})}
+/* a picture of arms on an even light ground (white or grey, as some raster ones on Commons are): the ground that
+   touches the edges becomes transparent (softly near its colour), then the empty margins are cut away. Needs the
+   picture's pixels; ArmsFind.clean does the same for the wallpaper */
+function gbClean(img){
+  const w=img.naturalWidth,h=img.naturalHeight;if(!w||!h||w*h>8e6)return Promise.resolve(null);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
+  let d;try{d=x.getImageData(0,0,w,h)}catch(e){return Promise.resolve(null)}
+  const p=d.data,K=[0,w-1,(h-1)*w,h*w-1].map(n=>n*4),R=p[0],G=p[1],B=p[2];
+  let changed=false;
+  if(R+G+B>=540&&K.every(k=>p[k+3]>=250&&Math.abs(p[k]-R)+Math.abs(p[k+1]-G)+Math.abs(p[k+2]-B)<=30)){
+    const T=60,seen=new Uint8Array(w*h),q=new Int32Array(w*h);let qh=0,qt=0;
+    const push=n=>{if(!seen[n]){seen[n]=1;q[qt++]=n}};
+    for(let i=0;i<w;i++){push(i);push((h-1)*w+i)}for(let j=0;j<h;j++){push(j*w);push(j*w+w-1)}
+    while(qh<qt){
+      const n=q[qh++],k=n*4,dd=Math.abs(p[k]-R)+Math.abs(p[k+1]-G)+Math.abs(p[k+2]-B);if(dd>T)continue;
+      p[k+3]=dd<=T/2?0:Math.min(p[k+3],Math.round(255*(dd-T/2)/(T/2)));
+      const i=n%w;if(i>0)push(n-1);if(i<w-1)push(n+1);if(n>=w)push(n-w);if(n<w*(h-1))push(n+w);
+    }
+    changed=true;
+  }
+  let x0=w,y0=h,x1=-1,y1=-1;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(p[(j*w+i)*4+3]>16){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
+  if(x1<0)return Promise.resolve(null);
+  const m=Math.round(Math.max(x1-x0,y1-y0)*.01);x0=Math.max(0,x0-m);y0=Math.max(0,y0-m);x1=Math.min(w-1,x1+m);y1=Math.min(h-1,y1+m);
+  const cw=x1-x0+1,ch=y1-y0+1;
+  if(!changed&&cw>=w*.96&&ch>=h*.96)return Promise.resolve(null);
+  if(changed)x.putImageData(d,0,0);
+  const o=document.createElement('canvas');o.width=cw;o.height=ch;o.getContext('2d').drawImage(c,x0,y0,cw,ch,0,0,cw,ch);
+  return new Promise(r=>o.toBlob(b=>r(b?{u:URL.createObjectURL(b),w:cw,h:ch,clean:changed?2:1}:null),'image/png'));
+}
+/* the arms with their pixels when the server allows it (to clean them), else as they are */
+function gbPic(u){
+  const as=i=>({u,w:i.naturalWidth,h:i.naturalHeight,clean:0});
+  return gbImg(u,true).then(i=>gbClean(i).then(c=>c||as(i),()=>as(i)),()=>gbImg(u,false).then(as));
+}
 function gbShow(F){
   const sky=document.querySelector('.sky');if(!sky||!F||!F.flag)return;
   if(GB.shown===F.key){gbFit();return}
-  Promise.all([gbImg(F.flag.u),F.arms?gbImg(F.arms.u):null]).then(()=>{
-    if(GB.shown===F.key)return;
-    const old=[...sky.querySelectorAll('.sky-gb')];
+  Promise.all([gbImg(F.flag.u,false),F.arms?gbPic(F.arms.u):null]).then(([,A])=>{
+    if(GB.shown===F.key){if(A&&A.clean)URL.revokeObjectURL(A.u);return}
+    const old=[...sky.querySelectorAll('.sky-gb')],blob=GB.blob;
     sky.insertAdjacentHTML('beforeend','<div class="sky-gb" aria-hidden="true"><img class="gb-f" alt=""><img class="gb-a" alt=""><i class="gb-v"></i></div>');
     const el=sky.lastElementChild,[f,a]=el.querySelectorAll('img');
     el.id='sky-gb';old.forEach(o=>o.removeAttribute('id'));
-    f.src=F.flag.u;if(F.arms)a.src=F.arms.u;else a.remove();
-    el.dataset.cc=F.cc;el.dataset.town=F.town?'1':'0';el.dataset.flag=F.flag.f||'';el.dataset.arms=F.arms?F.arms.f||'':'';
-    GB.shown=F.key;GB.r=F.arms&&F.arms.w&&F.arms.h?F.arms.w/F.arms.h:0;
+    f.src=F.flag.u;if(A)a.src=A.u;else a.remove();
+    el.dataset.cc=F.cc;el.dataset.town=F.town?'1':'0';el.dataset.flag=F.flag.f||'';el.dataset.arms=F.arms?F.arms.f||'':'';el.dataset.clean=A?String(A.clean):'';
+    GB.shown=F.key;GB.r=A&&A.w&&A.h?A.w/A.h:0;GB.blob=A&&A.clean?A.u:'';
     gbFit();gbVeil();
     requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
-    setTimeout(()=>{sky.classList.add('gb-on');old.forEach(o=>o.remove())},1500);
+    setTimeout(()=>{sky.classList.add('gb-on');old.forEach(o=>o.remove());if(blob)URL.revokeObjectURL(blob)},1500);
   }).catch(()=>{});
 }
 /* the arms in the middle, at most three quarters of the width and two fifths of the height (on a wide screen two fifths
