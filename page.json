@@ -1,0 +1,376 @@
+[
+ {
+  "name": "Брашов",
+  "lat": 45.65,
+  "lon": 25.61,
+  "shown": {
+   "cc": "RO",
+   "town": "1",
+   "flag": "Flag of Romania.svg",
+   "arms": "Stema Municipiului Brașov 2024.png",
+   "clean": "2"
+  },
+  "file": "Брашов.png",
+  "errors": [],
+  "net": [
+   "200 https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&extratags=1&addressdetails=1&accept-language=en&lat=45.6500&lon=25.6100",
+   "200 https://www.wikidata.org/w/api.php?action=query&list=search&srlimit=3&format=json&origin=*&srsearch=haswbstatement%3AP297%3DRO",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q218&property=P41",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q218&property=P94",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q82174&property=P94",
+   "200 https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=imageinfo&iiprop=url%7Csize&iiurlwidth=1280&titles=File%3AFlag%20of%20Romania.s",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Stema_Municipiului_Bra%C8%99ov_2024.png/1280px-Stema_Municipiului_Bra%C8%99ov_2024.png?utm_source=commons.wikimed",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Romania.svg/1280px-Flag_of_Romania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_co"
+  ],
+  "memo": {
+   "v": 1,
+   "pl": {
+    "45.65,25.61": {
+     "cc": "RO",
+     "tq": "Q82174",
+     "cq": "",
+     "at": 1797871547313
+    }
+   },
+   "cc": {
+    "RO": {
+     "q": "Q218",
+     "flag": {
+      "f": "Flag of Romania.svg",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Romania.svg/1280px-Flag_of_Romania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 853
+     },
+     "arms": {
+      "f": "Coat of arms of Romania.svg",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Coat_of_arms_of_Romania.svg/1280px-Coat_of_arms_of_Romania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 1853
+     },
+     "at": 1797871547313
+    }
+   },
+   "tw": {
+    "Q82174": {
+     "arms": {
+      "f": "Stema Municipiului Brașov 2024.png",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Stema_Municipiului_Bra%C8%99ov_2024.png/1280px-Stema_Municipiului_Bra%C8%99ov_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 1811
+     },
+     "at": 1797871547313
+    }
+   }
+  }
+ },
+ {
+  "name": "Бузэу",
+  "lat": 45.15,
+  "lon": 26.82,
+  "shown": {
+   "cc": "RO",
+   "town": "1",
+   "flag": "Flag of Romania.svg",
+   "arms": "ROU BZ Buzau CoA.png",
+   "clean": "0"
+  },
+  "file": "Бузэу.png",
+  "errors": [],
+  "net": [
+   "200 https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&extratags=1&addressdetails=1&accept-language=en&lat=45.1500&lon=26.8200",
+   "200 https://www.wikidata.org/w/api.php?action=query&list=search&srlimit=3&format=json&origin=*&srsearch=haswbstatement%3AP297%3DRO",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q218&property=P41",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q218&property=P94",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q201404&property=P94",
+   "200 https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=imageinfo&iiprop=url%7Csize&iiurlwidth=1280&titles=File%3AFlag%20of%20Romania.s",
+   "200 https://upload.wikimedia.org/wikipedia/commons/1/11/ROU_BZ_Buzau_CoA.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Romania.svg/1280px-Flag_of_Romania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_co",
+   "200 https://upload.wikimedia.org/wikipedia/commons/1/11/ROU_BZ_Buzau_CoA.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  ],
+  "memo": {
+   "v": 1,
+   "pl": {
+    "45.15,26.82": {
+     "cc": "RO",
+     "tq": "Q201404",
+     "cq": "",
+     "at": 1797871553956
+    }
+   },
+   "cc": {
+    "RO": {
+     "q": "Q218",
+     "flag": {
+      "f": "Flag of Romania.svg",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Romania.svg/1280px-Flag_of_Romania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 853
+     },
+     "arms": {
+      "f": "Coat of arms of Romania.svg",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Coat_of_arms_of_Romania.svg/1280px-Coat_of_arms_of_Romania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 1853
+     },
+     "at": 1797871553956
+    }
+   },
+   "tw": {
+    "Q201404": {
+     "arms": {
+      "f": "ROU BZ Buzau CoA.png",
+      "u": "https://upload.wikimedia.org/wikipedia/commons/1/11/ROU_BZ_Buzau_CoA.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "w": 1280,
+      "h": 1901
+     },
+     "at": 1797871553956
+    }
+   }
+  }
+ },
+ {
+  "name": "Бухарест",
+  "lat": 44.43,
+  "lon": 26.1,
+  "shown": {
+   "cc": "RO",
+   "town": "1",
+   "flag": "Flag of Romania.svg",
+   "arms": "Coat of arms of Bucharest.svg",
+   "clean": "0"
+  },
+  "file": "Бухарест.png",
+  "errors": [],
+  "net": [
+   "200 https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&extratags=1&addressdetails=1&accept-language=en&lat=44.4300&lon=26.1000",
+   "200 https://www.wikidata.org/w/api.php?action=query&list=search&srlimit=3&format=json&origin=*&srsearch=haswbstatement%3AP297%3DRO",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q218&property=P41",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q218&property=P94",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q19660&property=P94",
+   "200 https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=imageinfo&iiprop=url%7Csize&iiurlwidth=1280&titles=File%3AFlag%20of%20Romania.s",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Romania.svg/1280px-Flag_of_Romania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_co",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Coat_of_arms_of_Bucharest.svg/1280px-Coat_of_arms_of_Bucharest.svg.png?utm_source=commons.wikimedia.org&utm_campa",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Coat_of_arms_of_Bucharest.svg/1280px-Coat_of_arms_of_Bucharest.svg.png?utm_source=commons.wikimedia.org&utm_campa"
+  ],
+  "memo": {
+   "v": 1,
+   "pl": {
+    "44.43,26.10": {
+     "cc": "RO",
+     "tq": "Q19660",
+     "cq": "",
+     "at": 1797871559146
+    }
+   },
+   "cc": {
+    "RO": {
+     "q": "Q218",
+     "flag": {
+      "f": "Flag of Romania.svg",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Romania.svg/1280px-Flag_of_Romania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 853
+     },
+     "arms": {
+      "f": "Coat of arms of Romania.svg",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Coat_of_arms_of_Romania.svg/1280px-Coat_of_arms_of_Romania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 1853
+     },
+     "at": 1797871559146
+    }
+   },
+   "tw": {
+    "Q19660": {
+     "arms": {
+      "f": "Coat of arms of Bucharest.svg",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Coat_of_arms_of_Bucharest.svg/1280px-Coat_of_arms_of_Bucharest.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 2123
+     },
+     "at": 1797871559146
+    }
+   }
+  }
+ },
+ {
+  "name": "Кишинёв",
+  "lat": 47.01,
+  "lon": 28.86,
+  "shown": {
+   "cc": "MD",
+   "town": "1",
+   "flag": "Flag of Moldova.svg",
+   "arms": "Coat of Arms of Chișinău.svg",
+   "clean": "0"
+  },
+  "file": "Кишинёв.png",
+  "errors": [],
+  "net": [
+   "200 https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&extratags=1&addressdetails=1&accept-language=en&lat=47.0100&lon=28.8600",
+   "200 https://www.wikidata.org/w/api.php?action=query&list=search&srlimit=3&format=json&origin=*&srsearch=haswbstatement%3AP297%3DMD",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q217&property=P41",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q217&property=P94",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q21197&property=P94",
+   "200 https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=imageinfo&iiprop=url%7Csize&iiurlwidth=1280&titles=File%3AFlag%20of%20Moldova.s",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Coat_of_Arms_of_Chi%C8%99in%C4%83u.svg/1280px-Coat_of_Arms_of_Chi%C8%99in%C4%83u.svg.png?utm_source=commons.wikim",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_Moldova.svg/1280px-Flag_of_Moldova.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_co",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Coat_of_Arms_of_Chi%C8%99in%C4%83u.svg/1280px-Coat_of_Arms_of_Chi%C8%99in%C4%83u.svg.png?utm_source=commons.wikim"
+  ],
+  "memo": {
+   "v": 1,
+   "pl": {
+    "47.01,28.86": {
+     "cc": "MD",
+     "tq": "Q21197",
+     "cq": "",
+     "at": 1797871564350
+    }
+   },
+   "cc": {
+    "MD": {
+     "q": "Q217",
+     "flag": {
+      "f": "Flag of Moldova.svg",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_Moldova.svg/1280px-Flag_of_Moldova.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 640
+     },
+     "arms": {
+      "f": "Coat of arms of Moldova.svg",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Coat_of_arms_of_Moldova.svg/1280px-Coat_of_arms_of_Moldova.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 1613
+     },
+     "at": 1797871564350
+    }
+   },
+   "tw": {
+    "Q21197": {
+     "arms": {
+      "f": "Coat of Arms of Chișinău.svg",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Coat_of_Arms_of_Chi%C8%99in%C4%83u.svg/1280px-Coat_of_Arms_of_Chi%C8%99in%C4%83u.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 916
+     },
+     "at": 1797871564350
+    }
+   }
+  }
+ },
+ {
+  "name": "Ао_Нанг",
+  "lat": 8.03,
+  "lon": 98.82,
+  "shown": {
+   "cc": "TH",
+   "town": "0",
+   "flag": "Flag of Thailand.svg",
+   "arms": "Emblem of Thailand.svg",
+   "clean": "0"
+  },
+  "file": "Ао_Нанг.png",
+  "errors": [],
+  "net": [
+   "200 https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&extratags=1&addressdetails=1&accept-language=en&lat=8.0300&lon=98.8200",
+   "200 https://www.wikidata.org/w/api.php?action=query&list=search&srlimit=3&format=json&origin=*&srsearch=haswbstatement%3AP297%3DTH",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q869&property=P41",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q869&property=P94",
+   "200 https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=imageinfo&iiprop=url%7Csize&iiurlwidth=1280&titles=File%3AFlag%20of%20Thailand.",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Emblem_of_Thailand.svg/1280px-Emblem_of_Thailand.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_Thailand.svg/1280px-Flag_of_Thailand.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Emblem_of_Thailand.svg/1280px-Emblem_of_Thailand.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&"
+  ],
+  "memo": {
+   "v": 1,
+   "pl": {
+    "8.03,98.82": {
+     "cc": "TH",
+     "tq": "",
+     "cq": "",
+     "at": 1797871569569
+    }
+   },
+   "cc": {
+    "TH": {
+     "q": "Q869",
+     "flag": {
+      "f": "Flag of Thailand.svg",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_Thailand.svg/1280px-Flag_of_Thailand.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 853
+     },
+     "arms": {
+      "f": "Emblem of Thailand.svg",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Emblem_of_Thailand.svg/1280px-Emblem_of_Thailand.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 1362
+     },
+     "at": 1797871569569
+    }
+   },
+   "tw": {}
+  }
+ },
+ {
+  "name": "Бангкок",
+  "lat": 13.75,
+  "lon": 100.5,
+  "shown": {
+   "cc": "TH",
+   "town": "0",
+   "flag": "Flag of Thailand.svg",
+   "arms": "Emblem of Thailand.svg",
+   "clean": "0"
+  },
+  "file": "Бангкок.png",
+  "errors": [],
+  "net": [
+   "200 https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&extratags=1&addressdetails=1&accept-language=en&lat=13.7500&lon=100.5000",
+   "200 https://www.wikidata.org/w/api.php?action=query&list=search&srlimit=3&format=json&origin=*&srsearch=haswbstatement%3AP297%3DTH",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q869&property=P41",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q869&property=P94",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q15732001&property=P94",
+   "200 https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&entity=Q15732001&property=P158",
+   "200 https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=imageinfo&iiprop=url%7Csize&iiurlwidth=1280&titles=File%3AFlag%20of%20Thailand.",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Emblem_of_Thailand.svg/1280px-Emblem_of_Thailand.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_Thailand.svg/1280px-Flag_of_Thailand.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_",
+   "200 https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Emblem_of_Thailand.svg/1280px-Emblem_of_Thailand.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&"
+  ],
+  "memo": {
+   "v": 1,
+   "pl": {
+    "13.75,100.50": {
+     "cc": "TH",
+     "tq": "Q15732001",
+     "cq": "",
+     "at": 1797871574810
+    }
+   },
+   "cc": {
+    "TH": {
+     "q": "Q869",
+     "flag": {
+      "f": "Flag of Thailand.svg",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_Thailand.svg/1280px-Flag_of_Thailand.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 853
+     },
+     "arms": {
+      "f": "Emblem of Thailand.svg",
+      "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Emblem_of_Thailand.svg/1280px-Emblem_of_Thailand.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "w": 1280,
+      "h": 1362
+     },
+     "at": 1797871574810
+    }
+   },
+   "tw": {
+    "Q15732001": {
+     "arms": null,
+     "at": 1797871574810
+    }
+   }
+  }
+ }
+]

@@ -1,0 +1,156 @@
+[
+ {
+  "cc": "RO",
+  "flag": {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Romania.svg/1280px-Flag_of_Romania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "f": "Flag of Romania.svg",
+   "w": 1280,
+   "h": 853
+  },
+  "town": true,
+  "townP94": "Stema Municipiului Brașov 2024.png [deprecated]; Stema Municipiului Brașov 2024.png [normal]",
+  "armsClean": "cut to 1109x1575 from 1280x1811",
+  "townP158": "",
+  "flagGot": "1280x854",
+  "cq": "Q218",
+  "armsGot": "1280x1811",
+  "countryP94": "Coat of arms of Romania.svg [normal]",
+  "at": 1797871524590,
+  "name": "Брашов",
+  "arms": {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Stema_Municipiului_Bra%C8%99ov_2024.png/1280px-Stema_Municipiului_Bra%C8%99ov_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "f": "Stema Municipiului Brașov 2024.png",
+   "w": 1280,
+   "h": 1811
+  },
+  "tq": "Q82174"
+ },
+ {
+  "cc": "RO",
+  "flag": {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Romania.svg/1280px-Flag_of_Romania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "f": "Flag of Romania.svg",
+   "w": 1280,
+   "h": 853
+  },
+  "town": true,
+  "townP94": "ROU BZ Buzau CoA.png [normal]",
+  "armsClean": "as is",
+  "townP158": "",
+  "flagGot": "1280x854",
+  "cq": "Q218",
+  "armsGot": "404x600",
+  "countryP94": "Coat of arms of Romania.svg [normal]",
+  "at": 1797871530054,
+  "name": "Бузэу",
+  "arms": {
+   "u": "https://upload.wikimedia.org/wikipedia/commons/1/11/ROU_BZ_Buzau_CoA.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "f": "ROU BZ Buzau CoA.png",
+   "w": 1280,
+   "h": 1901
+  },
+  "tq": "Q201404"
+ },
+ {
+  "cc": "RO",
+  "flag": {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Romania.svg/1280px-Flag_of_Romania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "f": "Flag of Romania.svg",
+   "w": 1280,
+   "h": 853
+  },
+  "town": true,
+  "townP94": "Coat of arms of Bucharest.svg [normal]",
+  "armsClean": "as is",
+  "townP158": "",
+  "flagGot": "1280x854",
+  "cq": "Q218",
+  "armsGot": "1280x2124",
+  "countryP94": "Coat of arms of Romania.svg [normal]",
+  "at": 1797871532372,
+  "name": "Бухарест",
+  "arms": {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Coat_of_arms_of_Bucharest.svg/1280px-Coat_of_arms_of_Bucharest.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "f": "Coat of arms of Bucharest.svg",
+   "w": 1280,
+   "h": 2123
+  },
+  "tq": "Q19660"
+ },
+ {
+  "cc": "MD",
+  "flag": {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_Moldova.svg/1280px-Flag_of_Moldova.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "f": "Flag of Moldova.svg",
+   "w": 1280,
+   "h": 640
+  },
+  "town": true,
+  "townP94": "Coat of arms of Chișinău 1991.svg [deprecated]; Coat of Arms of Chișinău.svg [normal]",
+  "armsClean": "as is",
+  "townP158": "",
+  "flagGot": "1280x640",
+  "cq": "Q217",
+  "armsGot": "1280x917",
+  "countryP94": "Coat of arms of Moldova.svg [normal]",
+  "at": 1797871534824,
+  "name": "Кишинёв",
+  "arms": {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Coat_of_Arms_of_Chi%C8%99in%C4%83u.svg/1280px-Coat_of_Arms_of_Chi%C8%99in%C4%83u.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "f": "Coat of Arms of Chișinău.svg",
+   "w": 1280,
+   "h": 916
+  },
+  "tq": "Q21197"
+ },
+ {
+  "cc": "TH",
+  "flag": {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_Thailand.svg/1280px-Flag_of_Thailand.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "f": "Flag of Thailand.svg",
+   "w": 1280,
+   "h": 853
+  },
+  "at": 1797871537269,
+  "town": false,
+  "name": "Ао_Нанг",
+  "armsClean": "as is",
+  "arms": {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Emblem_of_Thailand.svg/1280px-Emblem_of_Thailand.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "f": "Emblem of Thailand.svg",
+   "w": 1280,
+   "h": 1362
+  },
+  "tq": "",
+  "flagGot": "1280x854",
+  "cq": "Q869",
+  "armsGot": "1280x1363",
+  "countryP94": "Emblem of Thailand.svg [normal]"
+ },
+ {
+  "cc": "TH",
+  "flag": {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_Thailand.svg/1280px-Flag_of_Thailand.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "f": "Flag of Thailand.svg",
+   "w": 1280,
+   "h": 853
+  },
+  "town": false,
+  "townP94": "",
+  "armsClean": "as is",
+  "townP158": "",
+  "flagGot": "1280x854",
+  "cq": "Q869",
+  "armsGot": "1280x1363",
+  "countryP94": "Emblem of Thailand.svg [normal]",
+  "at": 1797871539412,
+  "name": "Бангкок",
+  "arms": {
+   "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Emblem_of_Thailand.svg/1280px-Emblem_of_Thailand.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "f": "Emblem of Thailand.svg",
+   "w": 1280,
+   "h": 1362
+  },
+  "tq": "Q15732001"
+ }
+]
