@@ -79,10 +79,16 @@ final class HeroMath {
 
     /* the hours a horizontal dial carries at this latitude: those the sun can light in the course of a year, half an
        hour more, at most 4 to 20; and the numerals that fit: noon and the two sixes first, then from the outside in,
-       each where it runs into no other and keeps off SINE SOLE SILEO. Below 5° of latitude the plate is drawn as at 5°:
-       at the equator a horizontal dial has no hour lines at all. The page does the same (dialHours, dialLabels) */
+       each where it runs into no other and keeps off SINE SOLE SILEO. Below 5° of latitude the hours are counted as at
+       5° (dlat). The plate itself is drawn as at 40° at least (plat): nearer the equator a true horizontal dial crowds
+       every hour round noon and its shadow hardly leaves the gnomon, so it could not be read. The page does the same
+       (dialHours, dialLabels, plat) */
     static double dlat(double lat) {
         return Math.abs(lat) < 5 ? (lat < 0 ? -5 : 5) : lat;
+    }
+
+    static double plat(double lat) {
+        return Math.abs(lat) < 40 ? (lat < 0 ? -40 : 40) : lat;
     }
 
     static int[] dialHours(double lat) {
@@ -94,7 +100,7 @@ final class HeroMath {
     private static final int[] DIAL_ORDER = {12, 6, 18, 9, 15, 4, 20, 5, 19, 7, 17, 8, 16, 10, 14, 11, 13};
 
     static boolean[] dialLabels(double lat) {
-        double dl = dlat(lat);
+        double dl = plat(lat);
         int[] r = dialHours(lat);
         boolean[] on = new boolean[25];
         java.util.ArrayList<double[]> put = new java.util.ArrayList<>();
@@ -119,12 +125,13 @@ final class HeroMath {
         return on;
     }
 
-    /* the tip of the gnomon's shadow on the dial */
+    /* the tip of the gnomon's shadow on the dial; with the sun up here but at the plate's horizon, far out on the hour line */
     static double[] shadowTip(double H, Sun p) {
-        double la = dlat(p.lat) * RD, d = p.de, h = H * RD;
+        double la = plat(p.lat) * RD, d = p.de, h = H * RD;
         double sx = -Math.cos(d) * Math.sin(h), sy = Math.sin(d) * Math.cos(la) - Math.cos(d) * Math.cos(h) * Math.sin(la),
             sz = Math.sin(d) * Math.sin(la) + Math.cos(d) * Math.cos(h) * Math.cos(la);
-        double k = Math.min(5000, DGN * Math.tan(la) / Math.max(sz, .02));
+        if (sz <= .02) return dpt(hla(H, plat(p.lat)), 5000);
+        double k = Math.min(5000, DGN * Math.tan(la) / sz);
         return new double[]{DX - k * sx, DY - DGN + k * sy};
     }
 

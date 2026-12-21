@@ -236,8 +236,8 @@ final class HeroDraw {
         num.setTextSize(15);
         num.setTextAlign(Paint.Align.CENTER);
         int hr = (int) Math.floor(p.tst / 60);
-        /* the hours the sun can light here, and only the numerals that fit (near the equator they crowd round noon) */
-        double dl = HeroMath.dlat(p.lat);
+        /* the hours the sun can light here, and only the numerals that fit; the plate as at 40° of latitude at least */
+        double dl = HeroMath.plat(p.lat);
         int[] hrs = HeroMath.dialHours(p.lat);
         boolean[] lb = HeroMath.dialLabels(p.lat);
         for (int h = hrs[0]; h <= hrs[1]; h++) {
