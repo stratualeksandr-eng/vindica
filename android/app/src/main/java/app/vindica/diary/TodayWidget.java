@@ -24,8 +24,8 @@ import java.util.Locale;
 
 /* «На сегодня» on the home screen: what the app asks of the day — «Утро», the parable, the ascesis, the habits due,
    the day's tasks, the week's exercise, «Равновесие», «Вечер» — as the page wrote it for today and the two days after
-   («today» in vindica_widget), what is left first and what is done after it. A circle counts a habit on, closes a task
-   or marks the week's exercise: the mark waits in «td.q» until the app takes it and shows at once; the app keeps the
+   («today» in vindica_widget), what is left first and what is done after it (a done task leaves, as in the app). A
+   circle counts a habit on, closes a task or marks the week's exercise: the mark waits in «td.q» until the app takes it and shows at once; the app keeps the
    taken ones in «td.w» until its next list comes. A line opens the app at its place. At midnight the next day's list
    comes up by itself. */
 public class TodayWidget extends AppWidgetProvider {
@@ -208,7 +208,8 @@ public class TodayWidget extends AppWidgetProvider {
             if (it.optInt("on") == 1) done++;
             else rows.add(it);
         }
-        for (JSONObject it : items) if (it.optInt("on") == 1) rows.add(it);
+        /* what is done follows, counted and ticked; a task done leaves the list, as in the app (it goes to «Выполненные») */
+        for (JSONObject it : items) if (it.optInt("on") == 1 && !"tk".equals(it.optString("a"))) rows.add(it);
         int total = items.size();
         String all = lab != null ? lab.optString("all", "") : "";
         v.setTextViewText(R.id.td_date, day.optString("h", ""));
