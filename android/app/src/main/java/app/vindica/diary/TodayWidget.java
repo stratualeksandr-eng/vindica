@@ -31,8 +31,9 @@ import java.util.Locale;
 public class TodayWidget extends AppWidgetProvider {
     static final String KEY = "today", QUEUE = "td.q", WAIT = "td.w";
     static final String ACTION_MARK = "app.vindica.diary.TODAY_MARK", ACTION_DAY = "app.vindica.diary.TODAY_DAY";
-    /* the header with the bar and the paddings, and one line, in dp: how many lines fit */
-    private static final int HEAD_DP = 76, ROW_DP = 46;
+    /* the header with the bar and the paddings, and one line, in dp (lines grow with the phone's font size): how many
+       lines fit */
+    private static final int HEAD_DP = 72, ROW_DP = 44;
 
     @Override
     public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) {
@@ -214,7 +215,8 @@ public class TodayWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.td_count, total == 0 ? "" : done == total && !all.isEmpty() ? all : done + " " + of + " " + total);
         v.setViewVisibility(R.id.td_bar, total > 0 ? View.VISIBLE : View.GONE);
         v.setProgressBar(R.id.td_bar, Math.max(1, total), done, false);
-        int fit = Math.max(1, (hDp - HEAD_DP) / ROW_DP), show = rows.size() <= fit ? rows.size() : Math.max(0, fit - 1);
+        float fs = Math.max(1f, Math.min(1.6f, ctx.getResources().getConfiguration().fontScale));
+        int fit = Math.max(1, (int) ((hDp - HEAD_DP * fs) / (ROW_DP * fs))), show = rows.size() <= fit ? rows.size() : Math.max(0, fit - 1);
         for (int i = 0; i < show; i++) v.addView(R.id.td_rows, row(ctx, rows.get(i), dk, i, of));
         if (rows.size() > show) {
             String more = lab != null ? lab.optString("more", "+") : "+";
