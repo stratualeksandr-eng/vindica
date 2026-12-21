@@ -20,4 +20,8 @@
     <string name="sky_name">Небо «Верни себя себе»</string>
     <string name="sky_desc">Небо приложения: солнце и луна на своих местах, солнечные часы, все счётчики жизни и погода</string>
     <string name="sky_author">Верни себя себе</string>
+    <string name="widget_today_name">На сегодня</string>
+    <string name="widget_today_desc">Что ждёт сегодня: утро, притча, аскеза, привычки, дела, вечер — с кружками для отметок</string>
+    <string name="widget_today_none">Открой приложение, чтобы обновить список</string>
+    <string name="widget_today_mark">Отметить</string>
 </resources>

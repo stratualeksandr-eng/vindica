@@ -1,0 +1,58 @@
+# Фотографирует виджет «На сегодня» на эмуляторе Android: отладочная сборка рисует его так же, как главный экран
+# (WidgetShot), со списком из scripts/widget-sample.json. Снимки — в ветке widget-check.
+# Запуск: загрузка в ветку widget-dev или кнопка «Run workflow».
+name: Проверка виджета
+
+on:
+  push:
+    branches: [widget-dev]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shot:
+    name: «На сегодня» на эмуляторе
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Зависимости
+        run: npm ci
+      - name: Веб-часть в приложение
+        run: node scripts/prepare-www.js www && npx cap sync android
+      - name: Сборка (отладочная)
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug
+      - name: KVM для эмулятора
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Эмулятор и снимки
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: sh scripts/widget-shot.sh android/app/build/outputs/apk/debug/app-debug.apk shots
+      - name: Снимки в ветку widget-check
+        if: always()
+        run: |
+          mkdir -p shots
+          cd shots
+          git init -q
+          git checkout -q -b widget-check
+          git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -q --allow-empty -m "Виджет ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" widget-check

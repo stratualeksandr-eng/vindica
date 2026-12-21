@@ -20,4 +20,8 @@
     <string name="sky_name">The “Reclaim Yourself” sky</string>
     <string name="sky_desc">The app’s sky: the sun and moon in their places, the sundial, every life counter and the weather</string>
     <string name="sky_author">Reclaim Yourself</string>
+    <string name="widget_today_name">For today</string>
+    <string name="widget_today_desc">What today asks of you: morning, parable, askesis, habits, tasks, evening — with circles to tick</string>
+    <string name="widget_today_none">Open the app to update the list</string>
+    <string name="widget_today_mark">Mark</string>
 </resources>

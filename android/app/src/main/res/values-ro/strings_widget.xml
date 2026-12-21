@@ -20,4 +20,8 @@
     <string name="sky_name">Cerul «Revendică-te ție însuți»</string>
     <string name="sky_desc">Cerul aplicației: soarele și luna la locul lor, cadranul solar, toate numărătorile vieții și vremea</string>
     <string name="sky_author">Revendică-te ție însuți</string>
+    <string name="widget_today_name">Pentru azi</string>
+    <string name="widget_today_desc">Ce te așteaptă azi: dimineața, pilda, asceza, obiceiurile, sarcinile, seara — cu cercuri de bifat</string>
+    <string name="widget_today_none">Deschide aplicația ca să actualizezi lista</string>
+    <string name="widget_today_mark">Bifează</string>
 </resources>

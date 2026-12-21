@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Ещё N»: the lines that do not fit; opens «Сегодня» in the app -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/td_more"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fontFamily="serif"
+    android:gravity="center_vertical"
+    android:minHeight="32dp"
+    android:paddingStart="40dp"
+    android:textColor="@color/widget_bronze"
+    android:textSize="14sp" />

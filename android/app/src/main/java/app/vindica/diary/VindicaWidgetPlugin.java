@@ -26,7 +26,8 @@ import com.getcapacitor.annotation.PermissionCallback;
 import org.json.JSONException;
 
 /* the page and the home-screen widgets: the shopping list goes to «Покупки», marks made there come back;
-   the days ahead go to «Сегодня» and «Часы»; where the phone is goes to the sky, the weather and the skyline */
+   the days ahead go to «Сегодня» and «Часы»; the day's list goes to «На сегодня», its marks come back; where the
+   phone is goes to the sky, the weather and the skyline */
 @CapacitorPlugin(name = "VindicaWidget", permissions = {
     @Permission(alias = "location", strings = {android.Manifest.permission.ACCESS_COARSE_LOCATION}),
     @Permission(alias = "always", strings = {android.Manifest.permission.ACCESS_BACKGROUND_LOCATION})
@@ -63,6 +64,36 @@ public class VindicaWidgetPlugin extends Plugin {
             /* the widget looks again on its own within a minute */
         }
         call.resolve();
+    }
+
+    /* «На сегодня» on the home screen: the day's list (today and the two days after), as the page wrote it */
+    @PluginMethod
+    public void setToday(PluginCall call) {
+        String json = call.getString("json", null);
+        if (json == null || json.isEmpty()) {
+            call.reject("json");
+            return;
+        }
+        try {
+            TodayWidget.put(getContext(), json);
+        } catch (RuntimeException e) {
+            /* the widget draws it at its next update */
+        }
+        call.resolve();
+    }
+
+    /* the circles touched on «На сегодня» since the page last looked: [{id, k, at}] in their order */
+    @PluginMethod
+    public void takeToday(PluginCall call) {
+        JSArray items;
+        try {
+            items = new JSArray(TodayWidget.take(getContext()));
+        } catch (JSONException e) {
+            items = new JSArray();
+        }
+        JSObject r = new JSObject();
+        r.put("items", items);
+        call.resolve(r);
     }
 
     /* the live wallpaper: the phone's own preview of it, with its button to set it; else the list of live wallpapers */
