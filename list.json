@@ -1,0 +1,233 @@
+{
+ "v": 1,
+ "eps": [
+  {
+   "n": 1,
+   "date": "2026-12-21",
+   "theme": "towers-30",
+   "cat": "discipline",
+   "sec": 18.4,
+   "lat": "NVLLA DIES SINE LINEA",
+   "ru": {
+    "title": "Кто поднимется выше за 30 дней?",
+    "moral": [
+     "Не нужно прыгать.",
+     "Нужно не пропускать."
+    ],
+    "sub": "Ни дня без строчки.",
+    "video": "media/ep001-ru.mp4",
+    "poster": "media/ep001-ru.jpg"
+   },
+   "ro": {
+    "title": "Cine urcă mai sus în 30 de zile?",
+    "moral": [
+     "Fără salturi.",
+     "Fără zile sărite."
+    ],
+    "sub": "Nicio zi fără o linie.",
+    "video": "media/ep001-ro.mp4",
+    "poster": "media/ep001-ro.jpg"
+   },
+   "en": {
+    "title": "Who climbs higher in 30 days?",
+    "moral": [
+     "No need to leap.",
+     "Just don’t skip."
+    ],
+    "sub": "No day without a line.",
+    "video": "media/ep001-en.mp4",
+    "poster": "media/ep001-en.jpg"
+   }
+  },
+  {
+   "n": 2,
+   "date": "2026-12-22",
+   "theme": "control",
+   "cat": "philosophy",
+   "sec": 21.8,
+   "lat": "FATA VOLENTEM DVCVNT, NOLENTEM TRAHVNT",
+   "ru": {
+    "title": "На что ты тратишь силы?",
+    "moral": [
+     "Не всё в твоей власти.",
+     "Твой шаг — всегда."
+    ],
+    "sub": "Судьба ведёт согласного и тащит несогласного. — Сенека",
+    "video": "media/ep002-ru.mp4",
+    "poster": "media/ep002-ru.jpg"
+   },
+   "ro": {
+    "title": "Pe ce îți consumi energia?",
+    "moral": [
+     "Nu totul depinde de tine.",
+     "Pasul tău — mereu."
+    ],
+    "sub": "Soarta îl duce pe cel ce vrea și-l târăște pe cel ce nu vrea. — Seneca",
+    "video": "media/ep002-ro.mp4",
+    "poster": "media/ep002-ro.jpg"
+   },
+   "en": {
+    "title": "Where does your energy go?",
+    "moral": [
+     "Not everything is up to you.",
+     "Your next step always is."
+    ],
+    "sub": "Fate leads the willing and drags the unwilling. — Seneca",
+    "video": "media/ep002-en.mp4",
+    "poster": "media/ep002-en.jpg"
+   }
+  },
+  {
+   "n": 3,
+   "date": "2026-12-23",
+   "theme": "snowball",
+   "cat": "finance",
+   "sec": 19.9,
+   "lat": "VIRES ACQVIRIT EVNDO",
+   "ru": {
+    "title": "Почему он вырос в конце?",
+    "moral": [
+     "Не прерывай рост —",
+     "он ускоряется."
+    ],
+    "sub": "Набирает силу на ходу. — Вергилий",
+    "video": "media/ep003-ru.mp4",
+    "poster": "media/ep003-ru.jpg"
+   },
+   "ro": {
+    "title": "De ce a crescut la final?",
+    "moral": [
+     "Nu opri creșterea —",
+     "ea prinde viteză."
+    ],
+    "sub": "Prinde putere din mers. — Vergiliu",
+    "video": "media/ep003-ro.mp4",
+    "poster": "media/ep003-ro.jpg"
+   },
+   "en": {
+    "title": "Why did it grow at the end?",
+    "moral": [
+     "Keep it rolling —",
+     "let it snowball."
+    ],
+    "sub": "It gains strength as it goes. — Virgil",
+    "video": "media/ep003-en.mp4",
+    "poster": "media/ep003-en.jpg"
+   }
+  },
+  {
+   "n": 4,
+   "date": "2026-12-24",
+   "theme": "hourglass-3h",
+   "cat": "time",
+   "sec": 21.3,
+   "lat": "OMNIA ALIENA SVNT, TEMPVS TANTVM NOSTRVM EST",
+   "ru": {
+    "title": "Куда уходят 3 часа в день?",
+    "moral": [
+     "Время не тратится.",
+     "Оно куда-то вкладывается."
+    ],
+    "sub": "Всё чужое, лишь время наше. — Сенека",
+    "video": "media/ep004-ru.mp4",
+    "poster": "media/ep004-ru.jpg"
+   },
+   "ro": {
+    "title": "Unde se duc 3 ore pe zi?",
+    "moral": [
+     "Timpul nu se cheltuie.",
+     "Se investește — undeva."
+    ],
+    "sub": "Totul e străin, doar timpul e al nostru. — Seneca",
+    "video": "media/ep004-ro.mp4",
+    "poster": "media/ep004-ro.jpg"
+   },
+   "en": {
+    "title": "Where do 3 hours a day go?",
+    "moral": [
+     "Time isn’t spent.",
+     "It’s invested — somewhere."
+    ],
+    "sub": "Nothing is ours but time. — Seneca",
+    "video": "media/ep004-en.mp4",
+    "poster": "media/ep004-en.jpg"
+   }
+  },
+  {
+   "n": 5,
+   "date": "2026-12-25",
+   "theme": "well-30",
+   "cat": "discipline",
+   "sec": 21.7,
+   "lat": "PERFER ET OBDVRA",
+   "ru": {
+    "title": "Почему нельзя бросать за метр до воды?",
+    "moral": [
+     "Не меняй колодец.",
+     "Копай глубже."
+    ],
+    "sub": "Терпи и крепись. — Овидий",
+    "video": "media/ep005-ru.mp4",
+    "poster": "media/ep005-ru.jpg"
+   },
+   "ro": {
+    "title": "De ce să renunți la un metru de apă?",
+    "moral": [
+     "Nu schimba fântâna.",
+     "Sapă mai adânc."
+    ],
+    "sub": "Rabdă și fii tare. — Ovidiu",
+    "video": "media/ep005-ro.mp4",
+    "poster": "media/ep005-ro.jpg"
+   },
+   "en": {
+    "title": "Why quit a meter short?",
+    "moral": [
+     "Don’t switch wells.",
+     "Dig deeper."
+    ],
+    "sub": "Endure and hold firm. — Ovid",
+    "video": "media/ep005-en.mp4",
+    "poster": "media/ep005-en.jpg"
+   }
+  },
+  {
+   "n": 6,
+   "date": "2026-12-26",
+   "theme": "wall-fear",
+   "cat": "philosophy",
+   "sec": 20.2,
+   "lat": "NON QVIA DIFFICILIA SVNT NON AVDEMVS",
+   "ru": {
+    "title": "Почему стена казалась огромной?",
+    "moral": [
+     "Трудно не потому, что трудно, —",
+     "а потому, что не решаемся."
+    ],
+    "sub": "Мы не решаемся не потому, что трудно. — Сенека",
+    "video": "media/ep006-ru.mp4",
+    "poster": "media/ep006-ru.jpg"
+   },
+   "ro": {
+    "title": "De ce părea zidul uriaș?",
+    "moral": [
+     "Nu e greu pentru că e greu —",
+     "ci pentru că nu îndrăznim."
+    ],
+    "sub": "Nu pentru că e greu nu îndrăznim. — Seneca",
+    "video": "media/ep006-ro.mp4",
+    "poster": "media/ep006-ro.jpg"
+   },
+   "en": {
+    "title": "Why did the wall seem so huge?",
+    "moral": [
+     "It’s not hard because it’s hard —",
+     "it’s hard because we don’t dare."
+    ],
+    "sub": "It’s not because things are hard that we don’t dare. — Seneca",
+    "video": "media/ep006-en.mp4",
+    "poster": "media/ep006-en.jpg"
+   }
+  }
+ ]
+}
