@@ -1,9 +1,11 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
-const sh = c => execSync(c, { encoding: 'utf8', maxBuffer: 5e7 }), wait = s => new Promise(r => setTimeout(r, s * 1000));
+const run = c => execSync(c, { encoding: 'utf8', maxBuffer: 5e7 });
+const sh = c => { for (let i = 0; ; i++) try { return run(c); } catch (e) { if (i > 5) throw e; console.log('retry', c, String(e.stderr || '')); try { run('sleep 8; adb wait-for-device'); } catch (_) {} } };
+const wait = s => new Promise(r => setTimeout(r, s * 1000));
 const OUT = 'shots', log = [];
 const say = (k, v) => { log.push(k + ': ' + (typeof v === 'string' ? v : JSON.stringify(v))); console.log(log.at(-1)); fs.writeFileSync(OUT + '/log.txt', log.join('\n')); };
-const shot = n => sh(`adb exec-out screencap -p > ${OUT}/${n}.png`);
+const shot = n => sh(`adb shell screencap -p /data/local/tmp/s.png && adb pull /data/local/tmp/s.png ${OUT}/${n}.png`);
 const A = 'app.vindica.diary/.MainActivity';
 const share = (t, s) => sh(`adb shell "am start -W -a android.intent.action.SEND -t text/plain -n ${A} --es android.intent.extra.TEXT '${t}' --es android.intent.extra.SUBJECT '${s}'"`);
 fs.mkdirSync(OUT, { recursive: true });
@@ -18,6 +20,7 @@ async function ev(js) {
 }
 const T = s => ev(`(()=>{const e=document.querySelector('${s}');return e&&!e.hidden?e.innerText.replace(/\\n+/g,' | ').slice(0,300):null})()`);
 try {
+  await wait(25);
   sh('adb install -r ' + process.argv[2]);
   sh('adb shell pm grant app.vindica.diary android.permission.POST_NOTIFICATIONS || true');
   say('resolves', sh(`adb shell cmd package query-activities --brief -a android.intent.action.SEND -t text/plain`).split('\n').filter(x => /vindica/.test(x)).join());
@@ -36,4 +39,4 @@ try {
   sh('adb shell input keyevent 4'); await wait(3); shot('5-back');
   say('after back', await ev(`[!!document.fullscreenElement,document.querySelector('#sheet').hidden]`));
   sh('adb shell input keyevent 4'); await wait(2); say('after back 2', await ev(`[!!document.fullscreenElement,document.querySelector('#sheet').hidden]`));
-} catch (e) { say('FAILED', String(e && e.stack || e)); try { shot('x'); } catch (_) {} }
+} catch (e) { say('FAILED', String(e && e.stack || e)); try { fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d -b crash -b main -t 1500')); } catch (_) {} try { shot('x'); } catch (_) {} }
