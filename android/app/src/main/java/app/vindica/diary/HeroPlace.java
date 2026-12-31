@@ -285,7 +285,7 @@ final class HeroPlace {
     }
 
     /* a town chosen from the list */
-    static void put(Context ctx, double la, double lo, String name, String lang) throws Exception {
+    static void choose(Context ctx, double la, double lo, String name, String lang) throws Exception {
         JSONObject o = new JSONObject();
         o.put("lat", Math.round(la * 100) / 100.0);
         o.put("lon", Math.round(lo * 100) / 100.0);

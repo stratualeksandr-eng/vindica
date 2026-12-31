@@ -182,7 +182,7 @@ public class VindicaWidgetPlugin extends Plugin {
             return;
         }
         try {
-            HeroPlace.put(getContext(), la, lo, call.getString("name", ""), call.getString("lang", "en"));
+            HeroPlace.choose(getContext(), la, lo, call.getString("name", ""), call.getString("lang", "en"));
             call.resolve(place());
         } catch (Exception e) {
             call.reject("place");
