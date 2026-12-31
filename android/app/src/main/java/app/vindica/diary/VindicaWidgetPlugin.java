@@ -233,6 +233,24 @@ public class VindicaWidgetPlugin extends Plugin {
         });
     }
 
+    /* «Видео»: the links shared to the app since the page last asked: [{text, title}] */
+    @PluginMethod
+    public void takeLinks(PluginCall call) {
+        JSArray arr = new JSArray();
+        synchronized (MainActivity.LINKS) {
+            for (String[] l : MainActivity.LINKS) {
+                JSObject x = new JSObject();
+                x.put("text", l[0]);
+                x.put("title", l[1]);
+                arr.put(x);
+            }
+            MainActivity.LINKS.clear();
+        }
+        JSObject r = new JSObject();
+        r.put("links", arr);
+        call.resolve(r);
+    }
+
     /* «Книги»: the files opened «with» the app or shared to it, read now while the app may still read them */
     private static final long BOOK_MAX = 60L * 1048576;
 
