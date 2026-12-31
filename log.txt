@@ -1,0 +1,10 @@
+resolves:     app.vindica.diary/.MainActivity
+try: 1
+cold: Video of the day · in the queue: 1 | Me at the zoo | jawed · YouTube | Watch | Queue
+warm: Added. In the queue: 2
+card: Video of the day · in the queue: 2 | Me at the zoo | jawed · YouTube | Watch | Queue
+player: YouTube | Video | Me at the zoo | jawed | Watched it | Later | Delete | Open in YouTube | If the video does not play here, its author does not allow it outside YouTube: open it there.
+rect: [21,101.5625,278,156.375,1]
+full: ok
+after back: [true,false]
+after back 2: [true,false]
