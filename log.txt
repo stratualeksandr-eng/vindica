@@ -1,0 +1,1 @@
+resolves:     app.vindica.diary/.MainActivity
