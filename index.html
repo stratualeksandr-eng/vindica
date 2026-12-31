@@ -28,6 +28,9 @@
   const DESK = !!window.__VINDICA_DESKTOP;
   window.__VINDICA_NATIVE = !!CN;
   /* язык выбирается в настройках, на каждом устройстве свой (русский, румынский, английский): от него зависят диктовка, озвучка и слова о погоде */
+  /* самый первый запуск на пустом устройстве: язык телефона известен до того, как страница нарисована, и её не нужно перезагружать
+     (на старых WebView такая перезагрузка роняла приложение) */
+  try { if (!localStorage.length) { const l = String((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase(); localStorage.setItem('vindica.lang', /^(ro|mo)\b/.test(l) ? 'ro' : /^ru\b/.test(l) ? 'ru' : 'en'); } } catch (e) {}
   const LANG = () => { try { if (window.__LANG) return window.__LANG; const v = localStorage.getItem('vindica.lang'); return v === 'ro' || v === 'en' ? v : 'ru'; } catch (e) { return 'ru'; } };
   /* виджет «Покупки» на главном экране Android: туда — что купить, оттуда — отметки «куплено» и просьба открыть список */
   if (CN && NP.VindicaWidget) window.__VINDICA_WIDGET = {
