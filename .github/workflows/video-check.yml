@@ -19,9 +19,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: 1, api: 34, gpu: '-gpu swiftshader_indirect -feature -Vulkan' }
-          - { n: 2, api: 35, gpu: '-gpu swiftshader' }
-          - { n: 3, api: 33, gpu: '-gpu guest' }
+          - { n: 1, api: 33, gpu: '-gpu guest', old: '' }
+          - { n: 2, api: 33, gpu: '-gpu guest', old: 'yes' }
+          - { n: 3, api: 30, gpu: '-gpu guest', old: '' }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -33,6 +33,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v5
+      - name: Для сравнения — прежняя версия
+        if: matrix.old == 'yes'
+        run: git fetch --depth 1 origin main && git checkout FETCH_HEAD -- android index.html
       - name: Зависимости
         run: npm ci
       - name: Веб-часть в приложение

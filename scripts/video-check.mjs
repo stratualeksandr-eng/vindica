@@ -24,6 +24,7 @@ try {
   await wait(25);
   sh('adb install -r ' + process.argv[2]);
   sh('adb shell pm grant app.vindica.diary android.permission.POST_NOTIFICATIONS || true');
+  try { run('adb shell pm grant app.vindica.diary android.permission.ACCESS_COARSE_LOCATION'); run('adb logcat -G 8M'); } catch (_) {}
   say('resolves', sh(`adb shell cmd package query-activities --brief -a android.intent.action.SEND -t text/plain`).split('\n').filter(x => /vindica/.test(x)).join());
   sh(`adb shell am start -W -n ${A}`); await wait(12);
   await ev(`localStorage.setItem('vindica.lang','ru');localStorage.setItem('vindica.ptg',Date.now());localStorage.setItem('vindica.ptw',Date.now());1`);
@@ -40,5 +41,5 @@ try {
   sh('adb shell input keyevent 4'); await wait(3); shot('5-back');
   say('after back', await ev(`[!!document.fullscreenElement,document.querySelector('#sheet').hidden]`));
   sh('adb shell input keyevent 4'); await wait(2); say('after back 2', await ev(`[!!document.fullscreenElement,document.querySelector('#sheet').hidden]`));
-} catch (e) { say('FAILED', String(e && e.stack || e)); try { fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d -b crash -b main -t 1500')); } catch (_) {} try { shot('x'); } catch (_) {} }
+} catch (e) { say('FAILED', String(e && e.stack || e)); try { fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d -b crash') + '\n=====EXIT\n' + sh('adb shell dumpsys activity exit-info app.vindica.diary') + '\n=====\n' + sh('adb logcat -d | grep -iE "vindica|chromium|capacitor|libc |DEBUG|lowmemory" | tail -400')); } catch (_) {} try { shot('x'); } catch (_) {} }
 process.exit(0);
