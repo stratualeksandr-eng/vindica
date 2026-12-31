@@ -129,6 +129,9 @@ final class HeroPlace {
         return 12742 * Math.asin(Math.min(1, Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y)));
     }
 
+    /* «Стоя»: the Painted Stoa and the Acropolis, the background's own landmark, the same for every place */
+    private static City stoa;
+
     private static synchronized void catalog(Context ctx) {
         if (cities != null) return;
         List<City> out = new ArrayList<>();
@@ -155,6 +158,15 @@ final class HeroPlace {
                 out.add(x);
             }
             generic = art(o.getJSONArray("generic"));
+            JSONObject so = o.optJSONObject("stoa");
+            if (so != null) {
+                City x = new City();
+                x.id = "stoa";
+                x.clear = so.optInt("clear", 0);
+                x.top = so.optInt("top", x.clear);
+                x.art = art(so.getJSONArray("art"));
+                stoa = x;
+            }
         } catch (Exception e) {
             generic = new Art();
         }
@@ -233,6 +245,12 @@ final class HeroPlace {
     static Art art(Context ctx) {
         City c = city(ctx);
         return c != null ? c.art : generic;
+    }
+
+    /* what stands on the meander under the sky of «Стоя» */
+    static City stoa(Context ctx) {
+        catalog(ctx);
+        return stoa;
     }
 
     /* the town's name in the app's language, «Брашов», «Buzău» or «Brașov»; the geocoder's name for other places */

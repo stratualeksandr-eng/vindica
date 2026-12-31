@@ -40,6 +40,8 @@ final class SkyScene {
     int unit;
     /* a tap on the weather asked for it anew */
     boolean wantWeather;
+    /* «Мрамор» chosen in the app instead of «Стоя» */
+    private boolean marble;
     final RectF rDial = new RectF(), rHour = new RectF(), rLife = new RectF();
 
     private Bitmap base;
@@ -153,8 +155,11 @@ final class SkyScene {
         ink = new HeroMath.Ink(dark);
         String lang = d.str("lang", Locale.getDefault().getLanguage());
         String wx = HeroWeather.text(ctx, lang, now);
-        double cover = HeroWeather.cover(ctx, now);
-        String key = w + "x" + h + "|" + (now / 60000) + "|" + dark + "|" + day + "|" + flipped + "|" + unit + "|" + System.identityHashCode(d) + "|" + wx + "|" + cover + "|" + HeroPlace.key(ctx) + "|" + HeroArms.key(ctx);
+        /* the background: «Стоя» (the stoa under the sky of the hour) or «Мрамор»; no clouds, rain or snow on it, the
+           weather stays in words */
+        marble = "marble".equals(d.str("bg", "stoa"));
+        double cover = 0;
+        String key = w + "x" + h + "|" + (now / 60000) + "|" + dark + "|" + day + "|" + flipped + "|" + unit + "|" + System.identityHashCode(d) + "|" + wx + "|" + marble + "|" + HeroPlace.key(ctx);
         if (base == null || base.getWidth() != w || base.getHeight() != h) {
             base = Bitmap.createBitmap(Math.max(1, w), Math.max(1, h), Bitmap.Config.ARGB_8888);
             baseKey = "";
@@ -168,15 +173,16 @@ final class SkyScene {
         paintLive(c, now, d);
     }
 
-    /* the sky: its colours by the sun's altitude, greyer under cloud, the stars by night, the sun's glow, the moon;
-       where the town's arms on the country's flag are found (HeroArms), they instead, with no town under them */
+    /* the sky: its colours by the sun's altitude, the stars by night, the sun's glow, the moon, the stoa under it;
+       with «Мрамор» the slab instead, white by day and black by night, with nothing standing on it */
     private void sky(Context ctx, Canvas c, int w, int h, long now, TimeZone z, double cover) {
         double alt0 = HeroMath.sunAlt(HeroMath.sunPos(now, z));
-        if (HeroArms.draw(ctx, c, w, h, dark, HeroMath.cl((-.833 - alt0) / 8, 0, 1))) {
+        if (marble) {
+            HeroDraw.marbleInto(ctx, c, w, h, dark);
             landCity = null;
             landBase = mzTopOf(h);
             landK = Math.min(w / 940f, h * .24f / 432f);
-            landC2 = dark ? HeroMath.hex("#2A2420") : HeroMath.hex("#F8F5EF");
+            landC2 = dark ? HeroMath.hex("#141210") : HeroMath.hex("#EEE9E1");
             landNight = HeroMath.cl((-3 - alt0) / 5, 0, 1);
             return;
         }
@@ -238,8 +244,9 @@ final class SkyScene {
     /* the town under the sky: its silhouette stands on the meander in the sky's own colours, the sun and the moon go
        down behind it; elsewhere soft hills. The same drawing and the same colours as the page */
     private void land(Context ctx, Canvas c, int w, int h, int c2, double alt) {
-        HeroPlace.Art art = HeroPlace.art(ctx);
-        landCity = HeroPlace.city(ctx);
+        HeroPlace.City sc = HeroPlace.stoa(ctx);
+        HeroPlace.Art art = sc != null ? sc.art : HeroPlace.art(ctx);
+        landCity = sc != null ? sc : HeroPlace.city(ctx);
         landBase = mzTopOf(h);
         landK = Math.min(w / 940f, h * .24f / 432f);
         landC2 = c2;
@@ -273,6 +280,8 @@ final class SkyScene {
                 case "hero": return HeroMath.mix(HeroMath.mix(c2, K, .62), HeroMath.hex("#8C97A8"), nk);
                 case "lit": return HeroMath.alpha(HeroMath.hex("#F6ECD6"), .7 + .25 * nk);
                 case "win": return HeroMath.alpha(HeroMath.hex("#F2C46B"), .85 * nk);
+                /* the stoa's shade: warm lamplight inside as the night deepens */
+                case "in": return HeroMath.mix(HeroMath.mix(c2, K, .66), HeroMath.hex("#5B4128"), .55 + .45 * nk);
                 default: return 0;
             }
         }
@@ -283,6 +292,7 @@ final class SkyScene {
             case "det": return HeroMath.mix(c2, HeroMath.hex("#46566A"), .44);
             case "hero": return HeroMath.mix(c2, HeroMath.hex("#2A323C"), .7);
             case "lit": return HeroMath.alpha(0xFFFFFFFF, .96);
+            case "in": return HeroMath.mix(c2, HeroMath.hex("#2A323C"), .7);
             default: return 0;
         }
     }
@@ -308,13 +318,6 @@ final class SkyScene {
         boolean wide = "ro".equals(lang) || "en".equals(lang);
         HeroMath.Ink k = ink;
         sky(ctx, c, w, h, now, z, cover);
-        /* rain or snow while it falls here: another scatter each minute */
-        int[] pr = HeroWeather.precipNow(ctx, now);
-        if (pr[0] > 0) {
-            Bitmap px = HeroDraw.precip(w, h, pr[0], pr[1], dark, now / 60000, ctx.getResources().getDisplayMetrics().density);
-            c.drawBitmap(px, null, new RectF(0, 0, w, h), new Paint(Paint.FILTER_BITMAP_FLAG));
-            px.recycle();
-        }
 
         /* the date and the day of life */
         float y = Math.max(44 * u, h * .045f);
