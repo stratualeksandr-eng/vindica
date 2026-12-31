@@ -167,12 +167,13 @@ public class HeroWidget extends AppWidgetProvider {
         HeroMath.Ink k = f.ink;
         RemoteViews v = new RemoteViews(ctx.getPackageName(), small ? R.layout.widget_hero_small : R.layout.widget_hero);
 
-        /* the sky, the stars by night, the moon where it stands */
-        v.setImageViewBitmap(R.id.hero_sky, HeroDraw.sky(wPx, hPx, f.sky, f.sun, dn));
-        v.setViewVisibility(R.id.hero_stars, f.sky.stars > .01 ? View.VISIBLE : View.GONE);
+        /* the sky, the stars by night, the moon where it stands; with «Мрамор» the slab, white by day and black by night */
+        boolean mb = "marble".equals(d.str("bg", "stoa"));
+        v.setImageViewBitmap(R.id.hero_sky, mb ? HeroDraw.marble(ctx, wPx, hPx, f.dark) : HeroDraw.sky(wPx, hPx, f.sky, f.sun, dn));
+        v.setViewVisibility(R.id.hero_stars, !mb && f.sky.stars > .01 ? View.VISIBLE : View.GONE);
         v.setInt(R.id.hero_stars, "setImageAlpha", (int) Math.round(HeroMath.cl(f.sky.stars, 0, 1) * 255));
         int mPx = dp(small ? 30 : 38, dn);
-        if (f.moon.o > .02) {
+        if (!mb && f.moon.o > .02) {
             v.setViewVisibility(R.id.hero_moon, View.VISIBLE);
             v.setImageViewBitmap(R.id.hero_moon, HeroDraw.moon(mPx, f.moon.phase, f.dark));
             v.setInt(R.id.hero_moon, "setImageAlpha", (int) Math.round(HeroMath.cl(f.moon.o, 0, 1) * 255));
@@ -182,14 +183,8 @@ public class HeroWidget extends AppWidgetProvider {
             v.setViewVisibility(R.id.hero_moon, View.GONE);
         }
 
-        /* rain or snow over the sky while it falls where the phone is; another scatter each minute */
-        int[] pr = HeroWeather.precipNow(ctx, f.now);
-        if (pr[0] > 0) {
-            v.setViewVisibility(R.id.hero_wx, View.VISIBLE);
-            v.setImageViewBitmap(R.id.hero_wx, HeroDraw.precip(wPx, hPx, pr[0], pr[1], f.dark, f.now / MIN * 31 + id, dn));
-        } else {
-            v.setViewVisibility(R.id.hero_wx, View.GONE);
-        }
+        /* no rain or snow over the background: the weather stays in words */
+        v.setViewVisibility(R.id.hero_wx, View.GONE);
 
         /* the sundial */
         float dialDp = small ? Math.min((hDp - 16) / .86f, wDp - 16 - 138) : Math.min(wDp - 32, 340);

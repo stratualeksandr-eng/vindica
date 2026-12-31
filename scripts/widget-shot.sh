@@ -18,4 +18,11 @@ adb shell cmd uimode night yes || true
 sleep 2
 adb shell "am start -S -W -n $A --ei w 330 --ei h 600"; shot today-dark
 adb shell cmd uimode night no || true
+# the live wallpaper with each background, by day and by night (UTC 09:00 and 20:00: midday and night in Brașov)
+S=app.vindica.diary/.SkyShot
+TD=$(date -u -d "$D0 09:00" +%s)000; TN=$(date -u -d "$D0 20:00" +%s)000
+for BG in stoa marble; do
+  adb shell "am start -S -W -n $S --es bg $BG --el t $TD"; shot sky-$BG-day
+  adb shell "am start -S -W -n $S --es bg $BG --el t $TN"; shot sky-$BG-night
+done
 echo "$D0" > "$OUT/date.txt"

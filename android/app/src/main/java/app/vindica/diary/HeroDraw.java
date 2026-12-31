@@ -2,6 +2,7 @@ package app.vindica.diary;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
@@ -183,6 +184,42 @@ final class HeroDraw {
         st.setColor(HeroMath.alpha(ink, op));
         st.setStrokeWidth(w);
         c.drawLine((float) p[0], (float) p[1], (float) q[0], (float) q[1], st);
+    }
+
+    /* «Мрамор»: the slab, Carrara by day and Nero Marquina by night, cut to fill w × h the way the page's cover does;
+       the picture of the hour in use is kept decoded */
+    private static Bitmap mb;
+    private static boolean mbDark;
+
+    private static synchronized Bitmap marbleSrc(Context ctx, boolean dark) {
+        if (mb == null || mbDark != dark) {
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inScaled = false;
+            mb = BitmapFactory.decodeResource(ctx.getResources(), dark ? R.drawable.marble_night : R.drawable.marble_day, o);
+            mbDark = dark;
+        }
+        return mb;
+    }
+
+    static void marbleInto(Context ctx, Canvas c, int w, int h, boolean dark) {
+        Bitmap m = marbleSrc(ctx, dark);
+        if (m == null) {
+            c.drawColor(dark ? 0xFF141210 : 0xFFEEE9E1);
+            return;
+        }
+        float sc = Math.max(w / (float) m.getWidth(), h / (float) m.getHeight()), dw = m.getWidth() * sc, dh = m.getHeight() * sc;
+        c.drawBitmap(m, null, new RectF((w - dw) / 2, (h - dh) / 2, (w + dw) / 2, (h + dh) / 2), new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG));
+    }
+
+    /* the widget's slab, at half the size it is shown */
+    static synchronized Bitmap marble(Context ctx, int wPx, int hPx, boolean dark) {
+        int w = Math.max(8, wPx / 2), h = Math.max(8, hPx / 2);
+        String kind = "marble" + w + "x" + h, key = kind + "|" + dark;
+        Bitmap b = kept(key);
+        if (b != null) return b;
+        b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        marbleInto(ctx, new Canvas(b), w, h, dark);
+        return keep(kind, key, b);
     }
 
     /* the same picture as last minute is not drawn again: at night nothing on the dial moves */
