@@ -57,7 +57,7 @@ r("var PT_SRC='https://raw.githubusercontent.com/stratualeksandr-eng/vindica/pri
 r("  if(!APP||PT.busy)return;", "  return;");
 r("function ptOn(){return APP&&modOn('pt')}", "function ptOn(){return false}");
 r("&&!(x[0]==='pt'&&!APP))}", "&&x[0]!=='pt')}");
-r("if(k==='pt'||k==='pz'||k==='gm'||k==='sk'||k==='vid')return true;", "");
+r("if(k==='pt'||k==='pz'||k==='gm'||k==='sk'||k==='vid'||k==='bw'||k==='rn'||k==='tm')return true;", "");
 r("function gbGo(){", "function gbGo(){return;");
 r("'<span>Солнечные часы, погода, герб города и флаг страны — там, где ты.</span>'", "'<span>Солнечные часы, небо и погода — там, где ты.</span>'");
 r("Гербы и флаги — Wikimedia Commons, места — © участники OpenStreetMap.", "Погода — MET Norway, города — GeoNames, лицензия CC BY 4.0.", '*');

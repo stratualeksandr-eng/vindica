@@ -28,6 +28,15 @@ async function scenario() {
   say('met', await ev(`localStorage.getItem('vindica.met')?.slice(0,160)||'none'`)); say('page error', await ev(`String(window.__err||'')`));
   await ev(`document.querySelector('.tab[data-tab=entries]').click();1`); await wait(1); await ev(`document.querySelector('#btn-settings').click();1`); await wait(2); shot('3-settings');
   await ev(`document.querySelector('[data-play=privacy]').click();1`); await wait(2); say('privacy', (await T('#sheet') || '').slice(0, 120)); shot('4-privacy');
+  /* таймер решимости: сдвинутые часы оставляют ему 25 секунд, приложение уходит с экрана, звонит телефон */
+  try { run(`adb shell pm grant ${ID} android.permission.POST_NOTIFICATIONS`); } catch (e) {}
+  await ev(`document.querySelector('[data-close]')?.click();document.querySelector('.tab[data-tab=practices]').click();1`); await wait(1);
+  await ev(`document.querySelector('#guides [data-guide=timer]').click();1`); await wait(1); await ev(`document.querySelector('[data-tmm="5"]').click();1`);
+  await ev(`(()=>{const n=Date.now;Date.now=()=>n()-275000;document.querySelector('#tm-go').click();Date.now=n;return 1})()`); await wait(4);
+  say('timer', await T('#tm-l')); shot('6-timer'); run('adb shell input keyevent KEYCODE_HOME'); await wait(45);
+  const nt = run('adb shell dumpsys notification --noredact'); say('timer rang', { shown: /770077/.test(nt.split('mArchive')[0]), sound: (nt.match(/mId='tm'[^\n]*?mSound=(\S+?),/) || [])[1] || (nt.match(/android\.resource:\/\/[^ ,]*bell/) || [])[0] || 'none' });
+  run('adb shell cmd statusbar expand-notifications'); await wait(3); shot('7-bell'); run('adb shell cmd statusbar collapse');
+  run(`adb shell am start -W -n ${A}`); await wait(4); say('question', (await T('#tm-x') || '').slice(0, 160)); shot('8-question');
   run(`adb shell am force-stop ${ID}`); run(`adb shell am start -W -n ${A}`); await wait(9); await ev(LIGHT);
   say('second start', await T('#g-hour')); say('sheet', await ev(`document.querySelector('#sheet').hidden`));
   await ev(`document.querySelector('.tab[data-tab=entries]').click();1`); await wait(1); await ev(`document.querySelector('#btn-settings').click();1`); await wait(2);
