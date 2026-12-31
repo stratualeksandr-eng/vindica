@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- true only in the version for Google Play (scripts/play.js) -->
+    <bool name="store">false</bool>
+</resources>

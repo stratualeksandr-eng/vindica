@@ -71,6 +71,7 @@ final class HeroArms {
     /* looks again when the place moved, the picture is a month old or its files are gone; changed runs when a new
        picture is ready. Runs on a thread of its own. */
     static void refresh(Context ctx, final Runnable changed) {
+        if (ctx.getResources().getBoolean(R.bool.store)) return;
         final Context app = ctx.getApplicationContext();
         final double[] w = HeroPlace.where(app);
         if (w == null || busy) return;

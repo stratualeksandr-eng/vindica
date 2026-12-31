@@ -48,6 +48,8 @@ final class HeroPlace {
         double lat, lon;
         String name = "", lang = "";
         long at;
+        /* chosen from the list: the phone's own look does not change it until asked to */
+        boolean man;
     }
 
     /* a town of the catalog: its names, where it is, how far it reaches, the line below which words may lie over it,
@@ -89,6 +91,7 @@ final class HeroPlace {
             p.name = o.optString("name", "");
             p.lang = o.optString("lang", "");
             p.at = o.optLong("at");
+            p.man = o.optBoolean("man");
             lat = p.lat;
             lon = p.lon;
             has = true;
@@ -260,7 +263,7 @@ final class HeroPlace {
             if (done != null) done.run(false);
             return;
         }
-        if (!force && ((p != null && now - p.at < 15 * 60000L) || now - tried < 2 * 60000L)) {
+        if (!force && ((p != null && p.man) || (p != null && now - p.at < 15 * 60000L) || now - tried < 2 * 60000L)) {
             if (done != null) done.run(false);
             return;
         }
@@ -279,6 +282,19 @@ final class HeroPlace {
                 if (done != null) done.run(changed);
             }
         }, "vindica-place").start();
+    }
+
+    /* a town chosen from the list */
+    static void put(Context ctx, double la, double lo, String name, String lang) throws Exception {
+        JSONObject o = new JSONObject();
+        o.put("lat", Math.round(la * 100) / 100.0);
+        o.put("lon", Math.round(lo * 100) / 100.0);
+        o.put("name", name);
+        o.put("lang", lang);
+        o.put("man", true);
+        o.put("at", System.currentTimeMillis());
+        prefs(ctx).edit().putString(KEY, o.toString()).commit();
+        load(ctx);
     }
 
     interface Done {

@@ -4,13 +4,17 @@ apply plugin: 'com.android.application'
 def keyProps = new Properties()
 def keyFile = rootProject.file('keystore.properties')
 if (keyFile.exists()) keyFile.withInputStream { keyProps.load(it) }
+// VINDICA_PLAY=1 — версия для Google Play (scripts/play.js): свой id, свои права и строки, свой ключ загрузки.
+// Ключ берётся из переменных среды; без него сборка выходит неподписанной, открытым ключом она не подписывается никогда
+def play = System.getenv('VINDICA_PLAY') == '1'
+def upKey = System.getenv('PLAY_KEYSTORE')
 def buildNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
 
 android {
     namespace = "app.vindica.diary"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "app.vindica.diary"
+        applicationId play ? "com.vindicatetibi.app" : "app.vindica.diary"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode = buildNo
@@ -22,7 +26,19 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    if (play) sourceSets {
+        release { manifest.srcFile 'src/play/AndroidManifest.xml'; res.srcDirs = ['src/play/res'] }
+        debug { manifest.srcFile 'src/play/AndroidManifest.xml'; res.srcDirs = ['src/play/res'] }
+    }
     signingConfigs {
+        upload {
+            if (upKey) {
+                storeFile = file(upKey)
+                storePassword = System.getenv('PLAY_KEY_PASSWORD')
+                keyAlias = 'upload'
+                keyPassword = System.getenv('PLAY_KEY_PASSWORD')
+            }
+        }
         release {
             if (keyProps['storeFile']) {
                 storeFile = rootProject.file(keyProps['storeFile'])
@@ -36,7 +52,7 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            signingConfig = keyProps['storeFile'] ? signingConfigs.release : signingConfigs.debug
+            signingConfig = play ? (upKey ? signingConfigs.upload : null) : keyProps['storeFile'] ? signingConfigs.release : signingConfigs.debug
         }
     }
     lint {

@@ -155,6 +155,7 @@ public class VindicaWidgetPlugin extends Plugin {
             r.put("lon", p.lon);
             r.put("name", p.name);
             r.put("at", p.at);
+            if (p.man) r.put("src", "man");
         }
         r.put("perm", word(getPermissionState("location")));
         r.put("always", always());
@@ -170,6 +171,29 @@ public class VindicaWidgetPlugin extends Plugin {
         if (getPermissionState("location") != PermissionState.GRANTED) return "prompt";
         if (android.os.Build.VERSION.SDK_INT < 29) return "granted";
         return word(getPermissionState("always"));
+    }
+
+    /* a town chosen from the list, for those who keep their location to themselves */
+    @PluginMethod
+    public void setPlace(PluginCall call) {
+        Double la = call.getDouble("lat"), lo = call.getDouble("lon");
+        if (la == null || lo == null || Math.abs(la) > 90 || Math.abs(lo) > 180) {
+            call.reject("place");
+            return;
+        }
+        try {
+            HeroPlace.put(getContext(), la, lo, call.getString("name", ""), call.getString("lang", "en"));
+            call.resolve(place());
+        } catch (Exception e) {
+            call.reject("place");
+        }
+    }
+
+    /* «Удалить все данные»: the phone clears everything the app keeps, as its own settings do, and closes it */
+    @PluginMethod
+    public void wipe(PluginCall call) {
+        android.app.ActivityManager am = (android.app.ActivityManager) getContext().getSystemService(android.content.Context.ACTIVITY_SERVICE);
+        if (am == null || !am.clearApplicationUserData()) call.reject("wipe");
     }
 
     /* the wallpaper finds the town by itself: first the place while in use, then «always» (Android shows its own page) */
