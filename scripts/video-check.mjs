@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
-const run = c => execSync(c, { encoding: 'utf8', maxBuffer: 5e7 });
-const sh = c => { for (let i = 0; ; i++) try { return run(c); } catch (e) { if (i > 5) throw e; console.log('retry', c, String(e.stderr || '')); try { run('sleep 8; adb wait-for-device'); } catch (_) {} } };
+const run = c => execSync(c, { encoding: 'utf8', maxBuffer: 5e7, timeout: 60000 });
+const sh = c => { for (let i = 0; ; i++) try { return run(c); } catch (e) { if (i > 3) throw e; console.log('retry', c, String(e.stderr || '')); try { run('sleep 8; timeout 40 adb wait-for-device'); } catch (_) {} } };
 const wait = s => new Promise(r => setTimeout(r, s * 1000));
 const OUT = 'shots', log = [];
 const say = (k, v) => { log.push(k + ': ' + (typeof v === 'string' ? v : JSON.stringify(v))); console.log(log.at(-1)); fs.writeFileSync(OUT + '/log.txt', log.join('\n')); };
@@ -10,7 +10,8 @@ const A = 'app.vindica.diary/.MainActivity';
 const share = (t, s) => sh(`adb shell "am start -W -a android.intent.action.SEND -t text/plain -n ${A} --es android.intent.extra.TEXT '${t}' --es android.intent.extra.SUBJECT '${s}'"`);
 fs.mkdirSync(OUT, { recursive: true });
 let id = 0;
-async function ev(js) {
+const ev = js => Promise.race([ev0(js), new Promise((_, j) => setTimeout(() => j(new Error('no answer: ' + js.slice(0, 80))), 45000))]);
+async function ev0(js) {
   const pid = sh('adb shell pidof app.vindica.diary').trim();
   sh(`adb forward tcp:9333 localabstract:webview_devtools_remote_${pid}`);
   const L = await (await fetch('http://localhost:9333/json')).json(), t = L.find(x => x.type === 'page' && /localhost/.test(x.url)) || L[0];
@@ -40,3 +41,4 @@ try {
   say('after back', await ev(`[!!document.fullscreenElement,document.querySelector('#sheet').hidden]`));
   sh('adb shell input keyevent 4'); await wait(2); say('after back 2', await ev(`[!!document.fullscreenElement,document.querySelector('#sheet').hidden]`));
 } catch (e) { say('FAILED', String(e && e.stack || e)); try { fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d -b crash -b main -t 1500')); } catch (_) {} try { shot('x'); } catch (_) {} }
+process.exit(0);

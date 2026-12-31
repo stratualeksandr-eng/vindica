@@ -5,6 +5,10 @@ on:
     branches: [video-dev]
   workflow_dispatch:
 
+concurrency:
+  group: video-check
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -35,8 +39,12 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Эмулятор и снимки
+        timeout-minutes: 12
         uses: reactivecircus/android-emulator-runner@v2
         with:
+          ram-size: 4096M
+          cores: 4
+          disk-size: 6G
           api-level: 34
           arch: x86_64
           target: google_apis
