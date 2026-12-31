@@ -20,8 +20,9 @@ jobs:
       matrix:
         include:
           - { n: 1, api: 33, gpu: '-gpu guest', old: '' }
-          - { n: 2, api: 33, gpu: '-gpu guest', old: 'yes' }
-          - { n: 3, api: 30, gpu: '-gpu guest', old: '' }
+          - { n: 2, api: 33, gpu: '-gpu guest', old: '' }
+          - { n: 3, api: 35, gpu: '-gpu guest', old: '' }
+          - { n: 4, api: 34, gpu: '-gpu guest', old: '' }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6

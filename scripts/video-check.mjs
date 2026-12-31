@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 const run = c => execSync(c, { encoding: 'utf8', maxBuffer: 5e7, timeout: 60000 });
-const sh = c => { for (let i = 0; ; i++) try { return run(c); } catch (e) { if (i > 3) throw e; console.log('retry', c, String(e.stderr || '')); try { run('sleep 8; timeout 40 adb wait-for-device'); } catch (_) {} } };
+const sh = c => { for (let i = 0; ; i++) try { return run(c); } catch (e) { if (i > 3 || /pidof/.test(c)) throw e; console.log('retry', c, String(e.stderr || '')); try { run('sleep 8; timeout 40 adb wait-for-device'); } catch (_) {} } };
 const wait = s => new Promise(r => setTimeout(r, s * 1000));
 const OUT = 'shots', log = [];
 const say = (k, v) => { log.push(k + ': ' + (typeof v === 'string' ? v : JSON.stringify(v))); console.log(log.at(-1)); fs.writeFileSync(OUT + '/log.txt', log.join('\n')); };
@@ -20,12 +20,7 @@ async function ev0(js) {
   ws.close(); return v;
 }
 const T = s => ev(`(()=>{const e=document.querySelector('${s}');return e&&!e.hidden?e.innerText.replace(/\\n+/g,' | ').slice(0,300):null})()`);
-try {
-  await wait(25);
-  sh('adb install -r ' + process.argv[2]);
-  sh('adb shell pm grant app.vindica.diary android.permission.POST_NOTIFICATIONS || true');
-  try { run('adb shell pm grant app.vindica.diary android.permission.ACCESS_COARSE_LOCATION'); run('adb logcat -G 8M'); } catch (_) {}
-  say('resolves', sh(`adb shell cmd package query-activities --brief -a android.intent.action.SEND -t text/plain`).split('\n').filter(x => /vindica/.test(x)).join());
+async function scenario() {
   sh(`adb shell am start -W -n ${A}`); await wait(12);
   await ev(`localStorage.setItem('vindica.lang','ru');localStorage.setItem('vindica.ptg',Date.now());localStorage.setItem('vindica.ptw',Date.now());1`);
   sh('adb shell am force-stop app.vindica.diary');
@@ -41,5 +36,13 @@ try {
   sh('adb shell input keyevent 4'); await wait(3); shot('5-back');
   say('after back', await ev(`[!!document.fullscreenElement,document.querySelector('#sheet').hidden]`));
   sh('adb shell input keyevent 4'); await wait(2); say('after back 2', await ev(`[!!document.fullscreenElement,document.querySelector('#sheet').hidden]`));
+}
+try {
+  await wait(75);
+  sh('adb install -r ' + process.argv[2]);
+  sh('adb shell pm grant app.vindica.diary android.permission.POST_NOTIFICATIONS || true');
+  try { run('adb shell pm grant app.vindica.diary android.permission.ACCESS_COARSE_LOCATION'); run('adb logcat -G 8M'); } catch (_) {}
+  say('resolves', sh(`adb shell cmd package query-activities --brief -a android.intent.action.SEND -t text/plain`).split('\n').filter(x => /vindica/.test(x)).join());
+  for (let n = 1; ; n++) { try { say('try', n); await scenario(); break; } catch (e) { say('broke', String(e).slice(0, 300)); if (n >= 3) throw e; try { run('adb shell pm clear app.vindica.diary'); run('adb shell pm grant app.vindica.diary android.permission.ACCESS_COARSE_LOCATION'); run('adb shell pm grant app.vindica.diary android.permission.POST_NOTIFICATIONS'); } catch (_) {} } }
 } catch (e) { say('FAILED', String(e && e.stack || e)); try { fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d -b crash') + '\n=====EXIT\n' + sh('adb shell dumpsys activity exit-info app.vindica.diary') + '\n=====\n' + sh('adb logcat -d | grep -iE "vindica|chromium|capacitor|libc |DEBUG|lowmemory" | tail -400')); } catch (_) {} try { shot('x'); } catch (_) {} }
 process.exit(0);
