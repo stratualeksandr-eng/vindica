@@ -1,5 +1,6 @@
 // Версия для Google Play: берёт готовую веб-часть (после prepare-www.js) и меняет в ней то, что годится только для личной:
-// без GitHub-синхронизации, ключа Claude, обновления мимо магазина, притчи и гербов; погода MET Norway, города из своего
+// без GitHub-синхронизации, ключа Claude, обновления мимо магазина и притчи (гербов нет и в личной: фон «Стоя» или «Мрамор»);
+// погода MET Norway, города из своего
 // списка, полное удаление данных, политика конфиденциальности. Каждая замена обязана найти своё место, иначе сборка падает.
 //   node scripts/play.js www
 const fs = require('fs'), path = require('path');
@@ -59,9 +60,8 @@ r("function ptOn(){return APP&&modOn('pt')}", "function ptOn(){return false}");
 r("&&!(x[0]==='pt'&&!APP))}", "&&x[0]!=='pt')}");
 r("if(k==='pt'||k==='pz'||k==='gm'||k==='sk'||k==='vid'||k==='bw'||k==='rn'||k==='tm')return true;", "");
 r("function gbGo(){", "function gbGo(){return;");
-r("'<span>Солнечные часы, погода, герб города и флаг страны — там, где ты.</span>'", "'<span>Солнечные часы, небо и погода — там, где ты.</span>'");
-r("Гербы и флаги — Wikimedia Commons, места — © участники OpenStreetMap.", "Погода — MET Norway, города — GeoNames, лицензия CC BY 4.0.", '*');
-r("Arms and flags — Wikimedia Commons, places — © OpenStreetMap contributors.", "Weather — MET Norway, towns — GeoNames, licence CC BY 4.0.");
+r("Погода — Open-Meteo, лицензия CC BY 4.0.", "Погода — MET Norway, города — GeoNames, лицензия CC BY 4.0.", '*');
+r("Weather — Open-Meteo, licence CC BY 4.0.", "Weather — MET Norway, towns — GeoNames, licence CC BY 4.0.");
 s = s.replace(/("Погода — MET Norway, города — GeoNames, лицензия CC BY 4\.0\.":")(?!Weather)[^"]*"/, '$1Vremea — MET Norway, orașele — GeoNames, licența CC BY 4.0."');
 r("try{first=localStorage.getItem(PLK+'.asked')!=='1';localStorage.setItem(PLK+'.asked','1')}catch(e){}", "");
 r("if(!p||p.display!=='granted')await NLN.requestPermissions()", "");
