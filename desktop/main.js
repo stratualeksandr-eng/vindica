@@ -101,6 +101,8 @@ app.whenReady().then(() => {
     if (!f.startsWith(WWW) || !fs.existsSync(f)) return new Response('Not found', { status: 404 });
     return net.fetch(pathToFileURL(f).toString());
   });
+  // «Видео»: YouTube plays only for a page that names itself, and app:// has no such name: the player is told the app's site
+  session.defaultSession.webRequest.onBeforeSendHeaders({ urls: ['https://www.youtube-nocookie.com/embed/*'] }, (d, cb) => cb({ requestHeaders: { ...d.requestHeaders, Referer: 'https://stratualeksandr-eng.github.io/vindica/' } }));
   session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(['notifications', 'clipboard-sanitized-write', 'clipboard-read', 'fullscreen'].includes(perm)));
   session.defaultSession.setPermissionCheckHandler((wc, perm) => ['notifications', 'clipboard-sanitized-write', 'clipboard-read'].includes(perm));
   // the first start: start with the computer, quietly in the tray (the menu switches it off)
