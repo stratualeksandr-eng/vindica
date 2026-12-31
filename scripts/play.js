@@ -93,6 +93,10 @@ const NEW = { // русский: [ro, en]
   "Или выбери город": ["Sau alege orașul", "Or choose a town"], "Город": ["Orașul", "Town"], "Ничего не нашлось. Напиши иначе или выбери город покрупнее.": ["Nu am găsit nimic. Scrie altfel sau alege un oraș mai mare.", "Nothing found. Spell it differently or choose a larger town."],
   "Точные напоминания": ["Mementouri exacte", "Exact reminders"], "Android может задерживать напоминания. Разреши приложению точное время, и они придут минута в минуту.": ["Android poate întârzia mementourile. Permite aplicației ora exactă și vor veni la minut.", "Android may delay reminders. Allow the app exact timing and they will arrive to the minute."], "Разрешить точное время": ["Permite ora exactă", "Allow exact timing"], "Точное время уже разрешено.": ["Ora exactă este deja permisă.", "Exact timing is already allowed."],
   "Напоминания могут опаздывать": ["Mementourile pot întârzia", "Reminders may arrive late"], "Разрешить": ["Permite", "Allow"],
+  "Сделать первую запись": ["Fă prima însemnare", "Make the first entry"],
+  "10–15 минут в день, колоды вперемешку.": ["10–15 minute pe zi, pachetele amestecate.", "10–15 minutes a day, decks mixed together."],
+  "Скажи слово вслух, повтори фразу за диктором, напиши своё предложение.": ["Spune cuvântul cu voce tare, repetă fraza după vorbitor, scrie propria propoziție.", "Say the word aloud, repeat the phrase after the speaker, write your own sentence."],
+  "утренняя тренировка": ["antrenamentul de dimineață", "morning workout"], "люди рядом": ["oamenii de lângă mine", "people close to me"], "тишина дома": ["liniștea de acasă", "quiet at home"], "разговор с близким": ["discuția cu cineva drag", "a talk with someone close"], "прогулка в горах": ["plimbarea la munte", "a walk in the mountains"], "закрытый объект": ["un proiect încheiat", "a finished project"], "хороший сон": ["somnul bun", "good sleep"], "новая книга": ["o carte nouă", "a new book"], "помощь коллеги": ["ajutorul unui coleg", "a colleague’s help"], "простой ужин": ["cina simplă", "a simple dinner"],
   "по выбранному городу": ["după orașul ales", "by the chosen town"],
 };
 r("На этом устройстве, внутри приложения. Их видишь только ты. Чтобы записи были на всех устройствах, включи синхронизацию ниже.'", "На этом устройстве, внутри приложения. Их видишь только ты. Копию можно сохранить ниже.'");
@@ -102,6 +106,12 @@ r("Проверяет Claude, когда он подключён: в Claude ил
 r("Нужна для Memento mori и гороскопа на «Сегодня».</p>${natHtml()}", "${modOn('moon')?'Нужна для Memento mori и гороскопа на «Сегодня».':'Нужна для Memento mori.'}</p>${modOn('moon')?natHtml():''}");
 r('Нужна для Memento mori и гороскопа на «Сегодня».</p>', 'Нужна для Memento mori.</p>');
 r("+(P?'по местоположению':'по часовому поясу')+", "+(P?P.src==='man'?'по выбранному городу':'по местоположению':'по часовому поясу')+");
+
+/* недопереведённое */
+r("напиши своё предложение — его проверит Claude, если он подключён.'", "напиши своё предложение.'");
+r("' Книгу можно открыть и прямо", "' <span>Книгу можно открыть и прямо");
+r("«Открыть с помощью» → «Верни себя себе».':''}</p>", "«Открыть с помощью» → «Верни себя себе».</span>':''}</p>");
+r("'помощь коллеги','простой ужин'];", "'помощь коллеги','простой ужин'].map(trS);");
 
 /* ---------- чего добавилось: город из списка, точные напоминания, политика, полное удаление ---------- */
 const PLF = `<form class="nat-f" id="plc-f" autocomplete="off"><input class="birth" id="plc-in" maxlength="60" placeholder="Город" aria-label="Или выбери город" enterkeyhint="search"><button type="submit" class="btn ghost sm">\${ic('search')}Найти</button></form><div class="nat-res" id="plc-res" hidden></div>`;
