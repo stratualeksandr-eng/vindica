@@ -33,7 +33,7 @@ async function scenario() {
   await ev(`document.querySelector('[data-close]')?.click();document.querySelector('.tab[data-tab=practices]').click();1`); await wait(1);
   await ev(`document.querySelector('#guides [data-guide=timer]').click();1`); await wait(1); await ev(`document.querySelector('[data-tmm="5"]').click();1`);
   await ev(`(()=>{const n=Date.now;Date.now=()=>n()-275000;document.querySelector('#tm-go').click();Date.now=n;return 1})()`); await wait(4);
-  say('timer', await T('#tm-l')); shot('6-timer'); run('adb shell input keyevent KEYCODE_HOME'); await wait(45);
+  say('timer', await T('#tm-x')); say('focus', run('adb shell dumpsys window | grep mCurrentFocus').trim()); shot('6-timer'); run('adb shell input keyevent KEYCODE_HOME'); await wait(45);
   const nt = run('adb shell dumpsys notification --noredact'); say('timer rang', { shown: /770077/.test(nt.split('mArchive')[0]), sound: (nt.match(/mId='tm'[^\n]*?mSound=(\S+?),/) || [])[1] || (nt.match(/android\.resource:\/\/[^ ,]*bell/) || [])[0] || 'none' });
   run('adb shell cmd statusbar expand-notifications'); await wait(3); shot('7-bell'); run('adb shell cmd statusbar collapse');
   run(`adb shell am start -W -n ${A}`); await wait(4); say('question', (await T('#tm-x') || '').slice(0, 160)); shot('8-question');
@@ -47,6 +47,6 @@ async function scenario() {
 }
 try {
   await wait(75); run('adb install -r ' + process.argv[2]);
-  for (let n = 1; ; n++) { try { say('try', n); await scenario(); break; } catch (e) { say('broke', String(e).slice(0, 300)); if (n >= 3) throw e; try { run('adb shell pm clear ' + ID); } catch (_) {} } }
+  for (let n = 1; ; n++) { try { say('try', n); await scenario(); break; } catch (e) { say('broke', String(e).slice(0, 300)); try { fs.writeFileSync(OUT + '/crash' + n + '.txt', run('adb logcat -d -b crash -t 300') + run('adb logcat -d -b main -t 400')); } catch (_) {} if (n >= 3) throw e; try { run('adb shell pm clear ' + ID); } catch (_) {} } }
 } catch (e) { say('FAILED', String(e && e.stack || e)); try { shot('x'); fs.writeFileSync(OUT + '/logcat.txt', run('adb logcat -d -b crash -b main -t 1500')); } catch (_) {} }
 process.exit(0);
