@@ -15,6 +15,13 @@ permissions:
 jobs:
   shot:
     name: «На сегодня» на эмуляторе
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: 1, api: 34, gpu: '-gpu swiftshader_indirect -feature -Vulkan' }
+          - { n: 2, api: 35, gpu: '-gpu swiftshader' }
+          - { n: 3, api: 33, gpu: '-gpu guest' }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -39,17 +46,17 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Эмулятор и снимки
-        timeout-minutes: 12
+        timeout-minutes: 14
         uses: reactivecircus/android-emulator-runner@v2
         with:
           ram-size: 4096M
           cores: 4
           disk-size: 6G
-          api-level: 34
+          api-level: ${{ matrix.api }}
           arch: x86_64
           target: google_apis
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window ${{ matrix.gpu }} -noaudio -no-boot-anim -camera-back none
           script: node scripts/video-check.mjs android/app/build/outputs/apk/debug/app-debug.apk
       - name: Снимки в ветку video-check
         if: always()
@@ -58,7 +65,7 @@ jobs:
           tail -60 /tmp/build.txt > shots/build.txt || true
           cd shots
           git init -q
-          git checkout -q -b video-check
+          git checkout -q -b video-check-${{ matrix.n }}
           git add -A
           git -c user.name=ci -c user.email=ci@localhost commit -q --allow-empty -m "Виджет ${GITHUB_SHA::7}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" video-check
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" video-check-${{ matrix.n }}
