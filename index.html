@@ -3541,8 +3541,18 @@ function skyUpdate(){
 /* the scheme we want is pinned on <html>, so a host page cannot paint our night in day colours */
 function lookWant(){const r=document.documentElement,l=r.getAttribute('data-look');return l==='dark'||l==='light'?l:r.dataset.theme==='dark'||r.dataset.theme==='light'?r.dataset.theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
 let LKN=0;
-function lookPin(){const r=document.documentElement,w=lookWant();if(r.style.getPropertyValue('color-scheme')===w&&r.style.getPropertyPriority('color-scheme')==='important')return false;if(++LKN>40)return false;setTimeout(()=>{LKN=Math.max(0,LKN-1)},2000);r.style.setProperty('color-scheme',w,'important');return true}
-function schemeDark(){let p=document.getElementById('cs-probe');if(!p){p=document.createElement('i');p.id='cs-probe';p.setAttribute('aria-hidden','true');p.style.cssText='position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none;color:light-dark(#000,#fff)';(document.body||document.documentElement).appendChild(p)}return getComputedStyle(p).color==='rgb(255, 255, 255)'}
+function lookPin(){ldShim();const r=document.documentElement,w=lookWant();if(r.style.getPropertyValue('color-scheme')===w&&r.style.getPropertyPriority('color-scheme')==='important')return false;if(++LKN>40)return false;setTimeout(()=>{LKN=Math.max(0,LKN-1)},2000);r.style.setProperty('color-scheme',w,'important');return true}
+/* an older WebView (before 2024) does not know light-dark(): there each pair in the styles becomes the colour of the scheme in use */
+const LDOK=!!(window.CSS&&CSS.supports&&CSS.supports('color','light-dark(#000,#fff)'));let LDW='';
+function ldPick(t,dark){
+  let o='',i=0;for(;;){const a=t.indexOf('light-dark(',i);if(a<0)return o+t.slice(i);o+=t.slice(i,a);let d=0,c=-1,k=a+11;for(;k<t.length;k++){const h=t[k];if(h==='(')d++;else if(h===')'){if(!d)break;d--}else if(h===','&&!d&&c<0)c=k}
+    o+=(dark?t.slice(c+1,k):t.slice(a+11,c)).trim();i=k+1}
+}
+function ldShim(){
+  if(LDOK)return;const w=lookWant();if(LDW===w)return;LDW=w;
+  document.querySelectorAll('style').forEach(e=>{if(e.__ld==null)e.__ld=e.textContent.includes('light-dark(')?e.textContent:'';if(e.__ld)e.textContent=ldPick(e.__ld,w==='dark')});
+}
+function schemeDark(){if(!LDOK)return lookWant()==='dark';let p=document.getElementById('cs-probe');if(!p){p=document.createElement('i');p.id='cs-probe';p.setAttribute('aria-hidden','true');p.style.cssText='position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none;color:light-dark(#000,#fff)';(document.body||document.documentElement).appendChild(p)}return getComputedStyle(p).color==='rgb(255, 255, 255)'}
 try{new MutationObserver(()=>{if(lookPin())skyUpdate()}).observe(document.documentElement,{attributes:true,attributeFilter:['style','data-theme']})}catch(e){}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{lookPin();skyUpdate()})}catch(e){}
 function applyLook(v){
@@ -12156,7 +12166,7 @@ function fabSeen(){try{localStorage.setItem('vindica.fabhint','1')}catch(e){}con
 {
   let n=0;const go=()=>{
     let s='1';try{s=localStorage.getItem('vindica.fabhint')}catch(e){}if(s||n++>200)return;
-    const busy=document.body.dataset.tab!=='today'||SH||document.hidden||S.status==='boot'||S.status==='loading'||!$('#kb-host').hidden||document.querySelector('#ptg,.app-pill,dialog[open],#toast.on')||(typeof RDR==='object'&&RDR.on)||(typeof OB==='object'&&OB.open);
+    const busy=document.body.dataset.tab!=='today'||SH||document.hidden||S.status==='boot'||S.status==='loading'||!$('#kb-host').hidden||document.querySelector('#ptg,.app-pill,dialog[open],#toast.on,#nw-card:not([hidden])')||(typeof RDR==='object'&&RDR.on)||(typeof OB==='object'&&OB.open);
     if(busy)return setTimeout(go,2500);
     document.body.insertAdjacentHTML('beforeend',`<div class="fab-h" id="fab-h" translate="no" role="status"><p>${gl('Удерживай «+», и сразу откроется чистая заметка','Ține apăsat pe „+” și se deschide imediat o notiță nouă','Hold “+” and a clean note opens at once')}</p></div>`);
     /* once in a lifetime: it goes by itself after six seconds, or at the first touch anywhere */
