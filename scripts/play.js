@@ -58,7 +58,7 @@ r("var PT_SRC='https://raw.githubusercontent.com/stratualeksandr-eng/vindica/pri
 r("  if(!APP||PT.busy)return;", "  return;");
 r("function ptOn(){return APP&&modOn('pt')}", "function ptOn(){return false}");
 r("&&!(x[0]==='pt'&&!APP))}", "&&x[0]!=='pt')}");
-r("if(k==='pt'||k==='pz'||k==='gm'||k==='sk'||k==='vid'||k==='bw'||k==='rn'||k==='tm')return true;", "");
+r("if(k==='pt'||k==='pz'||k==='gm'||k==='sk'||k==='vid'||k==='bw'||k==='rn'||k==='tm'||k==='rc')return true;", "");
 r("function gbGo(){", "function gbGo(){return;");
 r("Погода — Open-Meteo, лицензия CC BY 4.0.", "Погода — MET Norway, города — GeoNames, лицензия CC BY 4.0.", '*');
 r("Weather — Open-Meteo, licence CC BY 4.0.", "Weather — MET Norway, towns — GeoNames, licence CC BY 4.0.");

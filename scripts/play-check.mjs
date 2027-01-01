@@ -30,13 +30,31 @@ async function scenario() {
   await ev(`document.querySelector('[data-play=privacy]').click();1`); await wait(2); say('privacy', (await T('#sheet') || '').slice(0, 120)); shot('4-privacy');
   /* таймер решимости: сдвинутые часы оставляют ему 25 секунд, приложение уходит с экрана, звонит телефон */
   try { run(`adb shell pm grant ${ID} android.permission.POST_NOTIFICATIONS`); } catch (e) {}
+  /* тишина: «Не беспокоить» разрешено заранее (как это сделал бы человек в настройках); таймер её включает, звон снимает и слышен сквозь неё */
+  const zen = () => { let g = '', f = ''; try { g = run('adb shell settings get global zen_mode').trim(); } catch (e) {} try { f = (run('adb shell dumpsys notification').match(/mZenMode=(\S+)/) || [])[1] || ''; } catch (e) {} return g + '/' + f; };
+  try { run(`adb shell cmd notification allow_dnd ${ID}`); } catch (e) { say('allow_dnd', String(e).slice(0, 160)); }
+  try { run(`adb shell appops set ${ID} SCHEDULE_EXACT_ALARM allow`); } catch (e) {}
+  say('zen before', zen());
   await ev(`document.querySelector('[data-close]')?.click();document.querySelector('.tab[data-tab=practices]').click();1`); await wait(1);
   await ev(`document.querySelector('#guides [data-guide=timer]').click();1`); await wait(1); await ev(`document.querySelector('[data-tmm="5"]').click();1`);
   await ev(`(()=>{const n=Date.now;Date.now=()=>n()-275000;document.querySelector('#tm-go').click();Date.now=n;return 1})()`); await wait(4);
-  say('timer', await T('#tm-x')); say('focus', run('adb shell dumpsys window | grep mCurrentFocus').trim()); shot('6-timer'); run('adb shell input keyevent KEYCODE_HOME'); await wait(45);
-  const nt = run('adb shell dumpsys notification --noredact'); say('timer rang', { shown: /770077/.test(nt.split('mArchive')[0]), sound: (nt.match(/mId='tm'[^\n]*?mSound=(\S+?),/) || [])[1] || (nt.match(/android\.resource:\/\/[^ ,]*bell/) || [])[0] || 'none' });
+  say('timer', await T('#tm-x')); say('focus', run('adb shell dumpsys window | grep mCurrentFocus').trim());
+  say('quiet on', { zen: zen(), tm: await ev(`localStorage.getItem('vindica.tm')`), line: await ev(`(document.querySelector('.tm-qs')||{}).innerText||''`) });
+  shot('6-timer'); run('adb shell input keyevent KEYCODE_HOME'); await wait(45);
+  const nt = run('adb shell dumpsys notification --noredact'), live = nt.split('mArchive')[0], rec = (live.match(/id=770077[\s\S]*?(?=NotificationRecord\(|$)/) || [''])[0];
+  say('timer rang', { shown: /770077/.test(live), channel: (rec.match(/channel=(\w+)/) || [])[1] || '?', intercepted: /intercept=true/.test(rec), tma: /mId='tma'[^\n]*USAGE_ALARM/.test(nt), sound: (nt.match(/mId='tma'[^\n]*?mSound=(\S+?),/) || nt.match(/mId='tm'[^\n]*?mSound=(\S+?),/) || [])[1] || 'none' });
+  say('zen after bell', zen());
   run('adb shell cmd statusbar expand-notifications'); await wait(3); shot('7-bell'); run('adb shell cmd statusbar collapse');
   run(`adb shell am start -W -n ${A}`); await wait(4); say('question', (await T('#tm-x') || '').slice(0, 160)); shot('8-question');
+  /* раньше срока: тишина уходит вместе с таймером; своё «Не беспокоить» человека таймер не трогает */
+  await ev(`(()=>{const a=document.getElementById('tm-a');if(a){a.value='проверка';a.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('tm-f').requestSubmit()}return 1})()`); await wait(2);
+  await ev(`openTimer(5);1`); await wait(2); await ev(`document.querySelector('#tm-go').click();1`); await wait(4);
+  say('quiet 2', zen()); await ev(`document.querySelector('#tm-end').click();1`); await wait(3); say('zen after early end', zen());
+  try { run('adb shell cmd notification set_dnd priority'); } catch (e) {} await wait(2); say('own zen', zen());
+  await ev(`document.querySelector('#tm-go').click();1`); await wait(4); say('own quiet', { zen: zen(), toast: await ev(`document.getElementById('toast').textContent`) });
+  await ev(`document.querySelector('#tm-end').click();1`); await wait(3); say('own after end', zen());
+  try { run('adb shell cmd notification set_dnd off'); } catch (e) {} await wait(1); say('zen off', zen());
+  await ev(`document.querySelector('[data-close]')?.click();1`); await wait(1);
   run(`adb shell am force-stop ${ID}`); run(`adb shell am start -W -n ${A}`); await wait(9); await ev(LIGHT);
   say('second start', await T('#g-hour')); say('sheet', await ev(`document.querySelector('#sheet').hidden`));
   await ev(`document.querySelector('.tab[data-tab=entries]').click();1`); await wait(1); await ev(`document.querySelector('#btn-settings').click();1`); await wait(2);
