@@ -1,0 +1,499 @@
+{
+ "v": 1,
+ "eps": [
+  {
+   "n": 1,
+   "date": "2026-12-21",
+   "theme": "towers-30",
+   "cat": "discipline",
+   "sec": 18.4,
+   "lat": "NVLLA DIES SINE LINEA",
+   "ru": {
+    "title": "Кто поднимется выше за 30 дней?",
+    "moral": [
+     "Не нужно прыгать.",
+     "Нужно не пропускать."
+    ],
+    "sub": "Ни дня без строчки.",
+    "video": "media/ep001-ru.mp4",
+    "poster": "media/ep001-ru.jpg"
+   },
+   "ro": {
+    "title": "Cine urcă mai sus în 30 de zile?",
+    "moral": [
+     "Fără salturi.",
+     "Fără zile sărite."
+    ],
+    "sub": "Nicio zi fără o linie.",
+    "video": "media/ep001-ro.mp4",
+    "poster": "media/ep001-ro.jpg"
+   },
+   "en": {
+    "title": "Who climbs higher in 30 days?",
+    "moral": [
+     "No need to leap.",
+     "Just don’t skip."
+    ],
+    "sub": "No day without a line.",
+    "video": "media/ep001-en.mp4",
+    "poster": "media/ep001-en.jpg"
+   }
+  },
+  {
+   "n": 2,
+   "date": "2026-12-22",
+   "theme": "control",
+   "cat": "philosophy",
+   "sec": 21.8,
+   "lat": "FATA VOLENTEM DVCVNT, NOLENTEM TRAHVNT",
+   "ru": {
+    "title": "На что ты тратишь силы?",
+    "moral": [
+     "Не всё в твоей власти.",
+     "Твой шаг — всегда."
+    ],
+    "sub": "Судьба ведёт согласного и тащит несогласного. — Сенека",
+    "video": "media/ep002-ru.mp4",
+    "poster": "media/ep002-ru.jpg"
+   },
+   "ro": {
+    "title": "Pe ce îți consumi energia?",
+    "moral": [
+     "Nu totul depinde de tine.",
+     "Pasul tău — mereu."
+    ],
+    "sub": "Soarta îl duce pe cel ce vrea și-l târăște pe cel ce nu vrea. — Seneca",
+    "video": "media/ep002-ro.mp4",
+    "poster": "media/ep002-ro.jpg"
+   },
+   "en": {
+    "title": "Where does your energy go?",
+    "moral": [
+     "Not everything is up to you.",
+     "Your next step always is."
+    ],
+    "sub": "Fate leads the willing and drags the unwilling. — Seneca",
+    "video": "media/ep002-en.mp4",
+    "poster": "media/ep002-en.jpg"
+   }
+  },
+  {
+   "n": 3,
+   "date": "2026-12-23",
+   "theme": "snowball",
+   "cat": "finance",
+   "sec": 19.9,
+   "lat": "VIRES ACQVIRIT EVNDO",
+   "ru": {
+    "title": "Почему он вырос в конце?",
+    "moral": [
+     "Не прерывай рост —",
+     "он ускоряется."
+    ],
+    "sub": "Набирает силу на ходу. — Вергилий",
+    "video": "media/ep003-ru.mp4",
+    "poster": "media/ep003-ru.jpg"
+   },
+   "ro": {
+    "title": "De ce a crescut la final?",
+    "moral": [
+     "Nu opri creșterea —",
+     "ea prinde viteză."
+    ],
+    "sub": "Prinde putere din mers. — Vergiliu",
+    "video": "media/ep003-ro.mp4",
+    "poster": "media/ep003-ro.jpg"
+   },
+   "en": {
+    "title": "Why did it grow at the end?",
+    "moral": [
+     "Keep it rolling —",
+     "let it snowball."
+    ],
+    "sub": "It gains strength as it goes. — Virgil",
+    "video": "media/ep003-en.mp4",
+    "poster": "media/ep003-en.jpg"
+   }
+  },
+  {
+   "n": 4,
+   "date": "2026-12-24",
+   "theme": "hourglass-3h",
+   "cat": "time",
+   "sec": 21.3,
+   "lat": "OMNIA ALIENA SVNT, TEMPVS TANTVM NOSTRVM EST",
+   "ru": {
+    "title": "Куда уходят 3 часа в день?",
+    "moral": [
+     "Время не тратится.",
+     "Оно куда-то вкладывается."
+    ],
+    "sub": "Всё чужое, лишь время наше. — Сенека",
+    "video": "media/ep004-ru.mp4",
+    "poster": "media/ep004-ru.jpg"
+   },
+   "ro": {
+    "title": "Unde se duc 3 ore pe zi?",
+    "moral": [
+     "Timpul nu se cheltuie.",
+     "Se investește — undeva."
+    ],
+    "sub": "Totul e străin, doar timpul e al nostru. — Seneca",
+    "video": "media/ep004-ro.mp4",
+    "poster": "media/ep004-ro.jpg"
+   },
+   "en": {
+    "title": "Where do 3 hours a day go?",
+    "moral": [
+     "Time isn’t spent.",
+     "It’s invested — somewhere."
+    ],
+    "sub": "Nothing is ours but time. — Seneca",
+    "video": "media/ep004-en.mp4",
+    "poster": "media/ep004-en.jpg"
+   }
+  },
+  {
+   "n": 5,
+   "date": "2026-12-25",
+   "theme": "well-30",
+   "cat": "discipline",
+   "sec": 21.7,
+   "lat": "PERFER ET OBDVRA",
+   "ru": {
+    "title": "Почему нельзя бросать за метр до воды?",
+    "moral": [
+     "Не меняй колодец.",
+     "Копай глубже."
+    ],
+    "sub": "Терпи и крепись. — Овидий",
+    "video": "media/ep005-ru.mp4",
+    "poster": "media/ep005-ru.jpg"
+   },
+   "ro": {
+    "title": "De ce să renunți la un metru de apă?",
+    "moral": [
+     "Nu schimba fântâna.",
+     "Sapă mai adânc."
+    ],
+    "sub": "Rabdă și fii tare. — Ovidiu",
+    "video": "media/ep005-ro.mp4",
+    "poster": "media/ep005-ro.jpg"
+   },
+   "en": {
+    "title": "Why quit a meter short?",
+    "moral": [
+     "Don’t switch wells.",
+     "Dig deeper."
+    ],
+    "sub": "Endure and hold firm. — Ovid",
+    "video": "media/ep005-en.mp4",
+    "poster": "media/ep005-en.jpg"
+   }
+  },
+  {
+   "n": 6,
+   "date": "2026-12-26",
+   "theme": "wall-fear",
+   "cat": "philosophy",
+   "sec": 20.2,
+   "lat": "NON QVIA DIFFICILIA SVNT NON AVDEMVS",
+   "ru": {
+    "title": "Почему стена казалась огромной?",
+    "moral": [
+     "Трудно не потому, что трудно, —",
+     "а потому, что не решаемся."
+    ],
+    "sub": "Мы не решаемся не потому, что трудно. — Сенека",
+    "video": "media/ep006-ru.mp4",
+    "poster": "media/ep006-ru.jpg"
+   },
+   "ro": {
+    "title": "De ce părea zidul uriaș?",
+    "moral": [
+     "Nu e greu pentru că e greu —",
+     "ci pentru că nu îndrăznim."
+    ],
+    "sub": "Nu pentru că e greu nu îndrăznim. — Seneca",
+    "video": "media/ep006-ro.mp4",
+    "poster": "media/ep006-ro.jpg"
+   },
+   "en": {
+    "title": "Why did the wall seem so huge?",
+    "moral": [
+     "It’s not hard because it’s hard —",
+     "it’s hard because we don’t dare."
+    ],
+    "sub": "It’s not because things are hard that we don’t dare. — Seneca",
+    "video": "media/ep006-en.mp4",
+    "poster": "media/ep006-en.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "date": "2026-12-27",
+   "theme": "pay-first",
+   "cat": "finance",
+   "sec": 22.1,
+   "lat": "MAGNVM VECTIGAL EST PARSIMONIA",
+   "ru": {
+    "title": "Кто к концу года богаче?",
+    "moral": [
+     "Сначала отложи —",
+     "потом трать."
+    ],
+    "sub": "Бережливость — большой доход. — Цицерон",
+    "video": "media/ep007-ru.mp4",
+    "poster": "media/ep007-ru.jpg"
+   },
+   "ro": {
+    "title": "Cine e mai bogat la final de an?",
+    "moral": [
+     "Întâi pune deoparte —",
+     "apoi cheltuiește."
+    ],
+    "sub": "Chibzuința e un mare venit. — Cicero",
+    "video": "media/ep007-ro.mp4",
+    "poster": "media/ep007-ro.jpg"
+   },
+   "en": {
+    "title": "Who ends the year richer?",
+    "moral": [
+     "Save first —",
+     "then spend."
+    ],
+    "sub": "Thrift is a great income. — Cicero",
+    "video": "media/ep007-en.mp4",
+    "poster": "media/ep007-en.jpg"
+   }
+  },
+  {
+   "n": 8,
+   "date": "2026-12-28",
+   "theme": "weeks-grid",
+   "cat": "time",
+   "sec": 21.6,
+   "lat": "MEMENTO MORI",
+   "ru": {
+    "title": "Сколько недель в жизни?",
+    "moral": [
+     "Жизнь не коротка.",
+     "Мы делаем её такой."
+    ],
+    "sub": "Помни о смерти.",
+    "video": "media/ep008-ru.mp4",
+    "poster": "media/ep008-ru.jpg"
+   },
+   "ro": {
+    "title": "Câte săptămâni are o viață?",
+    "moral": [
+     "Viața nu e scurtă.",
+     "Noi o scurtăm."
+    ],
+    "sub": "Amintește-ți că ești muritor.",
+    "video": "media/ep008-ro.mp4",
+    "poster": "media/ep008-ro.jpg"
+   },
+   "en": {
+    "title": "How many weeks in a life?",
+    "moral": [
+     "Life isn’t short.",
+     "We cut it short."
+    ],
+    "sub": "Remember that you will die.",
+    "video": "media/ep008-en.mp4",
+    "poster": "media/ep008-en.jpg"
+   }
+  },
+  {
+   "n": 9,
+   "date": "2026-12-29",
+   "theme": "just-one",
+   "cat": "discipline",
+   "sec": 22.0,
+   "lat": "PRINCIPIIS OBSTA",
+   "ru": {
+    "title": "Сколько весит «всего одна»?",
+    "moral": [
+     "Не бывает «всего одной».",
+     "Бывает первая."
+    ],
+    "sub": "Противься началу. — Овидий",
+    "video": "media/ep009-ru.mp4",
+    "poster": "media/ep009-ru.jpg"
+   },
+   "ro": {
+    "title": "Cât cântărește „doar una”?",
+    "moral": [
+     "Nu există „doar una”.",
+     "Există doar prima."
+    ],
+    "sub": "Împotrivește-te de la început. — Ovidiu",
+    "video": "media/ep009-ro.mp4",
+    "poster": "media/ep009-ro.jpg"
+   },
+   "en": {
+    "title": "How heavy is “just one”?",
+    "moral": [
+     "There’s no “just one”.",
+     "Only the first."
+    ],
+    "sub": "Resist the beginnings. — Ovid",
+    "video": "media/ep009-en.mp4",
+    "poster": "media/ep009-en.jpg"
+   }
+  },
+  {
+   "n": 10,
+   "date": "2026-12-30",
+   "theme": "imagination",
+   "cat": "philosophy",
+   "sec": 20.3,
+   "lat": "SAEPIVS OPINIONE QVAM RE LABORAMVS",
+   "ru": {
+    "title": "Чего мы боимся больше?",
+    "moral": [
+     "Страшнее всего —",
+     "то, что мы себе представили."
+    ],
+    "sub": "Мы чаще страдаем в воображении, чем наяву. — Сенека",
+    "video": "media/ep010-ru.mp4",
+    "poster": "media/ep010-ru.jpg"
+   },
+   "ro": {
+    "title": "Ce ne sperie mai tare?",
+    "moral": [
+     "Cel mai tare ne sperie",
+     "ce ne imaginăm."
+    ],
+    "sub": "Suferim mai des în închipuire decât în realitate. — Seneca",
+    "video": "media/ep010-ro.mp4",
+    "poster": "media/ep010-ro.jpg"
+   },
+   "en": {
+    "title": "What do we fear more?",
+    "moral": [
+     "What scares us most",
+     "is what we imagine."
+    ],
+    "sub": "We suffer more in imagination than in reality. — Seneca",
+    "video": "media/ep010-en.mp4",
+    "poster": "media/ep010-en.jpg"
+   }
+  },
+  {
+   "n": 11,
+   "date": "2026-12-31",
+   "theme": "leaky-amphora",
+   "cat": "finance",
+   "sec": 22.2,
+   "lat": "SERA PARSIMONIA IN FVNDO EST",
+   "ru": {
+    "title": "Куда утекают деньги?",
+    "moral": [
+     "Маленькие траты —",
+     "большая течь."
+    ],
+    "sub": "Поздно беречь, когда показалось дно. — Сенека",
+    "video": "media/ep011-ru.mp4",
+    "poster": "media/ep011-ru.jpg"
+   },
+   "ro": {
+    "title": "Unde se scurg banii?",
+    "moral": [
+     "Cheltuieli mici —",
+     "scurgere mare."
+    ],
+    "sub": "E prea târziu să economisești când ai dat de fund. — Seneca",
+    "video": "media/ep011-ro.mp4",
+    "poster": "media/ep011-ro.jpg"
+   },
+   "en": {
+    "title": "Where does the money go?",
+    "moral": [
+     "Small expenses —",
+     "a big leak."
+    ],
+    "sub": "Too late to save when you hit the bottom. — Seneca",
+    "video": "media/ep011-en.mp4",
+    "poster": "media/ep011-en.jpg"
+   }
+  },
+  {
+   "n": 12,
+   "date": "2027-01-01",
+   "theme": "postpone",
+   "cat": "time",
+   "sec": 22.3,
+   "lat": "DVM DIFFERTVR VITA TRANSCVRRIT",
+   "ru": {
+    "title": "Когда начнётся настоящая жизнь?",
+    "moral": [
+     "Пока откладываем,",
+     "жизнь проходит."
+    ],
+    "sub": "Пока мы медлим, жизнь проносится мимо. — Сенека",
+    "video": "media/ep012-ru.mp4",
+    "poster": "media/ep012-ru.jpg"
+   },
+   "ro": {
+    "title": "Când începe viața adevărată?",
+    "moral": [
+     "Noi tot așteptăm —",
+     "viața nu așteaptă."
+    ],
+    "sub": "Cât amânăm, viața trece în goană. — Seneca",
+    "video": "media/ep012-ro.mp4",
+    "poster": "media/ep012-ro.jpg"
+   },
+   "en": {
+    "title": "When does real life begin?",
+    "moral": [
+     "While we wait,",
+     "life won’t."
+    ],
+    "sub": "While we delay, life rushes by. — Seneca",
+    "video": "media/ep012-en.mp4",
+    "poster": "media/ep012-en.jpg"
+   }
+  },
+  {
+   "n": 13,
+   "date": "2027-01-02",
+   "theme": "drop-stone",
+   "cat": "discipline",
+   "sec": 21.6,
+   "lat": "GVTTA CAVAT LAPIDEM",
+   "ru": {
+    "title": "Что сильнее: молот или капля?",
+    "moral": [
+     "Камень точит",
+     "не сила, а частота."
+    ],
+    "sub": "Капля камень точит. — Овидий",
+    "video": "media/ep013-ru.mp4",
+    "poster": "media/ep013-ru.jpg"
+   },
+   "ro": {
+    "title": "Ce e mai tare: ciocanul sau picătura?",
+    "moral": [
+     "Nu contează cât de tare.",
+     "Contează cât de des."
+    ],
+    "sub": "Picătura scobește piatra. — Ovidiu",
+    "video": "media/ep013-ro.mp4",
+    "poster": "media/ep013-ro.jpg"
+   },
+   "en": {
+    "title": "What’s stronger: hammer or drop?",
+    "moral": [
+     "It’s not how hard.",
+     "It’s how often."
+    ],
+    "sub": "Dripping water hollows out stone. — Ovid",
+    "video": "media/ep013-en.mp4",
+    "poster": "media/ep013-en.jpg"
+   }
+  }
+ ]
+}
