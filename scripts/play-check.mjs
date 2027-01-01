@@ -65,9 +65,9 @@ async function scenario() {
   await ev(`(()=>{document.querySelector('#x0').value='Проверка карты';document.querySelector('#note-mm').click();return 1})()`); await wait(2);
   for (const w of ['Первая ветка', 'Вторая ветка', 'Третья ветка']) { await ev(`(()=>{const a=document.querySelector('[data-mma=add]');if(a)a.click();document.querySelector('#mm-in').value='${w}';document.querySelector('#mm-f').requestSubmit();return 1})()`); await wait(0.5); }
   await ev(`document.querySelector('[data-mma=ok]').click();1`); await wait(1);
-  const bx = await ev(`(()=>{const r=[...document.querySelectorAll('#mm-g [data-mmn]')].find(x=>x.textContent.includes('Первая')).getBoundingClientRect(),d=devicePixelRatio;return[(r.left+r.width/2)*d,(r.top+r.height/2)*d]})()`);
+  const bx = await ev(`(()=>{const r=[...document.querySelectorAll('#mm-g [data-mmn]')].find(x=>x.textContent.includes('Первая')).getBoundingClientRect(),d=devicePixelRatio;return[(r.left+r.width/2)*d,(r.top+r.height/2+24)*d]})()`);
   run(`adb shell input tap ${Math.round(bx[0])} ${Math.round(bx[1])}`); await wait(1); say('tapped', await T('.mm-ti'));
-  await ev(`document.querySelector('[data-mma=deed]')?.click();1`); await wait(1); say('map', await T('#mm-g')); say('panel', await T('#mm-pn')); shot('11-map');
+  await ev(`document.querySelector('[data-mma=deed]')?.click();1`); await wait(1); say('map', await ev(`document.querySelector('#mm-g').textContent`)); say('panel', await T('#mm-pn')); shot('11-map');
   await ev(`document.querySelector('[data-mma=note]').click();1`); await wait(1); run('adb shell input keyevent KEYCODE_BACK'); await wait(1); say('back from note', await ev(`document.querySelector('#sheet').hidden||!document.querySelector('#sheet').classList.contains('on')`));
   say('sheet', await ev(`document.querySelector('#sheet').hidden`));
   await ev(`document.querySelector('.tab[data-tab=entries]').click();1`); await wait(1); await ev(`document.querySelector('#btn-settings').click();1`); await wait(2);

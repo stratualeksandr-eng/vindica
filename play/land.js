@@ -83,10 +83,9 @@ function antFit(){
   else if(S.tab!=='today'||!lw.offsetParent){if(ANT.k0)return;k=Math.min(W/412,1.6);y=base-90}
   else{
     const sc=(document.scrollingElement||document.documentElement).scrollTop,t=lw.getBoundingClientRect().top+sc,as=$('#astro'),mh=(mo?mo.offsetHeight:76)+(mz?mz.getBoundingClientRect().height:12)-(as&&!as.hidden?as.offsetHeight+18:0);
-    k=Math.max(.56,Math.min(W/412,1.7,(base-t-mh+4)/158));y=Math.max(base-mh-4,t+158*k);lw.style.height=Math.round(Math.max(0,y-t+2))+'px';ANT.k0=1;
+    k=Math.max(.56,Math.min(W/412,1.7,(base-t-mh+4)/158));y=Math.max(base-mh-4,t+158*k);ANT.mh=mh;lw.style.height=Math.round(Math.max(0,y-t+2))+'px';ANT.k0=1;
   }
-  ANT.k=k;ANT.x0=W/2-206*k;ANT.y0=y-168*k;ANT.hor=ANT.y0+106*k;ANT.W=W;ANT.H=H;
-  el.firstElementChild.setAttribute('transform',`translate(${ANT.x0.toFixed(1)} ${ANT.y0.toFixed(1)}) scale(${k.toFixed(4)})`);
+  ANT.over=Math.max(0,y+(ANT.mh||90)-base);ANT.k=k;ANT.x0=W/2-206*k;ANT.y0=y-168*k;ANT.hor=ANT.y0+106*k;ANT.W=W;ANT.H=H;
   antBg();antSun();antMove();
 }
 function antBg(){const sky=$('.sky');if(!sky||!ANT.c)return;const p=Math.round(ANT.hor+4);sky.style.background=`linear-gradient(180deg,${ANT.c.sky.map((c,i)=>c+' '+Math.round(p*i/5)+'px').join(',')})`}
@@ -108,8 +107,10 @@ function antSun(){
 }
 function antMove(){
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches,s=still?0:Math.max(0,Math.min(700,(document.scrollingElement||document.documentElement).scrollTop));
+  /* on a low screen a part of the picture is under the tabs: it comes up with the page until it is all seen */
+  const el=$('#sky-ant');if(!el)return;el.firstElementChild.setAttribute('transform',`translate(${ANT.x0.toFixed(1)} ${(ANT.y0-Math.max(0,Math.min(ANT.over||0,scrollY))).toFixed(1)}) scale(${ANT.k.toFixed(4)})`);
   /* under the cards the picture steps back into the colour of the theme */
-  const v=$('#ant-v'),sc=(document.scrollingElement||document.documentElement).scrollTop;if(v)v.style.opacity=Math.max(0,Math.min(.55,(sc-90)/420)).toFixed(2);
+  const v=$('#ant-v'),sc=(document.scrollingElement||document.documentElement).scrollTop;if(v)v.style.opacity=Math.max(0,Math.min(.55,(sc-90-(ANT.over||0))/420)).toFixed(2);
   for(const g of document.querySelectorAll('#sky-ant [data-py]'))g.style.transform=s?`translateY(${(-s*g.dataset.py).toFixed(1)}px)`:'';
 }
 addEventListener('scroll',()=>{if(!ANT.fr&&antOn())ANT.fr=requestAnimationFrame(()=>{ANT.fr=0;antMove()})},{passive:true});
