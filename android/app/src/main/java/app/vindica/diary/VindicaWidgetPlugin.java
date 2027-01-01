@@ -362,12 +362,17 @@ public class VindicaWidgetPlugin extends Plugin {
         }
     }
 
+    /* the time of the bell comes as a whole number of milliseconds, too big for an int: read as a long */
     @PluginMethod
     public void quietStart(PluginCall call) {
-        Double u = call.getDouble("until", 0.0);
-        long until = u == null ? 0L : (long) (double) u;
+        long until = call.getData().optLong("until", 0L);
+        String name = call.getString("name", "");
         JSObject r = new JSObject();
-        r.put("on", until > System.currentTimeMillis() ? Quiet.start(getContext(), until, call.getString("name", "")) : 0);
+        if (until > System.currentTimeMillis()) r.put("on", Quiet.start(getContext(), until, name));
+        else {
+            Quiet.channel(getContext(), name);
+            r.put("on", 0);
+        }
         call.resolve(r);
     }
 
