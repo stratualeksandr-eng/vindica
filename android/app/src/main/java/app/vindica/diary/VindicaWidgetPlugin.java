@@ -314,6 +314,45 @@ public class VindicaWidgetPlugin extends Plugin {
         call.resolve();
     }
 
+    /* «Таймер решимости»: тишина — «Не беспокоить», пока идёт тень; the permission is the phone's own screen */
+    @PluginMethod
+    public void quietState(PluginCall call) {
+        Context c = getContext();
+        JSObject r = new JSObject();
+        r.put("api", true);
+        r.put("granted", Quiet.granted(c));
+        r.put("mine", Quiet.mine(c));
+        r.put("filter", Quiet.filter(c));
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void quietAsk(PluginCall call) {
+        try {
+            android.content.Intent i = new android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS);
+            i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (RuntimeException e) {
+            call.reject("settings");
+        }
+    }
+
+    @PluginMethod
+    public void quietStart(PluginCall call) {
+        Double u = call.getDouble("until", 0.0);
+        long until = u == null ? 0L : (long) (double) u;
+        JSObject r = new JSObject();
+        r.put("on", until > System.currentTimeMillis() ? Quiet.start(getContext(), until, call.getString("name", "")) : 0);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void quietStop(PluginCall call) {
+        Quiet.stop(getContext());
+        call.resolve();
+    }
+
     @PluginMethod
     public void takeOpen(PluginCall call) {
         SharedPreferences sp = prefs();
