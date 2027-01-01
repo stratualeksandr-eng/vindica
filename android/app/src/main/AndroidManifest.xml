@@ -128,6 +128,16 @@
                 android:resource="@xml/today_widget_info" />
         </receiver>
 
+        <!-- «Таймер решимости»: the end of the quiet at the bell, also after a restart of the phone -->
+        <receiver
+            android:name=".QuietEnd"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
         <!-- the live wallpaper: the sky of «Сегодня» with the sundial, every counter and the weather -->
         <service
             android:name=".SkyWallpaper"
@@ -163,4 +173,7 @@
     <!-- Напоминания из «Плана» точно в назначенное время, даже когда приложение закрыто -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- «Таймер решимости»: «Не беспокоить», пока идёт тень, если разрешить это в настройках телефона -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 </manifest>
