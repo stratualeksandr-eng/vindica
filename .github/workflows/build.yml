@@ -47,11 +47,16 @@ jobs:
         working-directory: android
         run: chmod +x gradlew && ./gradlew --no-daemon assembleRelease
       - name: Файл
-        run: cp android/app/build/outputs/apk/release/app-release.apk Vindica.apk
+        # Vindica.apk — для постоянной ссылки и обновления из приложения; второе имя говорит, что это за файл и какая версия
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Vindica.apk
+          cp Vindica.apk "Vindica-personal-1.0.${{ github.run_number }}.apk"
       - uses: actions/upload-artifact@v6
         with:
           name: android
-          path: Vindica.apk
+          path: |
+            Vindica.apk
+            Vindica-personal-1.0.${{ github.run_number }}.apk
           if-no-files-found: error
 
   desktop:
@@ -105,7 +110,7 @@ jobs:
           name: Верни себя себе 1.0.${{ github.run_number }}
           make_latest: true
           body: |
-            **Android:** открой эту страницу на телефоне, скачай `Vindica.apk` и открой его. Новая версия ставится поверх старой, записи сохраняются.
+            **Android:** открой эту страницу на телефоне, скачай `Vindica-personal-1.0.${{ github.run_number }}.apk` (личная версия; `Vindica.apk` — тот же файл для постоянной ссылки) и открой его. Новая версия ставится поверх старой, записи сохраняются.
             **Windows:** `Vindica-Setup-…exe`. Программа живёт в трее и запускается вместе с компьютером, чтобы напоминания приходили вовремя.
             **Linux:** `Vindica-…AppImage`. **macOS:** `Vindica-…-mac.dmg` (собирается по кнопке Run workflow с галочкой).
           files: out/*
