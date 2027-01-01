@@ -2,6 +2,7 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 const run = c => execSync(c, { encoding: 'utf8', maxBuffer: 5e7, timeout: 60000 }), wait = s => new Promise(r => setTimeout(r, s * 1000));
+const OPEN = (fs.readFileSync('android/app/src/main/java/app/vindica/diary/ShopWidget.java', 'utf8').match(/EXTRA_OPEN = "([^"]+)"/) || [])[1];
 const ID = 'com.vindicatetibi.app', A = ID + '/app.vindica.diary.MainActivity', OUT = 'shots', log = [];
 fs.mkdirSync(OUT, { recursive: true });
 const say = (k, v) => { log.push(k + ': ' + (typeof v === 'string' ? v : JSON.stringify(v))); console.log(log.at(-1)); fs.writeFileSync(OUT + '/log.txt', log.join('\n')); };
@@ -56,7 +57,19 @@ async function scenario() {
   try { run('adb shell cmd notification set_dnd off'); } catch (e) {} await wait(1); say('zen off', zen());
   await ev(`document.querySelector('[data-close]')?.click();1`); await wait(1);
   run(`adb shell am force-stop ${ID}`); run(`adb shell am start -W -n ${A}`); await wait(9); await ev(LIGHT);
-  say('second start', await T('#g-hour')); say('sheet', await ev(`document.querySelector('#sheet').hidden`));
+  say('second start', await T('#g-hour'));
+  /* «Античный пейзаж» на своём месте; «Заметка» из меню иконки открывает чистую заметку, из неё растёт карта, мысль уходит в дела */
+  say('land', await ev(`(()=>{const e=document.querySelector('#sky-ant');return e?{stage:e.dataset.stage,win:document.querySelector('#land-win').style.height,kept:localStorage.getItem('vindica.land')}:null})()`)); shot('9-land');
+  say('shortcut', (run('adb shell dumpsys shortcut').match(/id=note[^\n]{0,120}/) || ['none'])[0]);
+  run(`adb shell am start -W -a android.intent.action.MAIN -n ${A} --es ${OPEN} note`); await wait(4); say('note', await ev(`!!document.querySelector('#frm #x0')`)); shot('10-note');
+  await ev(`(()=>{document.querySelector('#x0').value='Проверка карты';document.querySelector('#note-mm').click();return 1})()`); await wait(2);
+  for (const w of ['Первая ветка', 'Вторая ветка', 'Третья ветка']) { await ev(`(()=>{const a=document.querySelector('[data-mma=add]');if(a)a.click();document.querySelector('#mm-in').value='${w}';document.querySelector('#mm-f').requestSubmit();return 1})()`); await wait(0.5); }
+  await ev(`document.querySelector('[data-mma=ok]').click();1`); await wait(1);
+  const bx = await ev(`(()=>{const r=[...document.querySelectorAll('#mm-g [data-mmn]')].find(x=>x.textContent.includes('Первая')).getBoundingClientRect(),d=devicePixelRatio;return[(r.left+r.width/2)*d,(r.top+r.height/2)*d]})()`);
+  run(`adb shell input tap ${Math.round(bx[0])} ${Math.round(bx[1])}`); await wait(1); say('tapped', await T('.mm-ti'));
+  await ev(`document.querySelector('[data-mma=deed]')?.click();1`); await wait(1); say('map', await T('#mm-g')); say('panel', await T('#mm-pn')); shot('11-map');
+  await ev(`document.querySelector('[data-mma=note]').click();1`); await wait(1); run('adb shell input keyevent KEYCODE_BACK'); await wait(1); say('back from note', await ev(`document.querySelector('#sheet').hidden||!document.querySelector('#sheet').classList.contains('on')`));
+  say('sheet', await ev(`document.querySelector('#sheet').hidden`));
   await ev(`document.querySelector('.tab[data-tab=entries]').click();1`); await wait(1); await ev(`document.querySelector('#btn-settings').click();1`); await wait(2);
   await ev(`document.querySelector('[data-play=wipe]').click();1`); await wait(1);
   await ev(`setTimeout(()=>document.querySelector('[data-play=wipe2]').click(),300);1`); await wait(5);

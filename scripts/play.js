@@ -1,5 +1,6 @@
 // Версия для Google Play: берёт готовую веб-часть (после prepare-www.js) и меняет в ней то, что годится только для личной:
-// без GitHub-синхронизации, ключа Claude, обновления мимо магазина и притчи (гербов нет и в личной: фон «Стоя» или «Мрамор»);
+// без GitHub-синхронизации, ключа Claude, обновления мимо магазина, притчи и гербов; на «Сегодня» — античный пейзаж,
+// который растёт от практики (play/land.js, play/land.css);
 // погода MET Norway, города из своего
 // списка, полное удаление данных, политика конфиденциальности. Каждая замена обязана найти своё место, иначе сборка падает.
 //   node scripts/play.js www
@@ -70,14 +71,14 @@ r(":'Александр'}\"", ":'Имя'}\"");
 /* чужие имена */
 for (const [a, b] of [
   ["Английский по Петрову: схемы фраз до автоматизма, 16 ступеней", "Схемы английских фраз до автоматизма, 16 ступеней"],
-  ["Каркас английского по Дмитрию Петрову: несколько схем фраз", "Каркас английского: несколько схем фраз"],
+  ["Английская речь по Дмитрию Петрову: несколько схем фраз", "Английская речь: несколько схем фраз"],
   ["Английский по Петрову", "Схемы английских фраз"], ["английский по Петрову", "схемы английских фраз"], ["таблица Петрова", "таблица времён"],
   ["Вопрос дня по схеме книги «Дневник стоика»", "Вопрос дня"],
   ["По схеме книги «Дневник стоика»: тема на каждую неделю и два вопроса в день, утром и вечером. Вопросы свои, не из книги.", "Тема на каждую неделю и два вопроса в день, утром и вечером."],
 ]) r(a, b, '*');
 const NEW = { // русский: [ro, en]
   "Схемы английских фраз до автоматизма, 16 ступеней": ["Tipare de fraze în engleză până devin automate, 16 trepte", "English phrase patterns until automatic, 16 stages"],
-  "Каркас английского: несколько схем фраз, которые говорят без раздумий. На ступени 12 фраз на скорость; ошибки не страшны, важен темп.": ["Scheletul englezei: câteva tipare de fraze spuse fără să te gândești. Pe fiecare treaptă sunt 12 fraze contra cronometru; greșelile nu contează, contează ritmul.", "The skeleton of English: a few phrase patterns said without thinking. Each stage has 12 phrases against the clock; mistakes don’t matter, pace does."],
+  "Английская речь: несколько схем фраз, которые говорят без раздумий. На ступени 12 фраз на скорость; ошибки не страшны, важен темп.": ["Engleza vorbită: câteva tipare de fraze spuse fără să te gândești. Pe fiecare treaptă sunt 12 fraze contra cronometru; greșelile nu contează, contează ritmul.", "Spoken English: a few phrase patterns said without thinking. Each stage has 12 phrases against the clock; mistakes don’t matter, pace does."],
   "Схемы английских фраз": ["Tipare de fraze în engleză", "English phrase patterns"], "схемы английских фраз": ["tipare de fraze în engleză", "English phrase patterns"], "таблица времён": ["tabelul timpurilor", "table of tenses"],
   "Вопрос дня": ["Întrebarea zilei", "Question of the day"],
   "Тема на каждую неделю и два вопроса в день, утром и вечером. Три дисциплины стоиков: восприятие, действие, воля.": ["O temă pentru fiecare săptămână și două întrebări pe zi, dimineața și seara. Cele trei discipline ale stoicilor: percepția, acțiunea, voința.", "A theme for every week and two questions a day, morning and evening. The three Stoic disciplines: perception, action, will."],
@@ -167,6 +168,15 @@ document.addEventListener('click',async e=>{
 });
 ` + s.slice(j);
 }
+/* ---------- «Античный пейзаж» вместо стои и холмов; на живых обоях и в виджетах всё как было ---------- */
+const rdp = f => fs.readFileSync(path.join(ROOT, 'play', f), 'utf8');
+r("\n/* events */\nfunction logMood", "\n" + rdp('land.js') + "\n/* events */\nfunction logMood");
+r("concat([['stoa','Стоя'],['marble','Мрамор']])", "concat([['stoa','Небо'],['marble','Мрамор']])");
+r("<span>«Стоя»: колоннада, где учили стоики, и Акрополь под небом, которое идёт по солнцу. «Мрамор»: днём белый, ночью чёрный.</span>", "<span>«Небо»: идёт по солнцу и погоде, внизу горизонт. «Мрамор»: днём белый, ночью чёрный.</span>");
+r("' <span>Фон тот же на живых обоях и в виджете «Сегодня».</span>':''}</p>", "' <span>На живых обоях и в виджете «Сегодня» под небом остаётся Стоя.</span>':''}</p>${antSet()}");
+NEW["«Небо»: идёт по солнцу и погоде, внизу горизонт. «Мрамор»: днём белый, ночью чёрный."] = ["«Cerul»: urmează soarele și vremea, jos este orizontul. «Marmura»: albă ziua, neagră noaptea.", "Sky: follows the sun and the weather, with the horizon below. Marble: white by day, black by night."];
+NEW["На живых обоях и в виджете «Сегодня» под небом остаётся Стоя."] = ["Pe fundalul animat și în widgetul «Astăzi», sub cer rămâne Stoa.", "On the live wallpaper and the Today widget the Stoa stays under the sky."];
+r(".gb-src{", rdp('land.css') + ".gb-src{");
 r(".gb-src{", ".pv-l{margin:8px 0 0;padding-left:20px}.pv-l li{margin:0 0 10px;line-height:1.5}.pv .p{max-width:none}\n.gb-src{");
 for (const [l, i] of [['ro', 0], ['en', 1]]) {
   const re = new RegExp('(id="i18n-' + l + '">)(.*?)(</script>)', 's'), m = re.exec(s), d = JSON.parse(m[2]);

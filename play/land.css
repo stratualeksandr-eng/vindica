@@ -1,0 +1,16 @@
+/* «Античный пейзаж» (play/land.js) */
+.sky-ant{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.sky-ant [data-py]{will-change:transform}
+.sky.calm{background:var(--mb-d) 50% 50%/cover no-repeat,#EEE9E1!important}
+.sky.calm.cn{background:var(--mb-n) 50% 50%/cover no-repeat,#141210!important}
+.sky.calm>:not(.sky-wx){display:none!important}
+/* over a coloured sky the words, the numerals of the dial and the motto are lighter; the hour that runs stays red */
+html.ant-tw #v-today{--ink:#FFF8EC;--mut:#EFE2D4;--brz:#F2CF92;--glass:rgba(26,17,27,.62);--glass2:rgba(46,32,44,.6)}
+html.ant-tw #v-today .wk-head b{color:#FFD3C4}
+html.ant-tw #v-today>.hero{text-shadow:0 0 3px rgba(40,18,24,.45),0 0 10px rgba(40,18,24,.35)}
+html.ant-tw #v-today>.hero .num.cur{fill:#FF8A74}
+html.ant-tw #v-today>.hero #dial text{text-shadow:none}
+html.ant #v-today .motto .la,html.ant #v-today .motto .tr{text-shadow:0 0 4px var(--halo),0 1px 8px var(--halo)}
+html.ant-tw #v-today .motto .la,html.ant-tw #v-today .motto .tr{text-shadow:0 1px 3px rgba(16,8,14,.8),0 0 10px rgba(16,8,14,.6)}
+.ant-v{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
+#plc-f{margin-top:12px}
