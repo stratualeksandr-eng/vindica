@@ -184,6 +184,8 @@ for (const f of ['manifest.webmanifest']) fs.rmSync(path.join(OUT, f), { force: 
 /* ---------- Android: по-английски там, где язык телефона не русский и не румынский ---------- */
 const RES = path.join(ROOT, 'android/app/src/main/res'), PR = path.join(ROOT, 'android/app/src/play/res');
 fs.rmSync(PR, { recursive: true, force: true });
+// своя иконка и экран запуска — чёрный мрамор с золотыми прожилками, чтобы не путать с личной красной (рисует play/icon.py)
+fs.cpSync(path.join(ROOT, 'play/res'), PR, { recursive: true });
 const put = (d, f, t) => { fs.mkdirSync(path.join(PR, d), { recursive: true }); fs.writeFileSync(path.join(PR, d, f), t); };
 const rd = p => fs.readFileSync(path.join(RES, p), 'utf8');
 put('values', 'strings.xml', rd('values-en/strings.xml').replace('</resources>', '    <string name="package_name">com.vindicatetibi.app</string>\n    <string name="custom_url_scheme">com.vindicatetibi.app</string>\n</resources>'));
