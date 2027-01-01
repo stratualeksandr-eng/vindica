@@ -183,8 +183,14 @@ public class HeroWidget extends AppWidgetProvider {
             v.setViewVisibility(R.id.hero_moon, View.GONE);
         }
 
-        /* no rain or snow over the background: the weather stays in words */
-        v.setViewVisibility(R.id.hero_wx, View.GONE);
+        /* rain or snow over the sky or the marble while it falls where the phone is; another scatter each minute */
+        int[] pr = HeroWeather.precipNow(ctx, f.now);
+        if (pr[0] > 0) {
+            v.setViewVisibility(R.id.hero_wx, View.VISIBLE);
+            v.setImageViewBitmap(R.id.hero_wx, HeroDraw.precip(wPx, hPx, pr[0], pr[1], f.dark, f.now / MIN * 31 + id, dn));
+        } else {
+            v.setViewVisibility(R.id.hero_wx, View.GONE);
+        }
 
         /* the sundial */
         float dialDp = small ? Math.min((hDp - 16) / .86f, wDp - 16 - 138) : Math.min(wDp - 32, 340);
