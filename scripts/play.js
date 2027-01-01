@@ -70,16 +70,10 @@ r("'dnevnik-stoika-'", "'vindica-'");
 r(":'Александр'}\"", ":'Имя'}\"");
 /* чужие имена */
 for (const [a, b] of [
-  ["Английский по Петрову: схемы фраз до автоматизма, 16 ступеней", "Схемы английских фраз до автоматизма, 16 ступеней"],
-  ["Английская речь по Дмитрию Петрову: несколько схем фраз", "Английская речь: несколько схем фраз"],
-  ["Английский по Петрову", "Схемы английских фраз"], ["английский по Петрову", "схемы английских фраз"], ["таблица Петрова", "таблица времён"],
   ["Вопрос дня по схеме книги «Дневник стоика»", "Вопрос дня"],
   ["По схеме книги «Дневник стоика»: тема на каждую неделю и два вопроса в день, утром и вечером. Вопросы свои, не из книги.", "Тема на каждую неделю и два вопроса в день, утром и вечером."],
 ]) r(a, b, '*');
 const NEW = { // русский: [ro, en]
-  "Схемы английских фраз до автоматизма, 16 ступеней": ["Tipare de fraze în engleză până devin automate, 16 trepte", "English phrase patterns until automatic, 16 stages"],
-  "Английская речь: несколько схем фраз, которые говорят без раздумий. На ступени 12 фраз на скорость; ошибки не страшны, важен темп.": ["Engleza vorbită: câteva tipare de fraze spuse fără să te gândești. Pe fiecare treaptă sunt 12 fraze contra cronometru; greșelile nu contează, contează ritmul.", "Spoken English: a few phrase patterns said without thinking. Each stage has 12 phrases against the clock; mistakes don’t matter, pace does."],
-  "Схемы английских фраз": ["Tipare de fraze în engleză", "English phrase patterns"], "схемы английских фраз": ["tipare de fraze în engleză", "English phrase patterns"], "таблица времён": ["tabelul timpurilor", "table of tenses"],
   "Вопрос дня": ["Întrebarea zilei", "Question of the day"],
   "Тема на каждую неделю и два вопроса в день, утром и вечером. Три дисциплины стоиков: восприятие, действие, воля.": ["O temă pentru fiecare săptămână și două întrebări pe zi, dimineața și seara. Cele trei discipline ale stoicilor: percepția, acțiunea, voința.", "A theme for every week and two questions a day, morning and evening. The three Stoic disciplines: perception, action, will."],
   "Солнечные часы, небо и погода — там, где ты.": ["Ceasul solar, cerul și vremea — acolo unde ești.", "The sundial, the sky and the weather — where you are."],
@@ -181,7 +175,7 @@ r(".gb-src{", ".pv-l{margin:8px 0 0;padding-left:20px}.pv-l li{margin:0 0 10px;l
 for (const [l, i] of [['ro', 0], ['en', 1]]) {
   const re = new RegExp('(id="i18n-' + l + '">)(.*?)(</script>)', 's'), m = re.exec(s), d = JSON.parse(m[2]);
   for (const k in NEW) d[k] = NEW[k][i];
-  for (const k in d) if (/Петров|Petrov|GitHub|Claude|Дневник стоика|Daily Stoic/i.test(k + d[k])) delete d[k];
+  for (const k in d) if (/GitHub|Claude|Дневник стоика|Daily Stoic/i.test(k + d[k])) delete d[k];
   s = s.slice(0, m.index) + m[1] + JSON.stringify(d).replace(/</g, '\\u003c') + m[3] + s.slice(m.index + m[0].length);
 }
 fs.writeFileSync(F, s);
