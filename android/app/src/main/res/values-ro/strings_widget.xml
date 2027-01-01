@@ -24,4 +24,5 @@
     <string name="widget_today_desc">Ce te așteaptă azi: dimineața, pilda, asceza, obiceiurile, sarcinile, seara — cu cercuri de bifat</string>
     <string name="widget_today_none">Deschide aplicația ca să actualizezi lista</string>
     <string name="widget_today_mark">Bifează</string>
+    <string name="shortcut_note">Notiță</string>
 </resources>

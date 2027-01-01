@@ -24,4 +24,5 @@
     <string name="widget_today_desc">Что ждёт сегодня: утро, притча, аскеза, привычки, дела, вечер — с кружками для отметок</string>
     <string name="widget_today_none">Открой приложение, чтобы обновить список</string>
     <string name="widget_today_mark">Отметить</string>
+    <string name="shortcut_note">Заметка</string>
 </resources>

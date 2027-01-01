@@ -1,10 +1,15 @@
 package app.vindica.diary;
 
 import android.content.Intent;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
+import android.graphics.drawable.Icon;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import com.getcapacitor.BridgeActivity;
@@ -32,6 +37,25 @@ public class MainActivity extends BridgeActivity {
         }
         restoring = false;
         ready = true;
+        noteShortcut();
+    }
+
+    /* «Заметка» in the menu under a long press on the app's icon: a clean note, the way a widget asks for its page.
+       Set from here, not from a file: the two versions of the app have different ids, and the name follows the phone's language */
+    private void noteShortcut() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N_MR1) return;
+        try {
+            ShortcutManager m = getSystemService(ShortcutManager.class);
+            if (m == null) return;
+            Intent i = new Intent(this, MainActivity.class).setAction(Intent.ACTION_MAIN).putExtra(ShopWidget.EXTRA_OPEN, "note");
+            m.setDynamicShortcuts(Collections.singletonList(new ShortcutInfo.Builder(this, "note")
+                .setShortLabel(getString(R.string.shortcut_note))
+                .setIcon(Icon.createWithResource(this, R.drawable.ic_shortcut_note))
+                .setIntent(i)
+                .build()));
+        } catch (Exception e) {
+            /* a launcher without shortcuts, or too many calls: the app works the same */
+        }
     }
 
     @Override
@@ -88,7 +112,7 @@ public class MainActivity extends BridgeActivity {
         return true;
     }
 
-    /* a widget asked to open the shopping list («shop»), to add to it («add») or «Сегодня» («today»): the page picks it up when it is ready */
+    /* a widget asked to open the shopping list («shop»), to add to it («add»), «Сегодня» («today»), or the icon's menu asked for a clean note («note»): the page picks it up when it is ready */
     private boolean keepOpen(Intent intent) {
         String what = intent != null ? intent.getStringExtra(ShopWidget.EXTRA_OPEN) : null;
         if (what == null) return false;
