@@ -25,4 +25,11 @@
     <string name="widget_today_none">Открой приложение, чтобы обновить список</string>
     <string name="widget_today_mark">Отметить</string>
     <string name="shortcut_note">Заметка</string>
+    <string name="widget_cal_name">Календарь</string>
+    <string name="widget_cal_week_name">Календарь: неделя</string>
+    <string name="widget_cal_desc">Месяц: под днями точки дел, главные красные. Коснись дня, и он откроется в приложении</string>
+    <string name="widget_cal_week_desc">Одна неделя: точки дел под днями</string>
+    <string name="widget_cal_prev">Назад</string>
+    <string name="widget_cal_next">Вперёд</string>
+    <string name="widget_cal_add">Новое дело на сегодня</string>
 </resources>

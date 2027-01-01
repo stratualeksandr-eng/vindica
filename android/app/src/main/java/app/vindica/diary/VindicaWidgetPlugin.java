@@ -82,6 +82,22 @@ public class VindicaWidgetPlugin extends Plugin {
         call.resolve();
     }
 
+    /* «Календарь»: how many tasks each day has, as the page counted them */
+    @PluginMethod
+    public void setCalendar(PluginCall call) {
+        String json = call.getString("json", null);
+        if (json == null || json.isEmpty()) {
+            call.reject("json");
+            return;
+        }
+        try {
+            CalWidget.put(getContext(), json);
+        } catch (RuntimeException e) {
+            /* the widget draws it at its next update */
+        }
+        call.resolve();
+    }
+
     /* the circles touched on «На сегодня» since the page last looked: [{id, k, at}] in their order */
     @PluginMethod
     public void takeToday(PluginCall call) {
