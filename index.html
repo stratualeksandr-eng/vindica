@@ -3171,6 +3171,7 @@ html[data-nt] .ins-note{color:#F6A796}
 .vh-t{min-width:0}
 .vhead .vh-t h2,.vh-h{font:400 43px/1.08 var(--disp);letter-spacing:0;text-transform:none}
 html[data-mb] :is(.vhead .vh-t h2,.vh-h){color:var(--cvc);-webkit-text-stroke:.7px currentColor;text-shadow:none;filter:var(--cvf)}
+.tab{font-size:calc(13px*var(--tabf,1))}@media (max-width:340px){.tab{font-size:calc(11.5px*var(--tabf,1))}}
 /* the workout's sundial: the same plate, cut and shadow as «Таймер решимости»; the time left stands on its lower half */
 .ks{--kz:min(312px,76vw,42vh);position:relative;flex:none;width:var(--kz);height:var(--kz);margin:4px auto 2px;border-radius:50%;background:var(--mb-d) 50% 50%/cover no-repeat,#EEE9E1;box-shadow:inset 1.5px 1.5px 1px rgba(255,255,255,.95),inset -2px -3px 7px rgba(70,58,44,.42),0 8px 22px rgba(40,30,20,.26)}
 html[data-nt] .ks{background:var(--mb-n) 50% 50%/cover no-repeat,#0D1528;box-shadow:inset 1.5px 1.5px 1px rgba(160,184,232,.5),inset -2px -3px 8px rgba(2,5,14,.75),0 8px 24px rgba(0,0,0,.5)}
@@ -4882,6 +4883,13 @@ function rmNatDrain(){
   setTimeout(rmNatSync,1200);
 })();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(rmNatSync,600)});
+/* with a large system font the names of the tabs take a little less, so that two neighbours do not run together */
+function tabFit(){
+  const R=document.documentElement,T=$$('.tabs .tab');R.style.removeProperty('--tabf');let k=1;const g=document.createRange();
+  for(const t of T){const w=t.clientWidth;if(!w)continue;let m=0;for(const n of t.childNodes)if(n.nodeType===3&&n.data.trim()){g.selectNodeContents(n);m=Math.max(m,g.getBoundingClientRect().width)}if(m>w-4)k=Math.min(k,(w-4)/m)}
+  if(k<1)R.style.setProperty('--tabf',Math.max(.6,k).toFixed(3));
+}
+addEventListener('resize',()=>requestAnimationFrame(tabFit));setTimeout(tabFit,0);setTimeout(tabFit,1200);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tabFit).catch(()=>{});
 /* телефон: значки строки состояния светлые ночью и тёмные днём, в тон неба */
 (()=>{
   let SB=null;try{const C=window.Capacitor;SB=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.SystemBars}catch(e){}
@@ -9842,7 +9850,7 @@ function modList(){return MODS.filter(x=>!(x[0]==='en'&&LANG==='en')&&x[0]!=='mo
 function normMods(m){if(!m||typeof m!=='object')return null;const o={};for(const[k]of MODS)if(k in m)o[k]=m[k]?1:0;return o}
 function modsHtml(attr,get){return`<div class="mods" role="group" aria-label="Модули">${modList().map(([k,i,t,d])=>`<button type="button" class="mod" ${attr}="${k}" aria-pressed="${!!get(k)}"><span class="mi-ic">${ic(i)}</span><span><span class="h3">${t}</span><span class="p">${d}</span></span><b>${ic('check')}</b></button>`).join('')}</div>`}
 /* the tab of the plan is «Распорядок» when the plan is off: the routine stays */
-function tabLabels(){$$('.tab').forEach(b=>{const[i,l]=TL[b.dataset.tab],t=b.dataset.tab==='plan'&&!modOn('plan')?'Распорядок':l;if(b.dataset.lb===t)return;b.dataset.lb=t;b.innerHTML=ic(i)+t})}
+function tabLabels(){$$('.tab').forEach(b=>{const[i,l]=TL[b.dataset.tab],t=b.dataset.tab==='plan'&&!modOn('plan')?'Распорядок':l;if(b.dataset.lb===t)return;b.dataset.lb=t;b.innerHTML=ic(i)+t});try{requestAnimationFrame(tabFit)}catch(e){}}
 /* a module turned on or off: everything that shows it is drawn again, the reminders follow the plan */
 function modApply(){
   tabLabels();
@@ -11774,7 +11782,7 @@ window.__kbRing=NLN?{
     await NLN.createChannel({id:'kbr',name:trS('Конец отдыха'),importance:4,visibility:1,vibration:true,sound:'bell.ogg'});
     await NLN.schedule({notifications:[{id:KB_N,title:trS('Отдых окончен'),body:nx?trS('Дальше')+': '+trS(nx):'',channelId:'kbr',autoCancel:true,isExactNotification:await nlEx(),extra:{kb:1},schedule:{at:new Date(at),allowWhileIdle:true}}]});return true;
   }catch(e){}return false},
-  clear:()=>{NLN.cancel({notifications:[{id:KB_N}]}).catch(()=>{})}
+  clear:()=>{const n={notifications:[{id:KB_N}]};NLN.cancel(n).catch(()=>{});try{NLN.removeDeliveredNotifications(n).catch(()=>{})}catch(e){}}
 }:null;
 /* тишина: пока идёт тень, телефон в режиме «Не беспокоить» (разрешение даётся один раз, в настройках телефона), после
    звона всё как было; если «Не беспокоить» было включено раньше, оно твоё и не трогается. Звон тогда приходит по своему
@@ -16335,7 +16343,8 @@ class Component extends DCLogic {
     const L = 70 + 41 * Math.min(1, Math.abs(-90 + 180 * f) / 70);
     const x = (160 + L * Math.sin(a)).toFixed(1);
     const y = (160 - L * Math.cos(a)).toFixed(1);
-    const key = x + ' ' + y + ' ' + f.toFixed(4);
+    // painted when the edge has moved a quarter of a pixel, not sixty times a second
+    const key = Math.round(x * 4) + ' ' + Math.round(y * 4) + ' ' + (f > 0 ? 1 : 0);
     const e = box.querySelector('.ks-e');
     if (!e || (this.sunK === key && this.sunE === e)) return;
     this.sunK = key;
