@@ -1069,24 +1069,33 @@ html[data-tod=night] #dial text,html[data-tod=night] .tabs{text-shadow:none}
 .dial{position:relative;max-width:356px;margin:6px auto 0;padding:0 8px}
 .dial svg{display:block;width:100%;height:auto}
 .dl{fill:none;stroke:var(--ink)}
-.dl.f{opacity:.3;stroke-width:1}
-.dl.a{opacity:.75;stroke-width:1.6}
-.dl.b{opacity:.5;stroke-width:1.2}
-.dl.t{opacity:.42;stroke-width:1}
-.plate{fill:light-dark(rgba(255,253,249,.45),rgba(236,228,214,.06))}
-.num{fill:var(--mut);font:15px var(--disp)}
-.num.cur{fill:var(--red)}
-.ins{fill:var(--mut);font:11px var(--disp);letter-spacing:.32em}
+.dface{position:relative}
+.dface.bk{position:absolute}
+.dface::before{content:'';position:absolute;left:9.5%;top:2.907%;width:81%;height:94.186%;border-radius:50%}
+.slab-r,.tm-pl,.dface::before{background:var(--mb-d) 50% 50%/cover no-repeat,#EEE9E1;box-shadow:inset 1.5px 1.5px 1px rgba(255,255,255,.95),inset -2px -3px 7px rgba(70,58,44,.42),0 8px 22px rgba(40,30,20,.26)}
+html[data-nt] :is(.slab-r,.tm-pl),html[data-nt] .dface::before{background:var(--mb-n) 50% 50%/cover no-repeat,#0D1528;box-shadow:inset 1.5px 1.5px 1px rgba(160,184,232,.5),inset -2px -3px 8px rgba(2,5,14,.75),0 8px 24px rgba(0,0,0,.5)}
+/* the cut layer is drawn once and keeps a picture of its own: the shadow and the needles move over it */
+.dst{position:absolute!important;inset:0;will-change:transform}
+.dst+svg{position:relative}
+.cv{filter:var(--cvf)}
+.cv text{fill:var(--cvc);stroke:var(--cvc);stroke-width:.45}
+.cvl{fill:none;stroke:var(--cvc);stroke-width:1.2}.cvl.w{stroke-width:1.6}
+.cv .dl{stroke:var(--cvc);stroke-width:1.5}
+.cv.th{opacity:.42}.cv.th .dl{stroke-width:1}
+html[data-nt] .cv.th{opacity:.5}
+.num{font:19px var(--disp)}.num.n18{font-size:18px}
+.num.cur{visibility:hidden}
+.dcur{fill:light-dark(#A82A1E,#FF9A7E);font:19px var(--disp)}
+.ins{font:12px var(--disp);letter-spacing:.32em}
 .gno{fill:var(--brz)}
 .gno.dk{fill:color-mix(in srgb,var(--brz) 58%,#000)}
+/* the soft shade a piece of bronze leaves on the stone */
+.gns{fill:rgba(20,12,4,.3);transform:translate(1.2px,1.8px);filter:blur(1px)}
+html[data-nt] .gns{fill:rgba(0,0,0,.5)}
 #shadow{transition:opacity .5s}
-.sh-f{fill:light-dark(rgba(46,34,24,.17),rgba(0,0,0,.42))}
-.sh-e{fill:none;stroke:light-dark(rgba(30,25,21,.74),rgba(0,0,0,.78));stroke-width:2.6;stroke-linecap:round}
-.night .dl.f{opacity:.24}
-.night .dl.t{opacity:.32}
-.night .ins{font-size:13px;letter-spacing:.3em;fill:var(--glow);opacity:1;filter:url(#glow);animation:ember 4.5s ease-in-out infinite}
-@keyframes ember{0%,100%{opacity:.8}50%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.night .ins{animation:none}}
+.sh-f{fill:rgba(42,30,18,.36)}
+.sh-e{fill:none;stroke:#1A120A;stroke-width:3;stroke-linecap:round}
+html[data-nt] .sh-f{fill:rgba(0,0,0,.55)}html[data-nt] .sh-e{stroke:#FFE6B0}
 .moon-lit{fill:light-dark(#2D2924,#F1ECE2)}
 .moon-dark{fill:light-dark(#D6CEC1,#2A3147)}
 :root{--mh:light-dark(rgba(45,41,36,0),rgba(255,246,228,.38))}
@@ -1541,12 +1550,14 @@ i.dk{background:var(--red)}
 .dflip.noanim .dflip-in{transition:none}
 .dface{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .dface.bk{position:absolute;inset:0;transform:rotateY(180deg)}
-.cd-rn{fill:var(--mut);font:8px var(--disp);letter-spacing:.03em;transform-box:fill-box;transform-origin:center;transition:fill .6s,transform .6s}
-.cd-rn.on{fill:var(--glow);transform:scale(1.2)}
-.night .cd-rn.on{filter:drop-shadow(0 0 1.1px rgba(247,212,142,.85)) drop-shadow(0 0 3.2px rgba(247,212,142,.5))}
-html[data-tod=night] #cdial text{text-shadow:none}
-.cd-lab{fill:var(--brz);font:10px var(--disp);letter-spacing:.34em}
-.cd-sub{fill:var(--ink);font:17px var(--disp)}
+/* under a register the veins are hushed, its numerals are plain */
+.cd-v{fill:#FBF8F2;fill-opacity:.74}html[data-nt] .cd-v{fill:#0B1326;fill-opacity:.72}
+.cd-mi .dl{stroke:var(--cvc);stroke-width:.9;opacity:.6}
+.cd-rn{fill:light-dark(#3A2F24,#E2C48C);font:8.6px var(--disp);letter-spacing:.03em}
+.cd-rn.on{fill:light-dark(#A82A1E,#FF9A7E)}
+html[data-tod=night] #cdial text,html[data-tod=night] .dst text{text-shadow:none}
+.cv .cd-lab{font:10.5px var(--disp);letter-spacing:.34em;stroke-width:.3}
+.cd-sub{fill:light-dark(#2A221B,#F0E8D8);font:17px var(--disp)}
 @media (prefers-reduced-motion:reduce){.dflip-in{transition:none}}
 /* habits */
 .hb{margin-top:12px}
@@ -2086,7 +2097,7 @@ html[lang=en] .greet{--F:min(clamp(36px,10vw,46px),calc((100cqw - 128px)/6.5))}
 #v-entries .vhead #btn-settings{flex:none}
 @media (max-width:520px){
   #v-entries .vhead{flex-wrap:wrap;row-gap:6px}
-  #v-entries .vhead h2{flex:1 1 auto}
+  #v-entries .vhead .vh-t{flex:1 1 auto}
   #v-entries .vhead #btn-settings{order:1}
   #v-entries .vhead .tools{order:2;flex:1 0 100%;justify-content:flex-end}
 }
@@ -2839,12 +2850,14 @@ p.sk-lat{margin:-2px 0 10px;text-align:center;font-size:15px}
 /* «Таймер решимости», «Бег и ходьба», «Что тревожит?», «Карточка» */
 .tm-x{display:flex;flex-direction:column;flex:1;min-height:0}
 .tm-c{display:flex;flex-direction:column;align-items:center;text-align:center}
-.tm-pl{flex:none;width:min(100%,340px,46vh);aspect-ratio:1;margin:6px auto 4px;border-radius:50%;background:var(--slab) center/cover no-repeat,#EEE9E1;box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -5px 12px rgba(70,58,44,.42),0 10px 26px rgba(0,0,0,.24)}
+.tm-pl{position:relative;flex:none;width:min(100%,340px,46vh);aspect-ratio:1;margin:6px auto 4px;border-radius:50%}
 .tm-pl.s{width:min(46%,170px)}
-.tm-svg{display:block;width:100%;height:100%}
-.tl{fill:none;stroke:#5B4E42;stroke-width:1.5}.tl.f{opacity:.42;stroke-width:1}.tl.t{opacity:.75}
-.tn{fill:#4A3E34;font:16px var(--disp)}.ti{fill:#8A6A38;font:12px var(--disp);letter-spacing:.34em}
-.tp{fill:rgba(148,112,58,.17)}.ts{fill:rgba(38,28,20,.27)}.te{fill:none;stroke:rgba(30,22,16,.82);stroke-width:2.8;stroke-linecap:round}
+.tm-svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+/* cut: .cv; on top, without the chisel: what has passed, the shadow and the bronze */
+.tn{font:19px var(--disp)}.tn.s{font-size:15.5px;letter-spacing:-.02em}.ti{font:12px var(--disp);letter-spacing:.34em}
+.cv.th.t{opacity:.45}html[data-nt] .cv.th.t{opacity:.55}
+.tp{fill:var(--brz);opacity:.2}.ts{fill:rgba(42,30,18,.36)}.te{fill:none;stroke:#1A120A;stroke-width:3;stroke-linecap:round}
+html[data-nt] .ts{fill:rgba(0,0,0,.55)}html[data-nt] .te{stroke:#FFE6B0}
 .tg{fill:#A47B3C}.tg.k{fill:#5F4520}
 .tm-l{margin:14px 0 0;font:300 56px/1 var(--disp);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.02em}
 .tm-w{margin:10px 0 0;max-width:30ch;font-size:20px;line-height:1.35;overflow-wrap:anywhere}
@@ -2858,7 +2871,6 @@ p.sk-lat{margin:-2px 0 10px;text-align:center;font-size:15px}
 .tm-c .field{width:100%;margin-top:14px;text-align:left}
 .tm-x .field.big,.cd-b .field.big{min-height:120px;height:120px}
 .tm-sh .sh-title h2{font-size:clamp(22px,6.8vw,30px)}
-.tn.s{font-size:14px;letter-spacing:-.03em}
 .tm-ck{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:12px;text-align:left}
 .tm-ck input{width:22px;height:22px;flex:none;accent-color:var(--brz)}
 .sh-head .icon-btn.off{opacity:.38}
@@ -3123,8 +3135,8 @@ body.wel-on .app,body.wel-on .tabs{visibility:hidden}
 .sw-r i{width:50px;height:30px;border-radius:15px;background:var(--s3);position:relative;transition:background .18s}.sw-r i:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--s1);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .18s}
 .sw-r[aria-checked=true] i{background:var(--brz)}.sw-r[aria-checked=true] i:after{transform:translateX(20px)}
 #guides.gdl{display:block;padding:4px 16px;margin-top:10px}
-.gd-r{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:10px 0;border-top:1px solid var(--line);text-align:left;color:var(--ink)}.gd-r:first-child{border-top:0}
-.gd-r .ring{width:48px;height:48px}.gd-r b{display:block;font:400 19px/1.2 var(--disp)}.gd-r small{display:block;margin-top:1px;font-size:13px;line-height:1.3;color:var(--mut)}.gd-r em{font-style:normal;font-size:13px;color:var(--brz);white-space:nowrap}
+.gd-r{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:10px 0;border-top:1px solid var(--line);text-align:left;color:var(--ink)}.gd-r:first-child{border-top:0}
+.gd-r .ring{width:56px;height:56px;padding:0;border:0}.gd-r .ring svg{border-radius:0;overflow:visible}.em{filter:var(--cvf)}.em .al{stroke:var(--cvc);stroke-width:4.6}.em .al2{stroke:var(--cvc);stroke-width:2.4;opacity:.75!important}.em .af{fill:var(--cvc);opacity:.38}.em .af2{fill:var(--cvc)}.gd-r b{display:block;font:400 19px/1.2 var(--disp)}.gd-r small{display:block;margin-top:1px;font-size:13px;line-height:1.3;color:var(--mut)}.gd-r em{font-style:normal;font-size:13px;color:var(--brz);white-space:nowrap}
 /* what is eternal is cut into the stone, what changes lies on it: the letters of both calendars and of the Stoic
    exercises. An inner shadow from the upper left, a bright edge at the lower right (#cv-d by day, #cv-n by night).
    On the page only with «Мрамор» (data-mb); inside an exercise (.gst) always */
@@ -3153,8 +3165,14 @@ html[data-nt] #elist .cal-grid .cd.today{background:color-mix(in srgb,var(--brz)
 html[data-mb] #guides.gdl{width:auto;margin:6px 20px 0;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 html[data-mb] #guides.gdl .gd-r b{font-size:21px}
 /* the sundial and Memento mori keep the night colours they had */
-.hero .dial,.mmx{--mut:light-dark(#685D51,#A89E91)}
+.mmx{--mut:light-dark(#685D51,#A89E91)}
 html[data-nt] .ins-note{color:#F6A796}
+/* the title of a page: cut in the stone, a line of Latin in plain bronze under it. Without the marble it keeps its ink */
+.vh-t{min-width:0}
+.vhead .vh-t h2,.vh-h{font:400 43px/1.08 var(--disp);letter-spacing:0;text-transform:none}
+html[data-mb] :is(.vhead .vh-t h2,.vh-h){color:var(--cvc);-webkit-text-stroke:.7px currentColor;text-shadow:none;filter:var(--cvf)}
+.vh-l{margin:3px 0 0;font:400 12px/1.3 var(--disp);letter-spacing:.36em;color:var(--brz);white-space:nowrap}
+#pl-col>.vhead{padding-bottom:17px}
 /* what is still closed or ahead in «Речь» stays readable on the blue */
 html[data-nt] :is(.sk-sr.lock,.px .fut){opacity:.78}
 /* «now» by night: clear warm bronze over the blue */
@@ -3184,7 +3202,7 @@ html[data-mb] #v-plan .pl-vm .pl-mwd{margin-top:6px}
         <span class="tb-r"></span>
       </div>
       <div class="col greet"><p class="date" id="g-date">&nbsp;</p><div class="ghead"><h1 id="g-hello">Доброе утро</h1><div class="gmm" id="g-mm"></div></div><p class="hour" id="g-hour">&nbsp;</p></div>
-      <div class="dial"><div class="dflip" id="dflip" role="button" tabindex="0" aria-pressed="false" aria-label="Перевернуть часы: сколько осталось до отбоя"><div class="dflip-in"><div class="dface"><svg id="dial" viewBox="0 0 400 344" role="img" aria-label="Солнечные часы"></svg></div><div class="dface bk"><svg id="cdial" viewBox="0 0 400 344" role="img" aria-label="Обратный отсчёт до отбоя"></svg></div></div></div></div>
+      <div class="dial"><div class="dflip" id="dflip" role="button" tabindex="0" aria-pressed="false" aria-label="Перевернуть часы: сколько осталось до отбоя"><div class="dflip-in"><div class="dface"><svg class="dst" id="dial-s" viewBox="0 0 400 344" aria-hidden="true"></svg><svg id="dial" viewBox="0 0 400 344" role="img" aria-label="Солнечные часы"></svg></div><div class="dface bk"><svg class="dst" id="cdial-s" viewBox="0 0 400 344" aria-hidden="true"></svg><svg id="cdial" viewBox="0 0 400 344" role="img" aria-label="Обратный отсчёт до отбоя"></svg></div></div></div></div>
       <div class="land-win" id="land-win" aria-hidden="true"></div>
       <div class="col motto"><p class="la" lang="la">OMNIA ALIENA SVNT<br>TEMPVS TANTVM NOSTRVM EST</p><p class="tr">Всё чужое, лишь время наше. Сенека</p><p class="astro" id="astro" hidden></p></div>
       <svg class="meander" aria-hidden="true"><defs><pattern id="mzp" width="20" height="12" patternUnits="userSpaceOnUse"><path class="mz" d="M0 10.5H20M2 10.5V1.5H17V7.5H6V4.5H13"/></pattern></defs><rect width="100%" height="12" fill="url(#mzp)"/></svg>
@@ -3224,7 +3242,7 @@ html[data-mb] #v-plan .pl-vm .pl-mwd{margin-top:6px}
 
   <section id="v-entries" class="view" aria-label="Записи" hidden>
     <div class="col">
-      <header class="vhead"><h2 id="e-title">Записи</h2>
+      <header class="vhead"><div class="vh-t"><h2 id="e-title">Записи</h2><p class="vh-l" lang="la" id="e-la">COMMENTARII</p></div>
         <div class="tools">
           <button class="icon-btn" id="btn-search" aria-label="Поиск" aria-expanded="false"></button>
           <div class="seg" role="group" aria-label="Вид"><button id="vt-list" aria-label="Списком" aria-pressed="true"></button><button id="vt-cal" aria-label="Календарём" aria-pressed="false"></button><button id="vt-ins" aria-label="Итоги" aria-pressed="false"></button></div>
@@ -3249,7 +3267,7 @@ html[data-mb] #v-plan .pl-vm .pl-mwd{margin-top:6px}
 
   <section id="v-practices" class="view" aria-label="Практики" hidden>
     <div class="col">
-      <header class="vhead"><div class="pr-lbl" id="pr-lbl" hidden></div><h2 id="pr-h2">Практики</h2><button type="button" class="or-b" id="pr-ord" data-ord="" hidden></button></header>
+      <header class="vhead"><div class="pr-lbl" id="pr-lbl" hidden></div><div class="vh-t"><h2 id="pr-h2">Практики</h2><p class="vh-l" lang="la" id="pr-la">EXERCITIA</p></div><button type="button" class="or-b" id="pr-ord" data-ord="" hidden></button></header>
       <h3 class="pr-h" id="pr-body"><span>Для тела</span><button type="button" class="or-b" data-ord="body"></button></h3>
       <section class="card kb" id="kb-card2" hidden></section>
       <section class="card kb" id="bw-card" aria-label="Свой вес" hidden></section>
@@ -3885,14 +3903,16 @@ function buildDial(){
   const lat=sunPos(new Date()).lat,C=`cx="${DX}" cy="${DY}"`;
   const ln=(a,r1,r2,c)=>{const p=dpt(a,r1),q=dpt(a,r2);return`<path class="dl ${c}" d="M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}"/>`};
   S.dlat=lat;
-  let s=`<defs><filter id="glow" x="-12%" y="-60%" width="124%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="a"/><feGaussianBlur in="SourceGraphic" stdDeviation="5.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="a"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle class="plate" ${C} r="${DPL}"/><circle class="dl b" ${C} r="${DPL}"/><circle class="dl f" ${C} r="${DPL-6}"/><circle class="dl a" ${C} r="${DRING}"/>`;
+  /* cut in the plate once, apart from what moves: the circles, the numerals and the motto; the hour lines are finer */
+  let s=`<g class="cv"><circle class="cvl w" ${C} r="${DPL-6}"/><circle class="cvl w" ${C} r="${DRING}"/>`,th='';
   const dl=plat(lat),[h0,h1]=dialHours(lat),lb=dialLabels(lat);
-  for(let h=h0;h<=h1;h++){const a=hla((h-12)*15,dl),q=dpt(a,DNUM);s+=ln(a,22,DRING,'f')+(lb[h]?`<text class="num" data-h="${h}" x="${f1(q[0])}" y="${f1(q[1]+5)}" text-anchor="middle">${ROMH[h%12]}</text>`:'')}
-  for(let h=h0+.5;h<h1;h++)s+=ln(hla((h-12)*15,dl),DRING-10,DRING,'t');
+  for(let h=h0;h<=h1;h++){const a=hla((h-12)*15,dl),q=dpt(a,DNUM);th+=ln(a,22,DRING,'');if(lb[h])s+=`<text class="num" data-h="${h}" x="${f1(q[0])}" y="${f1(q[1]+6.4)}" text-anchor="middle">${ROMH[h%12]}</text>`}
+  for(let h=h0+.5;h<h1;h++)th+=ln(hla((h-12)*15,dl),DRING-10,DRING,'');
   const i1=dpt(220,DNUM+4),i2=dpt(140,DNUM+4);
-  s+=`<path id="ins-arc" fill="none" d="M${f1(i1[0])} ${f1(i1[1])}A${DNUM+4} ${DNUM+4} 0 0 0 ${f1(i2[0])} ${f1(i2[1])}"/><text class="ins" lang="la"><textPath href="#ins-arc" startOffset="50%" text-anchor="middle">SINE SOLE SILEO</textPath></text>`;
-  s+=`<clipPath id="dclip"><circle ${C} r="${DRING}"/></clipPath><g id="shadow" clip-path="url(#dclip)"><path class="sh-f" id="sh-f" d="M${DX} ${DY}Z"/><path class="sh-e" id="sh-e" d="M${DX} ${DY}Z"/></g>`;
-  s+=`<path class="gno" id="gn-w" d="M${DX} ${DY}L${DX-4.2} ${DY-DGN}H${DX}Z"/><path class="gno dk" id="gn-e" d="M${DX} ${DY}L${DX+4.2} ${DY-DGN}H${DX}Z"/><circle class="gno" ${C} r="3.4"/><g id="nightsky"></g>`;
+  s+=`<path id="ins-arc" fill="none" d="M${f1(i1[0])} ${f1(i1[1])}A${DNUM+4} ${DNUM+4} 0 0 0 ${f1(i2[0])} ${f1(i2[1])}"/><text class="ins" lang="la"><textPath href="#ins-arc" startOffset="50%" text-anchor="middle">SINE SOLE SILEO</textPath></text></g><g class="cv th">${th}</g>`;
+  $('#dial-s').innerHTML=s;
+  s=`<clipPath id="dclip"><circle ${C} r="${DRING}"/></clipPath><g id="shadow" clip-path="url(#dclip)"><path class="sh-f" id="sh-f" d="M${DX} ${DY}Z"/><path class="sh-e" id="sh-e" d="M${DX} ${DY}Z"/></g>`;
+  s+=`<path class="gns" d="M${DX-4.2} ${DY}V${DY-DGN}H${DX+4.2}V${DY}Z"/><path class="gno" id="gn-w" d="M${DX} ${DY}L${DX-4.2} ${DY-DGN}H${DX}Z"/><path class="gno dk" id="gn-e" d="M${DX} ${DY}L${DX+4.2} ${DY-DGN}H${DX}Z"/><circle class="gno" ${C} r="3.4"/><text class="dcur" id="dcur" text-anchor="middle"></text>`;
   $('#dial').innerHTML=s;
 }
 /* shadow of a triangular gnomon whose edge rises from the centre at the latitude angle: centre, gnomon foot, shadow of the tip */
@@ -3912,7 +3932,8 @@ function updateDial(now,first){
   const svg=$('#dial'),sh=$('#shadow'),hr=Math.floor(p.tst/60);
   if(document.documentElement.dataset.tod!==(ti.day?'day':'night'))applyLook(LOOK);
   svg.classList.toggle('night',!ti.day);
-  $$('.num',svg).forEach(n=>n.classList.toggle('cur',ti.day&&+n.dataset.h===hr));
+  /* the hour that runs is red and lies on the stone; the cut numeral steps aside for it */
+  {const c=$('#dcur',svg);let t='';$$('#dial-s .num').forEach(n=>{const on=ti.day&&+n.dataset.h===hr;n.classList.toggle('cur',on);if(on){t=n.textContent;c.setAttribute('x',n.getAttribute('x'));c.setAttribute('y',n.getAttribute('y'))}});if(c.textContent!==t)c.textContent=t}
   sh.style.opacity=ti.day?1:0;
   if(!ti.day){cancelAnimationFrame(DS.a);DS.run=false}
   else if(first&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -4123,24 +4144,25 @@ function buildCD(){
     ln=(a,r1,r2,c,cx)=>{const p=pt(a,r1,cx),q=pt(a,r2,cx);return`<path class="dl ${c}" d="M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}"/>`},
     needle=(cx,tail,w,wy,tip)=>`<path class="gno" d="M${cx} ${DY+tail}L${cx-w} ${DY-wy}L${cx} ${DY-tip}Z"/><path class="gno dk" d="M${cx} ${DY+tail}L${cx+w} ${DY-wy}L${cx} ${DY-tip}Z"/>`,
     R5=['LX','V','X','XV','XX','XXV','XXX','XXXV','XL','XLV','L','LV'];
-  let s=`<circle class="plate" ${C} r="${DPL}"/><circle class="dl b" ${C} r="${DPL}"/><circle class="dl f" ${C} r="${DPL-6}"/><circle class="dl a" ${C} r="${DRING}"/>`;
-  for(let i=0;i<60;i++)s+=i%5?ln(i*6,DRING-7,DRING,'t'):ln(i*6,DRING-14,DRING,'b');
-  for(let k=0;k<12;k++){const q=pt(k*30,DNUM);s+=`<text class="num" data-k="${k}" x="${f1(q[0])}" y="${f1(q[1]+5)}" text-anchor="middle">${R5[k]}</text>`}
-  /* a register: its own track, six numerals, a needle; cdTick lights the numeral the needle stands at */
+  let s=`<circle class="cvl w" ${C} r="${DPL-6}"/><circle class="cvl w" ${C} r="${DRING}"/>`,mi='',vl='',dg='',mv='';
+  for(let i=0;i<60;i++){if(i%5)mi+=ln(i*6,DRING-7,DRING,'');else s+=ln(i*6,DRING-14,DRING,'')}
+  for(let k=0;k<12;k++){const q=pt(k*30,DNUM);s+=`<text class="num n18" x="${f1(q[0])}" y="${f1(q[1]+6)}" text-anchor="middle">${R5[k]}</text>`}
+  /* a register: its own track, six numerals, a needle; cdTick lights the numeral the needle stands at. The veins are
+     hushed under it, its numerals are plain: they are small and have to be read */
   const reg=(cx,cy,n,maj,nums,id)=>{
-    const P=(a,r)=>[cx+r*Math.sin(a*RD),cy-r*Math.cos(a*RD)],L=(a,r1,r2,c)=>{const p=P(a,r1),q=P(a,r2);return`<path class="dl ${c}" d="M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}"/>`};
-    let r=`<circle class="dl b" cx="${cx}" cy="${cy}" r="${CDRG}"/>`;
-    for(let i=0;i<n;i++)r+=i%maj?L(i*360/n,CDRG-4,CDRG,'t'):L(i*360/n,CDRG-7,CDRG,'b');
-    nums.forEach((t,k)=>{const q=P(k*360/nums.length,CDRN);r+=`<text class="cd-rn" data-r="${id}" data-k="${k}" x="${f1(q[0])}" y="${f1(q[1]+2.9)}" text-anchor="middle">${t}</text>`});
-    return r+`<g id="${id}"><path class="gno" d="M${cx} ${cy+5}L${cx-1.9} ${cy-7}L${cx} ${cy-CDRG+6}Z"/><path class="gno dk" d="M${cx} ${cy+5}L${cx+1.9} ${cy-7}L${cx} ${cy-CDRG+6}Z"/></g><circle class="gno" cx="${cx}" cy="${cy}" r="2.4"/>`;
+    const P=(a,r)=>[cx+r*Math.sin(a*RD),cy-r*Math.cos(a*RD)],L=(a,r1,r2)=>{const p=P(a,r1),q=P(a,r2);return`<path class="dl" d="M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}"/>`};
+    vl+=`<circle class="cd-v" cx="${cx}" cy="${cy}" r="${CDRG}"/>`;s+=`<circle class="cvl" cx="${cx}" cy="${cy}" r="${CDRG}"/>`;
+    for(let i=0;i<n;i++)if(i%maj)mi+=L(i*360/n,CDRG-4,CDRG);else s+=L(i*360/n,CDRG-7,CDRG);
+    nums.forEach((t,k)=>{const q=P(k*360/nums.length,CDRN);dg+=`<text class="cd-rn" data-r="${id}" data-k="${k}" x="${f1(q[0])}" y="${f1(q[1]+3)}" text-anchor="middle">${t}</text>`});
+    mv+=`<g id="${id}"><path class="gns" d="M${cx} ${cy+5}L${cx-1.9} ${cy-7}L${cx} ${cy-CDRG+6}L${cx+1.9} ${cy-7}Z"/><path class="gno" d="M${cx} ${cy+5}L${cx-1.9} ${cy-7}L${cx} ${cy-CDRG+6}Z"/><path class="gno dk" d="M${cx} ${cy+5}L${cx+1.9} ${cy-7}L${cx} ${cy-CDRG+6}Z"/></g><circle class="gno" cx="${cx}" cy="${cy}" r="2.4"/>`;
   };
   /* left: hours until lights out (0–24); right: minutes; below: the hours left of the working day (0–12) */
-  s+=reg(DX-CDRX,DY,24,2,['XXIV','IV','VIII','XII','XVI','XX'],'cd-h')+reg(DX+CDRX,DY,60,5,['LX','X','XX','XXX','XL','L'],'cd-m')+reg(DX,DY+CDRY,48,4,['XII','II','IV','VI','VIII','X'],'cd-w');
-  s+=`<text class="cd-lab" id="cd-lab" x="${DX}" y="${DY-66}" text-anchor="middle">ДО ОТБОЯ</text><text class="cd-sub" id="cd-sub" x="${DX}" y="${DY-43}" text-anchor="middle"></text>`;
+  reg(DX-CDRX,DY,24,2,['XXIV','IV','VIII','XII','XVI','XX'],'cd-h');reg(DX+CDRX,DY,60,5,['LX','X','XX','XXX','XL','L'],'cd-m');reg(DX,DY+CDRY,48,4,['XII','II','IV','VI','VIII','X'],'cd-w');
+  s+=`<text class="cd-lab" id="cd-lab" x="${DX}" y="${DY-66}" text-anchor="middle">ДО ОТБОЯ</text>`;
   const i1=pt(230,100),i2=pt(130,100);
   s+=`<path id="cd-arc" fill="none" d="M${f1(i1[0])} ${f1(i1[1])}A100 100 0 0 0 ${f1(i2[0])} ${f1(i2[1])}"/><text class="ins" lang="la"><textPath href="#cd-arc" startOffset="50%" text-anchor="middle">PROTINVS VIVE</textPath></text>`;
-  s+=`<g id="cd-s">${needle(DX,18,3.2,22,108)}</g><circle class="gno" ${C} r="3.4"/>`;
-  $('#cdial').innerHTML=s;
+  $('#cdial-s').innerHTML=`${vl}<g class="cv">${s}</g><g class="cd-mi">${mi}</g>`;
+  $('#cdial').innerHTML=`${dg}<text class="cd-sub" id="cd-sub" x="${DX}" y="${DY-43}" text-anchor="middle"></text>${mv}<g id="cd-s"><path class="gns" d="M${DX} ${DY+18}L${DX-3.2} ${DY-22}L${DX} ${DY-108}L${DX+3.2} ${DY-22}Z"/>${needle(DX,18,3.2,22,108)}</g><circle class="gno" ${C} r="3.4"/>`;
 }
 /* where the day stands against bedtime: asleep, or minutes left until lights out */
 function cdState(now){
@@ -4164,17 +4186,19 @@ function cdTick(force){
   if(!fl||!svg||(!force&&(document.hidden||!fl.classList.contains('back'))))return;
   if(!svg.firstChild)buildCD();
   svg.classList.toggle('night',$('#dial').classList.contains('night'));
+  /* the cut word is touched only when it changes: the stone is not drawn anew every second */
+  const say=(q,t)=>{const e=$(q);if(e&&e.dataset.t!==t){e.dataset.t=t;e.textContent=t}};
   const now=Date.now(),st=cdState(now),wk=wkState(now),rot=(id,a,cx=DX,cy=DY)=>$('#'+id,svg).setAttribute('transform',`rotate(${a.toFixed(2)} ${cx} ${cy})`),
     lit=(id,a)=>{const k=a==null?-1:Math.round(a/60)%6;$$('.cd-rn[data-r="'+id+'"]',svg).forEach(t=>t.classList.toggle('on',+t.dataset.k===k))};
   if(st.sleep){
     rot('cd-h',0,DX-CDRX);rot('cd-m',0,DX+CDRX);rot('cd-w',0,DX,DY+CDRY);rot('cd-s',0);lit('cd-h');lit('cd-m');lit('cd-w');
-    $('#cd-lab',svg).textContent='VIXI';$('#cd-sub',svg).textContent='подъём в '+ftHM(st.w);
+    say('#cd-lab','VIXI');say('#cd-sub','подъём в '+ftHM(st.w));
     svg.setAttribute('aria-label','Отбой. Vixi: день прожит. Подъём в '+ftHM(st.w));return;
   }
   const R=Math.floor(st.left*60+1e-6),aH=R/3600%24*15,aM=R/60%60*6,W=wk.on?Math.floor(wk.left*60+1e-6):0,aW=W/3600%12*30;
   rot('cd-s',R%60*6);rot('cd-m',aM,DX+CDRX);rot('cd-h',aH,DX-CDRX);rot('cd-w',aW,DX,DY+CDRY);
   lit('cd-h',aH);lit('cd-m',aM);lit('cd-w',wk.on?aW:null);
-  $('#cd-lab',svg).textContent='ДО ОТБОЯ';$('#cd-sub',svg).textContent='в '+ftHM(st.b);
+  say('#cd-lab','ДО ОТБОЯ');say('#cd-sub','в '+ftHM(st.b));
   svg.setAttribute('aria-label','До отбоя '+Math.floor(R/3600)+' ч '+Math.floor(R%3600/60)+' мин, отбой в '+ftHM(st.b)+(wk.on?'. До конца работы '+Math.floor(W/3600)+' ч '+Math.floor(W%3600/60)+' мин, в '+ftHM(wk.e):wk.done?'. Работа на сегодня окончена':wk.off?'. Сегодня выходной':''));
 }
 (()=>{
@@ -6345,7 +6369,7 @@ function renderPlan(){
   if(PL.ty)lh+=`<p class="note-s pl-tyn">Только «${PLTY[PL.ty][0]}». <button type="button" class="pl-now" data-plty="">Показать все дела</button></p>`;
   lh+=L.length?(L.some(plVis)?grp('Главное',main)+grp('Работа',work)+grp(nd?'Когда-нибудь':'Дела',rest):'<p class="note-s">Всё на этот день сделано.</p>'):`<p class="note-s">${PL.ty?'Дел вида «'+PLTY[PL.ty][0]+'» здесь нет.':past?'В этот день ничего не было записано.':'Пока пусто: запиши дело в карточке выше.'}</p>`;
   if(sel===tk&&LA.some(x=>!x.x))lh+=`<p class="note-s pl-foot">Несделанное само перейдёт на завтра.</p>`;lh+=tkMoreBtn(more)+plDoneBtn()+repBtn();
-  col.innerHTML=`<header class="vhead"><h2>План</h2><div class="tools">${plArrows()}</div></header><div class="pl-ca"><section class="week pl-week pl-v${PL.view}" aria-label="${PL.view==='m'?'Месяц':PL.view==='y'?'Год':'Неделя'}">${w}</section><section class="card pl-day" id="pl-day" aria-label="Записать дело">${dh}</section><section class="card" id="pl-rt">${plRtHtml(sel)}</section></div><div class="pl-cb">${plTyRow(LA)}<section class="card pl-list" id="pl-list" aria-label="Записанные дела">${lh}</section>${modOn('shop')?`<section class="card pl-shop" id="pl-shop" aria-label="Покупки">${shopCard()}</section>`:''}</div><div class="pl-cc"><section class="card pl-wk" id="pl-wk" aria-label="Неделя">${plWkHtml(sel,tk)}</section><section class="card" id="pl-ideas">${plIdeasHtml()}</section></div>`;
+  col.innerHTML=`<header class="vhead"><div class="vh-t"><h2>План</h2><p class="vh-l" lang="la">ORDO DIEI</p></div><div class="tools">${plArrows()}</div></header><div class="pl-ca"><section class="week pl-week pl-v${PL.view}" aria-label="${PL.view==='m'?'Месяц':PL.view==='y'?'Год':'Неделя'}">${w}</section><section class="card pl-day" id="pl-day" aria-label="Записать дело">${dh}</section><section class="card" id="pl-rt">${plRtHtml(sel)}</section></div><div class="pl-cb">${plTyRow(LA)}<section class="card pl-list" id="pl-list" aria-label="Записанные дела">${lh}</section>${modOn('shop')?`<section class="card pl-shop" id="pl-shop" aria-label="Покупки">${shopCard()}</section>`:''}</div><div class="pl-cc"><section class="card pl-wk" id="pl-wk" aria-label="Неделя">${plWkHtml(sel,tk)}</section><section class="card" id="pl-ideas">${plIdeasHtml()}</section></div>`;
   if(keep){const n=document.getElementById(keep.id);if(n){n.value=keep.v;n.focus({preventScroll:true});try{n.setSelectionRange(keep.s,keep.e)}catch(e){}}}
   if(PL.edit){const n=$('#pl-et');if(n&&!keep){n.focus();n.setSelectionRange(n.value.length,n.value.length)}}
 }
@@ -6523,7 +6547,7 @@ function renderEntries(){
   ['list','cal','ins'].forEach(v=>$('#vt-'+v).setAttribute('aria-pressed',S.ev===v));
   const ins=S.ev==='ins';
   {const ib=$('#id-card');if(ib)ib.hidden=S.ev!=='list'||!!S.q.trim()||!ib.firstElementChild}
-  $('#e-title').textContent=ins?'Итоги':'Записи';$('#btn-search').hidden=ins;$('#elist').hidden=ins;$('#ins-wrap').hidden=!ins;
+  $('#e-title').textContent=ins?'Итоги':'Записи';$('#e-la').textContent=ins?'RATIO':'COMMENTARII';$('#btn-search').hidden=ins;$('#elist').hidden=ins;$('#ins-wrap').hidden=!ins;
   if(ins){$('#search-row').hidden=true;requestAnimationFrame(drawMood);return}
   const el=$('#elist'),mk=mainKeys(),keys=[...new Set([...dayKeys(),...mk])].sort().reverse();
   if(S.ev==='cal'){el.innerHTML=calHTML();return}
@@ -6562,6 +6586,17 @@ function art(kind,thumb){
     river:'<path class="al2" d="M0 54C80 30 130 70 200 52S330 26 400 46"/><g class="al"><path d="M0 92q40-14 80 0t80 0 80 0 80 0 80 0"/><path d="M0 110q40-14 80 0t80 0 80 0 80 0 80 0"/><path d="M0 128q40-14 80 0t80 0 80 0 80 0 80 0"/></g><path class="af2" d="M228 99l18-6 4 6-18 6z"/>'
   };
   return`<svg${thumb?'':' class="ill"'} viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="ab" width="400" height="150"/><rect class="ab2" y="140" width="400" height="10"/>${A[kind]}</svg>`;
+}
+/* the emblem of an exercise: the ring and the picture are one cut. The picture is clipped by the ring; «Что в моей власти»
+   and «Взгляд сверху» have a circle of their own, grown to be the ring */
+function emb(kind){
+  const own={
+    split:'<path class="af" d="M200 -7A82 82 0 0 0 200 157Z"/><path class="al" d="M200 -7V157"/><g class="af2"><circle cx="162" cy="49" r="6.4"/><circle cx="173" cy="90" r="6.4"/><circle cx="149" cy="112" r="5"/></g><g class="al2"><circle cx="238" cy="46" r="6.4"/><circle cx="231" cy="94" r="6.4"/><circle cx="253" cy="118" r="5"/></g>',
+    globe:'<g class="al2"><ellipse cx="200" cy="75" rx="35" ry="82"/><ellipse cx="200" cy="75" rx="66" ry="82"/><path d="M118 75H282M128 36H272M128 114H272"/></g>'
+  };
+  const pic=own[kind]||`<g transform="${kind==='bread'?'translate(31.2 6.2) scale(.8)':'translate(20 7.5) scale(.9)'}">${/height="10"\/>([\s\S]*)<\/svg>/.exec(art(kind,true))[1]}</g>`;
+  const id='em'+(++AID);
+  return`<svg viewBox="113 -12 174 174" aria-hidden="true"><clipPath id="${id}"><circle cx="200" cy="75" r="80"/></clipPath><g class="em"><g clip-path="url(#${id})">${pic}</g><circle class="al" cx="200" cy="75" r="82"/></g></svg>`;
 }
 /* «Английский»: колоды (слово, перевод на русский и румынский, пример), порядок новых карточек — сначала самые
    частые (по частоте в языке), и короткие тексты о работе и деньгах с вопросами и подсказками */
@@ -9766,7 +9801,7 @@ document.addEventListener('click',e=>{
 /* the plan off: the tab keeps today's routine, and the shopping list when that is on */
 function plRtOnly(col){
   const a=document.activeElement,keep=a&&col.contains(a)&&a.id?{id:a.id,v:a.value,s:a.selectionStart,e:a.selectionEnd}:null;
-  col.innerHTML=`<header class="vhead"><h2>Распорядок</h2></header><div class="pl-ca"><section class="card" id="pl-rt">${plRtHtml(todayKey())}</section></div>${modOn('shop')?`<div class="pl-cb"><section class="card pl-shop" id="pl-shop" aria-label="Покупки">${shopCard()}</section></div>`:''}<div class="pl-cc"><section class="card" id="pl-ideas">${plIdeasHtml()}</section></div>`;
+  col.innerHTML=`<header class="vhead"><div class="vh-t"><h2>Распорядок</h2><p class="vh-l" lang="la">ORDO DIEI</p></div></header><div class="pl-ca"><section class="card" id="pl-rt">${plRtHtml(todayKey())}</section></div>${modOn('shop')?`<div class="pl-cb"><section class="card pl-shop" id="pl-shop" aria-label="Покупки">${shopCard()}</section></div>`:''}<div class="pl-cc"><section class="card" id="pl-ideas">${plIdeasHtml()}</section></div>`;
   if(keep){const n=document.getElementById(keep.id);if(n){n.value=keep.v;n.focus({preventScroll:true});try{n.setSelectionRange(keep.s,keep.e)}catch(e){}}}
 }
 /* the plan's list shows ten tasks at most; all of them, and the work on them, are on their own screen «Все дела»:
@@ -11573,21 +11608,21 @@ function tmBell(n){
 }
 /* the plate: the hour lines of a horizontal dial, numbered in the minutes chosen */
 function tmDial(m){
-  const cx=160,cy=160,R=146,pt=(a,r)=>[cx+r*Math.sin(a*RD),cy-r*Math.cos(a*RD)],L=(a,r1,r2,c)=>{const p=pt(a,r1),q=pt(a,r2);return`<path class="${c}" d="M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}"/>`};
+  const cx=160,cy=160,pt=(a,r)=>[cx+r*Math.sin(a*RD),cy-r*Math.cos(a*RD)],L=(a,r1,r2)=>{const p=pt(a,r1),q=pt(a,r2);return`<path class="dl" d="M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}"/>`};
   const RN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV','XXV'],st=m===5?1:m===15?3:5;
-  let s=`<circle class="tl" cx="${cx}" cy="${cy}" r="${R}"/><circle class="tl f" cx="${cx}" cy="${cy}" r="${R-5}"/><circle class="tl" cx="${cx}" cy="${cy}" r="112"/>`;
-  for(let i=0;i<=m;i++){const a=-90+180*i/m,b=i%st===0;s+=L(a,b?16:103,112,b?'tl f':'tl t');if(b&&i){const q=pt(a,126);s+=`<text class="tn${RN[i].length>2?' s':''}" x="${f1(q[0])}" y="${f1(q[1]+5)}" text-anchor="middle">${RN[i]}</text>`}}
-  const i1=pt(222,128),i2=pt(138,128),id='tmi'+(++AID);
-  s+=`<path id="${id}" fill="none" d="M${f1(i1[0])} ${f1(i1[1])}A128 128 0 0 0 ${f1(i2[0])} ${f1(i2[1])}"/><text class="ti"><textPath href="#${id}" startOffset="50%" text-anchor="middle">TEMPVS FVGIT</textPath></text>`;
-  return`<svg class="tm-svg" viewBox="0 0 320 320" aria-hidden="true">${s}<path class="tp" id="tm-p"/><path class="ts" id="tm-s"/><path class="te" id="tm-e"/><path class="tg" d="M${cx} ${cy}L${cx-4.6} ${cy-62}H${cx}Z"/><path class="tg k" d="M${cx} ${cy}L${cx+4.6} ${cy-62}H${cx}Z"/><circle class="tg" cx="${cx}" cy="${cy}" r="4"/></svg>`;
+  let s=`<circle class="cvl w" cx="${cx}" cy="${cy}" r="146"/><circle class="cvl w" cx="${cx}" cy="${cy}" r="109"/>`,th='';
+  for(let i=0;i<=m;i++){const a=-90+180*i/m,b=i%st===0;th+=L(a,b?16:100,109);if(b&&i){const q=pt(a,127.5);s+=`<text class="tn${RN[i].length>2?' s':''}" x="${f1(q[0])}" y="${f1(q[1]+(RN[i].length>2?5.2:6.4))}" text-anchor="middle">${RN[i]}</text>`}}
+  const i1=pt(222,132),i2=pt(138,132),id='tmi'+(++AID);
+  s+=`<path id="${id}" fill="none" d="M${f1(i1[0])} ${f1(i1[1])}A132 132 0 0 0 ${f1(i2[0])} ${f1(i2[1])}"/><text class="ti" lang="la"><textPath href="#${id}" startOffset="50%" text-anchor="middle">TEMPVS FVGIT</textPath></text>`;
+  return`<svg class="tm-svg dst" viewBox="0 0 320 320" aria-hidden="true"><g class="cv">${s}</g><g class="cv th t">${th}</g></svg><svg class="tm-svg" viewBox="0 0 320 320" aria-hidden="true"><path class="tp" id="tm-p"/><path class="ts" id="tm-s"/><path class="te" id="tm-e"/><path class="gns" d="M${cx-4.6} ${cy}V${cy-62}H${cx+4.6}V${cy}Z"/><path class="tg" d="M${cx} ${cy}L${cx-4.6} ${cy-62}H${cx}Z"/><path class="tg k" d="M${cx} ${cy}L${cx+4.6} ${cy-62}H${cx}Z"/><circle class="tg" cx="${cx}" cy="${cy}" r="4"/></svg>`;
 }
 /* the shadow at a part of its way: long at the ends of the day, short at noon; what has been passed is tinted with bronze */
 function tmShade(f){
   const s=$('#tm-s');if(!s)return;f=Math.min(1,Math.max(0,f));
-  const a=-90+180*f,cx=160,cy=160,r=70+41*Math.min(1,Math.abs(a)/70),x=cx+r*Math.sin(a*RD),y=cy-r*Math.cos(a*RD),z=[cx+111*Math.sin(a*RD),cy-111*Math.cos(a*RD)];
+  const a=-90+180*f,cx=160,cy=160,r=70+38*Math.min(1,Math.abs(a)/70),x=cx+r*Math.sin(a*RD),y=cy-r*Math.cos(a*RD),z=[cx+108*Math.sin(a*RD),cy-108*Math.cos(a*RD)];
   s.setAttribute('d',`M${cx} ${cy}L${cx} ${cy-62}L${f1(x)} ${f1(y)}Z`);
   $('#tm-e').setAttribute('d',`M${cx} ${cy}L${f1(x)} ${f1(y)}`);
-  $('#tm-p').setAttribute('d',f>0?`M${cx} ${cy}L${cx-111} ${cy}A111 111 0 0 1 ${f1(z[0])} ${f1(z[1])}Z`:'');
+  $('#tm-p').setAttribute('d',f>0?`M${cx} ${cy}L${cx-108} ${cy}A108 108 0 0 1 ${f1(z[0])} ${f1(z[1])}Z`:'');
 }
 function tmStop(){cancelAnimationFrame(TM.raf);TM.raf=0;if(TM.box)boAwake(0);TM.box=null;TM.ph=''}
 function openTimer(m){
@@ -13057,7 +13092,7 @@ function gdLine(id){return{
   fate:gl('Желать, чтобы шло так, как идёт','Să vrei să fie așa cum este','Want it to go the way it goes')}[id]||''}
 function shortPr(){
   const sv=shortOn(),g=$('#guides');$('#circles').hidden=sv;g.classList.toggle('gdl',sv);g.classList.toggle('card',sv);
-  if(sv)g.innerHTML=GUIDES.map(x=>`<button type="button" class="gd-r" data-guide="${x.id}"><span class="ring">${art(x.art,true)}</span><span><b>${x.t}</b><small translate="no">${gdLine(x.id)}</small></span><em translate="no">${(/[\d–]+/.exec(x.dur)||[''])[0]} ${gl('мин','min','min')}</em></button>`).join('');
+  if(sv)g.innerHTML=GUIDES.map(x=>`<button type="button" class="gd-r" data-guide="${x.id}"><span class="ring">${emb(x.art)}</span><span><b>${x.t}</b><small translate="no">${gdLine(x.id)}</small></span><em translate="no">${(/[\d–]+/.exec(x.dur)||[''])[0]} ${gl('мин','min','min')}</em></button>`).join('');
   shortHd();
 }
 function shortHd(){const sv=shortOn(),any=M=>Object.values(M).some(x=>{const e=document.getElementById(x[0]);return e&&!e.hidden});
