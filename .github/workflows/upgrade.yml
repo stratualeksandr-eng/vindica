@@ -1,0 +1,55 @@
+# Обновление поверх прежней версии на эмуляторе: ставит прошлый выпуск, пишет в него записи, ставит новый поверх и смотрит,
+# что всё на месте. Итог — в ветке upgrade-check. Запуск: загрузка в ветку upgrade-dev.
+name: Проверка обновления
+on:
+  push:
+    branches: [upgrade-dev]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { api: [33, 34, 35] }
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v5
+      - run: npm ci
+      - name: Прежняя и новая сборки
+        run: |
+          cp scripts/upgrade-check.mjs /tmp/check.mjs
+          chmod +x android/gradlew
+          for v in new old; do
+            if [ $v = old ]; then git checkout -q -f v1.0.80; chmod +x android/gradlew; fi
+            n=81; [ $v = old ] && n=80
+            VINDICA_VERSION=1.0.$n node scripts/prepare-www.js www && npx cap sync android
+            (cd android && GITHUB_RUN_NUMBER=$n ./gradlew --no-daemon assembleDebug -q)
+            cp android/app/build/outputs/apk/debug/app-debug.apk /tmp/$v.apk
+          done
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 45
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          ram-size: 4096M
+          cores: 4
+          disk-size: 6G
+          disable-animations: true
+          emulator-options: -skin 968x2376 -no-window -gpu guest -noaudio -no-boot-anim -camera-back none
+          script: node /tmp/check.mjs /tmp/old.apk /tmp/new.apk
+      - if: always()
+        run: |
+          mkdir -p shots && cd shots && git init -q && git checkout -q -b upgrade-check-${{ matrix.api }} && git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -q --allow-empty -m "upgrade ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" upgrade-check-${{ matrix.api }}
