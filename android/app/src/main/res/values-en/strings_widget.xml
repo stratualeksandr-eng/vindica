@@ -25,4 +25,11 @@
     <string name="widget_today_none">Open the app to update the list</string>
     <string name="widget_today_mark">Mark</string>
     <string name="shortcut_note">Note</string>
+    <string name="widget_cal_name">Calendar</string>
+    <string name="widget_cal_week_name">Calendar: week</string>
+    <string name="widget_cal_desc">The month: dots under the days are tasks, the main ones red. Tap a day to open it in the app</string>
+    <string name="widget_cal_week_desc">One week: dots under the days are tasks</string>
+    <string name="widget_cal_prev">Back</string>
+    <string name="widget_cal_next">Forward</string>
+    <string name="widget_cal_add">New task for today</string>
 </resources>

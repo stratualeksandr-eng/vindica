@@ -25,4 +25,11 @@
     <string name="widget_today_none">Deschide aplicația ca să actualizezi lista</string>
     <string name="widget_today_mark">Bifează</string>
     <string name="shortcut_note">Notiță</string>
+    <string name="widget_cal_name">Calendar</string>
+    <string name="widget_cal_week_name">Calendar: săptămâna</string>
+    <string name="widget_cal_desc">Luna: punctele de sub zile sunt sarcini, cele importante cu roșu. Atinge o zi ca să o deschizi în aplicație</string>
+    <string name="widget_cal_week_desc">O săptămână: punctele de sub zile sunt sarcini</string>
+    <string name="widget_cal_prev">Înapoi</string>
+    <string name="widget_cal_next">Înainte</string>
+    <string name="widget_cal_add">Sarcină nouă pentru azi</string>
 </resources>

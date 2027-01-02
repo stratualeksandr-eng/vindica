@@ -37,6 +37,25 @@ public class VindicaWidgetPlugin extends Plugin {
         return getContext().getSharedPreferences(ShopWidget.PREFS, Context.MODE_PRIVATE);
     }
 
+    /* the phone's own touch feedback: a firm one for a long press, a light one for a tap. It is the system that plays it,
+       so with touch vibration turned off in the phone's settings nothing is felt */
+    @PluginMethod
+    public void haptic(PluginCall call) {
+        final boolean firm = Boolean.TRUE.equals(call.getBoolean("firm", false));
+        android.app.Activity a = getActivity();
+        if (a == null) {
+            call.resolve();
+            return;
+        }
+        a.runOnUiThread(() -> {
+            android.view.View v = a.getWindow().getDecorView();
+            boolean ok = v.performHapticFeedback(firm ? android.view.HapticFeedbackConstants.LONG_PRESS : android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+            JSObject r = new JSObject();
+            r.put("ok", ok);
+            call.resolve(r);
+        });
+    }
+
     @PluginMethod
     public void setShop(PluginCall call) {
         JSArray items = call.getArray("items", new JSArray());
@@ -76,6 +95,22 @@ public class VindicaWidgetPlugin extends Plugin {
         }
         try {
             TodayWidget.put(getContext(), json);
+        } catch (RuntimeException e) {
+            /* the widget draws it at its next update */
+        }
+        call.resolve();
+    }
+
+    /* «Календарь»: how many tasks each day has, as the page counted them */
+    @PluginMethod
+    public void setCalendar(PluginCall call) {
+        String json = call.getString("json", null);
+        if (json == null || json.isEmpty()) {
+            call.reject("json");
+            return;
+        }
+        try {
+            CalWidget.put(getContext(), json);
         } catch (RuntimeException e) {
             /* the widget draws it at its next update */
         }
