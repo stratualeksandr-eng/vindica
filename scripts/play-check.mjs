@@ -46,7 +46,9 @@ await part('update', async () => {
   soft('adb uninstall ' + ID); run('adb install -r ' + process.argv[3]); soft(`adb shell pm grant ${ID} android.permission.POST_NOTIFICATIONS`); soft(`adb shell appops set ${ID} SCHEDULE_EXACT_ALARM allow`); await start(14); await ev(`localStorage.setItem('vindica.lang','en');localStorage.setItem('vindica.fabhint','1');setTimeout(()=>location.reload(),100);1`); await wait(8);
   await ev(`document.querySelector('#ob-go')?.click();1`); await wait(2); soft('adb shell input keyevent KEYCODE_BACK'); await start(3); await load(docs); await wait(9); await tab('today'); await wait(2);
   const a = await dump(); say('old land', await ev(`localStorage.getItem('vindica.land')`)); await tab('today'); shot('01-old');
+  say('p2 old scroll today', await ev(`(async()=>{const T=[];let l=performance.now(),i=0;await new Promise(r=>{const t=n=>{T.push(n-l);l=n;scrollBy(0,i<60?9:-9);if(++i<120)requestAnimationFrame(t);else r()};requestAnimationFrame(t)});T.sort((a,b)=>a-b);return [T[60],T[108]].map(Math.round)})()`));
   soft('adb shell am force-stop ' + ID); run('adb install -r ' + process.argv[2]); await start(16); const b = await dump();
+  await tab('today'); await wait(3); say('p2 new scroll today', await ev(`(async()=>{const T=[];let l=performance.now(),i=0;await new Promise(r=>{const t=n=>{T.push(n-l);l=n;scrollBy(0,i<60?9:-9);if(++i<120)requestAnimationFrame(t);else r()};requestAnimationFrame(t)});T.sort((a,b)=>a-b);return [T[60],T[108]].map(Math.round)})()`));
   say('update', { old: Object.keys(a).length, now: Object.keys(b).length, changed: Object.keys(a).filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])) });
   await tab('today'); await wait(1); say('land kept', await ev(`localStorage.getItem('vindica.land')`)); say('fit', await ev(FIT)); shot('02-updated');
 });
