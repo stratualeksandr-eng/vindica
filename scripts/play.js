@@ -208,6 +208,14 @@ for (const [l, i] of [['ro', 0], ['en', 1]]) {
   q(/\(BG==='flag'\?'<span class="gb-src">Гербы и флаги[^']*':''\)\+/, '');
 }
 for (const l of ['ro', 'en']) s = s.replace(new RegExp('(id="i18n-' + l + '">)(.*?)(</script>)', 's'), (m, a, b, c) => { const d = JSON.parse(b); for (const k in d) if (/Wikimedia/.test(k)) delete d[k]; return a + JSON.stringify(d).replace(/</g, '\\u003c') + c; });
+/* женский род: только для тех фраз, что остались в этой версии */
+s = s.replace(/(id="i18n-f">)(.*?)(<\/script>)/s, (m, a, b, c) => {
+  const o = JSON.parse(b), d = JSON.parse(/id="i18n-ro">(.*?)<\/script>/s.exec(s)[1]), rest = s.replace(m, '');
+  o.ru['Сравни с примером сам.'] = 'Сравни с примером сама.'; o.ro['Сравни с примером сам.'] = 'Compară singură cu exemplul.';
+  for (const k in o.ru) if (/claude|github/i.test(k) || !rest.includes(k)) delete o.ru[k];
+  for (const k in o.ro) if (!(k in d) || /claude|github/i.test(k + o.ro[k])) delete o.ro[k];
+  return a + JSON.stringify(o).replace(/</g, '\\u003c') + c;
+});
 /* пояснения в коде, где названо то, чего здесь нет */
 s = s.replace(/\/\*(?:(?!\*\/)[\s\S])*?(?:GitHub|Claude|Дневник стоика|Open-Meteo|Wikidata)(?:(?!\*\/)[\s\S])*?\*\//g, '').replace(/<!--(?:(?!-->)[\s\S])*?(?:GitHub|Claude)(?:(?!-->)[\s\S])*?-->/g, '');
 { // последняя проверка: ни одного адреса и слова из личной версии (кроме подписи запроса погоды)

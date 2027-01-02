@@ -58,7 +58,7 @@ await part('sizes', async () => {
 });
 await part('clean', async () => {
   soft('adb shell pm clear ' + ID); await start(16); say('first', await T('#wel')); say('focus first', focus()); shot('20-first');
-  await ev(`document.getElementById('ob-go').click();1`); await wait(2); shot('21-main'); run('adb shell input text "Call%smy%sfather"'); await wait(1); run('adb shell input keyevent KEYCODE_ENTER'); await wait(2);
+  await ev(`document.getElementById('ob-go').click();1`); await wait(2); shot('20-who'); await ev(`document.querySelector('[data-obg=""]')?.click();1`); await wait(2); shot('21-main'); run('adb shell input text "Call%smy%sfather"'); await wait(1); run('adb shell input keyevent KEYCODE_ENTER'); await wait(2);
   say('today', [await ev(FIT), await T('#t-now')]); shot('22-today'); say('focus after entry', focus()); await wait(6); say('notifications asked', focus()); shot('23-asked'); soft('adb shell input keyevent KEYCODE_BACK'); soft(`adb shell pm grant ${ID} android.permission.POST_NOTIFICATIONS`); await wait(2);
   say('modules', await ev(`[...document.querySelectorAll('#v-today .tsc .col>*')].filter(e=>e.offsetParent).map(e=>e.id||e.className)`)); await tab('entries'); say('entries', await T('#elist')); shot('24-entries');
   await ev(`document.querySelector('#btn-settings').click();1`); await wait(2); await ev(`document.querySelector('#plc-in').value='Brasov';document.querySelector('#plc-f').requestSubmit();1`); await wait(3); say('towns', await T('#plc-res')); await ev(`document.querySelector('[data-plc="0"]').click();1`); await wait(9);
