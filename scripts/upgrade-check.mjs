@@ -27,7 +27,9 @@ const DAY = key(-2), D3 = key(3), task = (i, t, o) => Object.assign({ id: i, t, 
   ['plan-' + D3]: { kind: 'plan', key: D3, t: [task('m1', 'Главное дело', { m: 1, at: 540 }), task('m2', 'Обычное дело')] },
   sk: { kind: 'sk', l: 3, b: { 1: [95, 2100, 1767080000000] }, d: [DAY], r: [] },
   'sk-ro': { kind: 'sk', l: 0, b: { 1: [92, 4100, 1767080000000], 2: [83, 5200, 1767080000000] }, d: [DAY], r: [], n: 24, o: {}, e: [[2, 'Sunt acasă', 1, DAY]] },
-  settings: { kind: 'settings', name: 'Проверка', ob: 1, look: 'day', mods: { plan: 1, shop: 1, kb: 1 } },
+  en: { kind: 'en', t: [{ id: 'let-me-check', k: 1, at: 1767080000000, n: 2 }], b: [], u: [{ id: 'u-ledger', w: 'ledger', t: 'гроссбух', ro: '', ex: 'He opened the ledger.', bk: 'Book', at: 1767080000000 }] },
+  en2: { kind: 'en2', c: { deadline: [3, 20800, 1767080000000, 4, 1], 'could-you': [5, 21000, 1767080000000, 6, 0] }, h: { [DAY]: [4, 3, 2, 1, 90000] }, rd: {}, w: [], o: { i: 1 } },
+  settings: { kind: 'settings', name: 'Проверка', ob: 1, look: 'day', bg: 'flag', mo: 'sk,bo,en', mods: { plan: 1, shop: 1, kb: 1, en: 1, sk: 0 } },
 };
 /* the page's own copy («Перенос данных») is the way in and the way out, as a person would do it */
 const load = d => ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const x=document.querySelector('[data-close]');if(x)x.click();await w(500);document.getElementById('btn-settings').click();await w(600);document.getElementById('bk-in').value=${JSON.stringify(JSON.stringify({ app: 'vindica', v: 1, docs: d }))};document.getElementById('bk-load').click();await w(300);document.getElementById('bk-yes').click();return 1})()`);
@@ -82,6 +84,30 @@ try {
     run('adb shell am force-stop ' + ID); run(`adb shell am start -W -n ${A}`); await wait(14); say('gn after restart', await ev(`localStorage.getItem('vindica.gn')`)); await ev(`document.getElementById('btn-settings').click();1`); await wait(1); await ev(`document.querySelector('[data-gn=m]').click();1`); await wait(1); await X0();
   }
 
+
+  {
+    const J = x => ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));${x}})().then(v=>JSON.stringify(v))`), C = () => ev(`(()=>{const x=document.querySelector('[data-close]');if(x)x.click();return 1})()`);
+    say('p2 lang', await J(`lgSel();return [modOn('lg'),S.settings.bg,BG,moList(),lgLs(),['ro','en'].map(l=>[lgHad(l),lgBiz(l),lgS0n(l),skL(SKP[l])]),lgPlan('en').rev.map(x=>x.w),lgCount('en',['uw','mine','w']),document.getElementById('lg-card').innerText]`));
+    for (const t of ['today', 'plan', 'practices', 'entries']) { await ev(`document.querySelector('.tab[data-tab=${t}]').click();1`); await wait(2); say('p2 scroll ' + t, await J(`const T=[],Y=[];let l=performance.now(),i=0;const p=[document.querySelector('#v-today .pin'),document.querySelector('#pl-col>.vhead'),document.querySelector('#v-practices>.col>.vhead'),document.querySelector('#v-entries>.col>.vhead')].find(e=>e.offsetParent);await new Promise(r=>{const t=n=>{T.push(n-l);l=n;Y.push(Math.round(p.getBoundingClientRect().top));scrollBy(0,i<60?9:-9);if(++i<120)requestAnimationFrame(t);else r()};requestAnimationFrame(t)});T.sort((a,b)=>a-b);return {med:+T[60].toFixed(1),p90:+T[108].toFixed(1),top:[...new Set(Y)]}`)); await ev(`scrollTo(0,260);1`); await wait(1); shot('p2-' + t); }
+    await ev(`openLg('hub','ro');1`); await wait(2); shot('p2-lang'); await ev(`LG.n=1;openLg('step');1`); await wait(1); shot('p2-sounds');
+    await ev(`lgSes();1`); await wait(1); shot('p2-lesson'); say('p2 words', await J(`LG.ses=null;const P=lgPlan('en').nw;LG.lg='en';lgCards(lgPlan('en').nw);const n=LG.q.L.length;for(let i=0;i<n;i++){lgShow();lgGrade(true)}await w(500);return [n,JSON.stringify(lgBody().en.c),LG.v]`));
+    await ev(`LG.ed={id:'w001',v:'voc'};LG.v='edit';lgDraw();document.querySelector('#lg-sheet [name=w]').focus();1`); await wait(1); try { run('adb shell input tap 540 900'); } catch (e) {} await wait(2); shot('p2-keys');
+    await J(`const f=document.querySelector('#lg-sheet .lg-f');f.elements.w.value='human';f.requestSubmit();await w(300);return 1`); await C(); await wait(1);
+    for (const k of ['pull', 'scale', 'btn']) { await ev(`S.settings.tmw='${k}';persist('settings');openTimer(${k === 'pull' ? 40 : 90});1`); await wait(2); shot('p2-timer-' + k); await C(); await wait(1); }
+    say('p2 reader', await J(`return await window.__VINDICA_WIDGET.reader()`));
+    await ev(`document.getElementById('btn-settings').click();1`); await wait(1); await ev(`document.querySelector('[data-vb=strong]').scrollIntoView({block:'center'});document.querySelector('[data-vb=strong]').click();1`); await wait(1); shot('p2-vibration');
+    say('p2 vibrator', (() => { try { return run('adb shell dumpsys vibrator_manager').split('\n').filter(l => l.includes(ID)).slice(-3).map(x => x.trim().slice(0, 260)); } catch (e) { return String(e).slice(0, 200); } })());
+    await ev(`document.querySelector('[data-vb=off]').click();1`); await wait(1); await C(); await wait(1);
+    /* the timer with the app closed: 90 minutes are armed, one minute rings; the vibration is off, so it has a channel of its own */
+    await ev(`openTimer(90);1`); await wait(1); await ev(`document.getElementById('tm-go').click();1`); await wait(4); say('p2 alarm 90', [Date.now(), (run('adb shell dumpsys alarm').match(new RegExp('(origWhen|when)=[^\\n]*', 'g')) || []).length, await J(`return [tmGet(),(await Capacitor.Plugins.LocalNotifications.getPending()).notifications.filter(n=>n.id===770077).map(n=>n.schedule)]`)]); shot('p2-run90');
+    await ev(`document.getElementById('tm-end').click();1`); await wait(1); await C(); await wait(1); await ev(`openTimer(1);1`); await wait(1); await ev(`document.getElementById('tm-go').click();1`); await wait(4);
+    const end = JSON.parse(await J(`const o=tmGet();return o.t0+o.ms`)); run('adb shell input keyevent KEYCODE_HOME'); await wait(3); run('adb shell am kill ' + ID); let at = 0, rec = '';
+    for (let i = 0; i < 50; i++) { const q = run('adb shell dumpsys notification --noredact').split('mArchive')[0].split('NotificationRecord(').slice(1).filter(z => z.includes(ID) && z.includes('770077')); if (q.length) { at = Date.now(); rec = (q[0].match(/mId='[^']*'[^\n]{0,160}/) || [''])[0]; break; } await wait(2); }
+    say('p2 rang after the end, s', [at ? ((at - end) / 1000).toFixed(1) : 'no', rec]);
+    run(`adb shell am start -W -n ${A}`); await wait(12); shot('p2-asked'); say('p2 last times', await J(`tmPut(null);return tmThree()`)); await C(); await wait(1);
+    say('p2 after restart', await J(`return [lgFind('en','w001').w,lgFind('en','w001').ipa,Object.keys(lgBody().en.c).length,vbMode()]`));
+    await ev(`S.settings.vb='sys';S.settings.tmw='pull';persist('settings');vbKeep();1`); await ev(`S.lg.e={};LG.cc={};persist('lg');1`);
+  }
   /* the chiselled marble, by day and by night */
   const T = (n, x) => ev(`document.querySelector('.tab[data-tab=${n}]').click();1`);
   const X = () => ev(`(()=>{const x=document.querySelector('[data-close]');if(x)x.click();return 1})()`);
@@ -114,7 +140,7 @@ try {
   run('adb shell input keyevent KEYCODE_HOME'); await wait(2);
   await ev(`document.querySelector('.tab[data-tab=practices]')?.click();1`).catch(() => 0);
   /* the speech: what was passed and the records stay */
-  run(`adb shell am start -W -n ${A}`); await wait(3); say('old user', await ev(`JSON.stringify([!!document.getElementById('wel'),document.getElementById('nw-card').hidden,document.getElementById('circles').hidden,document.querySelectorAll('.guide').length])`)); say('speech kept', [b.sk, await ev(`(document.querySelector('#sk-card')||{}).innerText||''`)]);
+  run(`adb shell am start -W -n ${A}`); await wait(3); say('old user', await ev(`JSON.stringify([!!document.getElementById('wel'),document.getElementById('nw-card').hidden,document.getElementById('circles').hidden,document.querySelectorAll('.guide').length])`)); say('speech kept', [b.sk, await ev(`(document.querySelector('#lg-card')||{}).innerText||''`)]);
   /* a newcomer: everything cleared, the first start */
   run('adb shell pm clear ' + ID); for (const p of ['POST_NOTIFICATIONS', 'ACCESS_COARSE_LOCATION']) run(`adb shell pm grant ${ID} android.permission.${p} || true`);
   run(`adb shell am start -W -n ${A}`); await wait(18); say('first start', await ev(`(document.getElementById('wel')||{}).innerText||'none'`)); shot('4-first');
