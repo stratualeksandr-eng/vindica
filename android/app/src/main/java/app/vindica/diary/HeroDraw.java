@@ -204,7 +204,7 @@ final class HeroDraw {
     static void marbleInto(Context ctx, Canvas c, int w, int h, boolean dark) {
         Bitmap m = marbleSrc(ctx, dark);
         if (m == null) {
-            c.drawColor(dark ? 0xFF141210 : 0xFFEEE9E1);
+            c.drawColor(dark ? 0xFF0D1528 : 0xFFEEE9E1);
             return;
         }
         float sc = Math.max(w / (float) m.getWidth(), h / (float) m.getHeight()), dw = m.getWidth() * sc, dh = m.getHeight() * sc;

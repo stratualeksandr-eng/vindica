@@ -178,14 +178,14 @@ final class SkyScene {
 
     /* the sky: its colours by the sun's altitude, greyer under cloud, the stars by night, the sun's glow, the moon, the
        town's skyline or the stoa under it; with «Флаг» the town's arms on the country's flag where they are found
-       (HeroArms), with nothing under them; with «Мрамор» the slab, white by day and black by night */
+       (HeroArms), with nothing under them; with «Мрамор» the slab, white by day and blue by night */
     private void sky(Context ctx, Canvas c, int w, int h, long now, TimeZone z, double cover) {
         double alt0 = HeroMath.sunAlt(HeroMath.sunPos(now, z));
         if (!marble && !stoa && HeroArms.draw(ctx, c, w, h, dark, HeroMath.cl((-.833 - alt0) / 8, 0, 1))) {
             landCity = null;
             landBase = mzTopOf(h);
             landK = Math.min(w / 940f, h * .24f / 432f);
-            landC2 = dark ? HeroMath.hex("#2A2420") : HeroMath.hex("#F8F5EF");
+            landC2 = dark ? HeroMath.hex("#16203A") : HeroMath.hex("#F8F5EF");
             landNight = HeroMath.cl((-3 - alt0) / 5, 0, 1);
             return;
         }
@@ -194,7 +194,7 @@ final class SkyScene {
             landCity = null;
             landBase = mzTopOf(h);
             landK = Math.min(w / 940f, h * .24f / 432f);
-            landC2 = dark ? HeroMath.hex("#141210") : HeroMath.hex("#EEE9E1");
+            landC2 = dark ? HeroMath.hex("#0D1528") : HeroMath.hex("#EEE9E1");
             landNight = HeroMath.cl((-3 - alt0) / 5, 0, 1);
             return;
         }
@@ -578,9 +578,9 @@ final class SkyScene {
                 case "w":
                     return k.red;
                 case "c":
-                    return HeroMath.mix(k.red, HeroMath.hex(dark ? "#3E3730" : "#CEC4B5"), .58);
+                    return HeroMath.mix(k.red, HeroMath.hex(dark ? "#34466A" : "#CEC4B5"), .58);
                 case "b":
-                    return HeroMath.mix(k.mut, HeroMath.hex(dark ? "#3E3730" : "#CEC4B5"), .38);
+                    return HeroMath.mix(k.mut, HeroMath.hex(dark ? "#34466A" : "#CEC4B5"), .38);
                 default:
                     return k.brz;
             }

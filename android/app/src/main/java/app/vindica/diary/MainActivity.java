@@ -28,6 +28,7 @@ public class MainActivity extends BridgeActivity {
         restoring = savedInstanceState != null;
         registerPlugin(VindicaWidgetPlugin.class);
         super.onCreate(savedInstanceState);
+        nightBehind();
         if (getBridge() != null) getBridge().getWebView().setWebChromeClient(new FullscreenChrome(getBridge()));
         /* opened by a widget from cold: the page picks the request up once its data is in */
         if (!restoring) {
@@ -38,6 +39,19 @@ public class MainActivity extends BridgeActivity {
         restoring = false;
         ready = true;
         noteShortcut();
+    }
+
+    /* until the page draws itself, and behind it, its own colour of the hour: no light or black flash at night */
+    private void nightBehind() {
+        try {
+            String cal = getSharedPreferences(ShopWidget.PREFS, MODE_PRIVATE).getString(CalWidget.KEY, "{}");
+            boolean dark = CalWidget.dark(this, new org.json.JSONObject(cal).optString("look", "sun"), System.currentTimeMillis());
+            int c = dark ? 0xFF0E1628 : 0xFFF4F0E9;
+            getWindow().getDecorView().setBackgroundColor(c);
+            if (getBridge() != null) getBridge().getWebView().setBackgroundColor(c);
+        } catch (Exception e) {
+            /* the colour from the settings stays */
+        }
     }
 
     /* «Заметка» in the menu under a long press on the app's icon: a clean note, the way a widget asks for its page.

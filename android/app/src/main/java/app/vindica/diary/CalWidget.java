@@ -32,7 +32,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TimeZone;
 
-/* «Календарь» on the home screen: a month (this class) or one week (CalWeekWidget), marble by day and dark by night,
+/* «Календарь» on the home screen: a month (this class) or one week (CalWeekWidget), white marble by day and blue by night with gold numbers,
    today in a bronze ring. Under a day stand its tasks as dots: the main ones red, the others bronze. The page sends only
    how many there are («cal» in vindica_widget), never their words. A day opens in the app, «+» starts a new task for
    today, the arrows turn the months here on the widget, the title comes back to now. */
@@ -189,12 +189,13 @@ public class CalWidget extends AppWidgetProvider {
         Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas g = new Canvas(b);
         HeroMath.Ink k = new HeroMath.Ink(dark);
+        int num0 = dark ? HeroMath.hex("#F2CB82") : k.ink, mut = dark ? HeroMath.hex("#BDB6AB") : k.mut;
         Path p = new Path();
         p.addRoundRect(new RectF(0, 0, w, h), 24 * d, 24 * d, Path.Direction.CW);
         g.save();
         g.clipPath(p);
         HeroDraw.marbleInto(ctx, g, w, h, dark);
-        g.drawColor(dark ? Color.argb(140, 25, 22, 19) : Color.argb(178, 248, 245, 239));
+        g.drawColor(dark ? Color.argb(70, 13, 21, 40) : Color.argb(178, 248, 245, 239));
         g.restore();
 
         Paint t = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG), s = new Paint(Paint.ANTI_ALIAS_FLAG), n = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
@@ -212,7 +213,7 @@ public class CalWidget extends AppWidgetProvider {
         float x1 = pad + bx / 2, x2 = w - pad - bx * 1.5f;
         g.drawLines(new float[]{x1 + a / 2, mid - a, x1 - a / 2, mid, x1 - a / 2, mid, x1 + a / 2, mid + a,
             x2 - a / 2, mid - a, x2 + a / 2, mid, x2 + a / 2, mid, x2 - a / 2, mid + a}, s);
-        t.setColor(k.ink);
+        t.setColor(num0);
         float ts = (low ? 20 : 23) * d;
         t.setTextSize(ts);
         float room = x2 - x1 - 26 * d, tw = t.measureText(title);
@@ -235,7 +236,7 @@ public class CalWidget extends AppWidgetProvider {
             int r = i / 7;
             float cx = pad + cw * (i % 7 + .5f), y0 = top + rh * r;
             if (i < 7) {
-                n.setColor(k.mut);
+                n.setColor(mut);
                 g.drawText(dn.format(c.getTime()), cx, pad + head + names * .7f, n);
             }
             String dk = TodayWidget.dayKey(c.getTimeInMillis());
@@ -245,7 +246,7 @@ public class CalWidget extends AppWidgetProvider {
             int al = out ? 90 : 255;
             float ny = y0 + rh / 2 - dot * 1.6f;
             t.setTextSize(num);
-            t.setColor(k.ink);
+            t.setColor(num0);
             t.setAlpha(al);
             g.drawText(String.valueOf(c.get(Calendar.DAY_OF_MONTH)), cx, ny - (t.ascent() + t.descent()) / 2, t);
             float dy = ny + num * .5f + dot * 2f, gap = dot * 3f;
