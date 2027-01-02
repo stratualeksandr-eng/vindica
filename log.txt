@@ -1,0 +1,70 @@
+   !! crash buffer 0 -> 1
+old: 1.0.81
+load: 1
+old kb: [["kb-trainer.v1.weights",33],["kb-trainer.v1.t.program",13],["kb-trainer.v1.t.history",13],["kb-trainer.v1.health",2],["kb-trainer.v1.settings",145],["kb-trainer.v1.t.weights",13],["kb-trainer.v1.history",160],["kb-trainer.v1.program",4328]]
+old keeps: ["day-2026-12-31","en","en2","kb-h-2026-12","kb-program","kb-settings","kb-weights","mm-id","mm-in","mm-ip","mm-iw","plan-2027-01-05","plan-someday","rc","settings","sk","sk-ro"]
+old file: ["vindica","vindica-books","vindica-sync"]
+new: 1.0.82
+new keeps: ["day-2026-12-31","en","en2","kb-h-2026-12","kb-program","kb-settings","kb-weights","mm-id","mm-in","mm-ip","mm-iw","plan-2027-01-05","plan-someday","rc","settings","sk","sk-ro"]
+changed: []
+map mm-id: {"kind":"mm","k":"","x":"Сделанная идея","t":[],"a":1,"c":4,"u":4,"ok":1}
+map mm-in: {"kind":"mm","k":"","x":"Новая идея","t":[],"c":1,"u":1}
+map mm-ip: {"kind":"mm","k":"","x":"Отложенная идея","t":[],"a":1,"c":3,"u":3}
+map mm-iw: {"kind":"mm","k":"","x":"Угловой шкаф","t":[],"c":2,"u":2}
+kb kept: {"warm":true,"min":true,"regular":true,"history":true,"weights":true,"warm0":7,"gn":"null"}
+kb frames: ["183.3","350.0"]
+kb locked: mWakefulness=Asleep
+kb alarm:     RTC_WAKEUP #5: Alarm{d017cf8 type 0 origWhen 1798917493157 whenElapsed 231861 app.vindica.diary} /       tag=*walarm*:app.vindica.diary/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher /       operation=PendingIntent{d85f5d1: PendingIntentRecord{3958836 app.vindica.diary broadcastIntent}} /     RTC_WAKEUP #55: Alarm{1528151 type 0 origWhen 1799139600000 whenElapsed 2223387
+kb rang after the end, s: 2.1
+kb after: ["workout",["min",2,1],null,false]
+kb cues: [["tick",-2819,"hidden"],["tick",-1819,"hidden"],["tick",-819,"hidden"]]
+kb note gone: true
+kb before/after kill: ["[\"workout\",[\"min\",4,1],[\"work\",30000,null,20250],false]","[\"home\",null,null,true]"]
+kb resumed: ["workout",["min",4,1],["work",30000,21300,-6996],false]
+gn after restart: f
+p2 lang: ERR ReferenceError: S is not defined
+    at <anonymous>:1:85
+    at <anonymous>:1:287
+p2 scroll today: {"med":283.3,"p90":533.3,"top":[0]}
+p2 scroll plan: {"med":400.1,"p90":733.3,"top":[0]}
+p2 scroll practices: {"med":383.3,"p90":716.7,"top":[0]}
+p2 scroll entries: {"med":16.7,"p90":16.7,"top":[0]}
+p2 words: [5,"{\"w003\":\"1.20821.1798917727952.1.0\",\"w005\":\"1.20821.1798917727955.1.0\",\"b001\":\"1.20821.1798917727958.1.0\",\"w009\":\"1.20821.1798917727962.1.0\"}","cend"]
+p2 reader: false
+p2 vibrator: ["01-02 19:22:29.002 |   effect |             finished | duration:    64ms | start: 19:22:29.003 | end: 19:22:29.065 | scale:     NONE (adaptive=1.00) | flags:    0 | usage: TOUCH | app.vindica.diary (uid=10209, deviceId=0) | reason: null | played: Step=60ms(amp","01-02 19:18:13.864 |   effect |             finished | duration:   954ms | start: 19:18:13.865 | end: 19:18:14.818 | scale:     NONE (adaptive=1.00) | flags:    0 | usage: NOTIFICATION | audioUsage=USAGE_NOTIFICATION | android (uid=1000, deviceId=0) | reason: "]
+p2 alarm 90: [1798917758645,59,"[{\"t0\":1798917753643,\"ms\":5400000,\"w\":\"\",\"p\":\"\",\"r\":0},[{\"at\":\"Sat Jan 02 20:52:33 UTC 2027\",\"count\":1,\"repeats\":false}]]"]
+p2 rang after the end, s: ["1.5","mId='tmv', mName=Таймер решимости · без вибрации, mDescription=, mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://app.vindica.diar"]
+p2 last times: ERR ReferenceError: tmThree is not defined
+    at <anonymous>:1:69
+    at <anonymous>:1:87
+p2 after restart: ["human","",4,"off"]
+day turn carved: {"n":50,"med":16.700000000000728,"p90":50,"max":550.1000000000004}
+day turn plain: {"n":35,"med":16.700000000000728,"p90":150,"max":533.2999999999993}
+day scroll carved: {"med":166.70000000000073,"p90":266.7000000000007,"max":366.7000000000007}
+day scroll plain: {"med":166.6999999999971,"p90":333.3000000000029,"max":599.9000000000015}
+marble: [true,true,true,"124.","rgb(14, 22, 40)"]
+night turn carved: {"n":74,"med":16.700000000000728,"p90":33.399999999999636,"max":416.59999999999854}
+night turn plain: {"n":36,"med":16.700000000000728,"p90":300,"max":416.7000000000007}
+night scroll carved: {"med":166.70000000000437,"p90":283.40000000000146,"max":466.7000000000007}
+night scroll plain: {"med":166.6999999999971,"p90":266.79999999999563,"max":400.09999999999854}
+reads list: []
+reads month: ["Январь 2027. Показать год","Пятница, 1 января","Суббота, 2 января","Воскресенье, 3 января","Понедельник, 4 января","Вторник, 5 января, дел: 2, сделано 0","Среда, 6 января","Четверг, 7 января","Пятница, 8 января","Суббота, 9 января","Воскресенье, 10 января","Понедельник, 11 января","Вторник, 12 января","Среда, 13 января"]
+old user: [false,true,true,0]
+speech kept: [{"kind":"sk","l":3,"b":{"1":[95,2100,1767080000000]},"d":["2026-12-31"],"r":[]},"Языки\n\nРумынский\nАнглийский\nРумынский\n\nновых слов 5 · ступень 3\n\nЗанятие, 15 минут\nРаздел"]
+first start: Reclaim Yourself
+VINDICA TE TIBI
+5 minutes in the morning and 5 in the evening, to make the day yours
+
+No account. Your entries stay on your device.
+
+Русский
+Română
+English
+Start
+I already have entries
+today: ["","",2.7564102564102564,true]
+practices: 1.337995337995338
+after restart: [false,"",false]
+maps card: [true,0]
+name on screens: false
+crashes: none
