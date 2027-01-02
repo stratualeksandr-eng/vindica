@@ -52,11 +52,16 @@ await part('update', async () => {
 });
 await part('package 2', async () => {
   const J = x => ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));${x}})().then(v=>JSON.stringify(v))`), C = () => ev(`document.querySelector('[data-close]')?.click();1`);
-  say('p2 lang', await J(`lgSel();return [modOn('lg'),BG,moList(),lgLs(),lgLs().map(l=>[lgHad(l),lgBiz(l),lgS0n(l),skL(SKP[l])]),document.getElementById('lg-card').innerText]`));
+  say('p2 lang', await J(`lgSel();return [modOn('lg'),localStorage.getItem('dnevnik.bg'),lgLs(),lgLs().map(l=>[lgHad(l),lgBiz(l),lgS0n(l),skL(SKP[l])]),document.getElementById('lg-card').innerText]`));
   for (const t of ['today', 'plan', 'practices', 'entries']) { await tab(t); await wait(2); say('p2 scroll ' + t, await J(`const T=[],Y=[];let l=performance.now(),i=0;const p=[document.querySelector('#v-today .pin'),document.querySelector('#pl-col>.vhead'),document.querySelector('#v-practices>.col>.vhead'),document.querySelector('#v-entries>.col>.vhead')].find(e=>e.offsetParent);await new Promise(r=>{const t=n=>{T.push(n-l);l=n;Y.push(Math.round(p.getBoundingClientRect().top));scrollBy(0,i<60?9:-9);if(++i<120)requestAnimationFrame(t);else r()};requestAnimationFrame(t)});T.sort((a,b)=>a-b);return {med:+T[60].toFixed(1),p90:+T[108].toFixed(1),top:[...new Set(Y)]}`)); await ev(`scrollTo(0,260);1`); await wait(1); shot('p2-' + t); }
   await ev(`openLg('hub','ro');1`); await wait(2); shot('p2-lang'); await ev(`lgSes();1`); await wait(1); shot('p2-lesson'); await C(); await wait(1);
-  for (const k of ['pull', 'scale', 'btn']) { await ev(`S.settings.tmw='${k}';persist('settings');openTimer(${k === 'pull' ? 40 : 90});1`); await wait(2); shot('p2-timer-' + k); await C(); await wait(1); }
-  say('p2 native', await J(`const V=window.__VINDICA_WIDGET;return [await V.reader(),await V.vibrate(40)===undefined]`)); await ev(`S.settings.tmw='pull';persist('settings');1`);
+  for (const k of ['scale', 'btn', 'pull']) {
+    await tab('entries'); await ev(`document.querySelector('#btn-settings').click();1`); await wait(2); await ev(`document.querySelector('[data-tw=${k}]').scrollIntoView({block:'center'});document.querySelector('[data-tw=${k}]').click();1`); await wait(1); if (k === 'scale') shot('p2-settings'); await C(); await wait(1);
+    await ev(`openTimer(${k === 'pull' ? 15 : 90});1`); await wait(2);
+    if (k === 'pull') { const g = await J(`const h=document.querySelector('#tm-h .tm-hb').getBoundingClientRect(),q=document.querySelector('#tm-pl').getBoundingClientRect(),d=devicePixelRatio,o=outerHeight*0,a=(-90+180*50/60)*Math.PI/180,r=q.width*91/320,t=await new Promise(z=>z(0));return [h.x+h.width/2,h.y+h.height/2,q.x+q.width/2+r*Math.sin(a),q.y+q.height/2-r*Math.cos(a)].map(v=>Math.round(v*d))`), [x0, y0, x1, y1] = JSON.parse(g), top = 0; const bar = +(run('adb shell dumpsys window').match(/statusBars[^\n]*frame=\[0,0\]\[\d+,(\d+)\]/) || [0, 0])[1];
+      const st = await ev(`document.querySelector('#sheet').scrollTop`); run(`adb shell input swipe ${x0} ${y0 + (await ev('screen.height-innerHeight>60') ? bar : 0)} ${x1} ${y1 + (await ev('screen.height-innerHeight>60') ? bar : 0)} 900`); await wait(1); say('p2 dragged', [g, bar, await ev(`document.querySelector('#tm-n').innerText+' scroll '+document.querySelector('#tm-x .sh-body').scrollTop`)]); }
+    shot('p2-timer-' + k); await C(); await wait(1); }
+  say('p2 native', await J(`const V=window.__VINDICA_WIDGET;return [await V.reader(),await V.vibrate(40)===undefined]`));
 });
 await part('sizes', async () => {
   for (const [n, s, d] of [['small', '720x1280', 320], ['fold', '2208x1840', 420], ['usual', '1080x2400', 420]]) for (const [t, h] of [['day', 10], ['night', 20]]) {
