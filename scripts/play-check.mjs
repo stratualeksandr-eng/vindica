@@ -50,6 +50,14 @@ await part('update', async () => {
   say('update', { old: Object.keys(a).length, now: Object.keys(b).length, changed: Object.keys(a).filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])) });
   await tab('today'); await wait(1); say('land kept', await ev(`localStorage.getItem('vindica.land')`)); say('fit', await ev(FIT)); shot('02-updated');
 });
+await part('package 2', async () => {
+  const J = x => ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));${x}})().then(v=>JSON.stringify(v))`), C = () => ev(`document.querySelector('[data-close]')?.click();1`);
+  say('p2 lang', await J(`lgSel();return [modOn('lg'),BG,moList(),lgLs(),lgLs().map(l=>[lgHad(l),lgBiz(l),lgS0n(l),skL(SKP[l])]),document.getElementById('lg-card').innerText]`));
+  for (const t of ['today', 'plan', 'practices', 'entries']) { await tab(t); await wait(2); say('p2 scroll ' + t, await J(`const T=[],Y=[];let l=performance.now(),i=0;const p=[document.querySelector('#v-today .pin'),document.querySelector('#pl-col>.vhead'),document.querySelector('#v-practices>.col>.vhead'),document.querySelector('#v-entries>.col>.vhead')].find(e=>e.offsetParent);await new Promise(r=>{const t=n=>{T.push(n-l);l=n;Y.push(Math.round(p.getBoundingClientRect().top));scrollBy(0,i<60?9:-9);if(++i<120)requestAnimationFrame(t);else r()};requestAnimationFrame(t)});T.sort((a,b)=>a-b);return {med:+T[60].toFixed(1),p90:+T[108].toFixed(1),top:[...new Set(Y)]}`)); await ev(`scrollTo(0,260);1`); await wait(1); shot('p2-' + t); }
+  await ev(`openLg('hub','ro');1`); await wait(2); shot('p2-lang'); await ev(`lgSes();1`); await wait(1); shot('p2-lesson'); await C(); await wait(1);
+  for (const k of ['pull', 'scale', 'btn']) { await ev(`S.settings.tmw='${k}';persist('settings');openTimer(${k === 'pull' ? 40 : 90});1`); await wait(2); shot('p2-timer-' + k); await C(); await wait(1); }
+  say('p2 native', await J(`const V=window.__VINDICA_WIDGET;return [await V.reader(),await V.vibrate(40)===undefined]`)); await ev(`S.settings.tmw='pull';persist('settings');1`);
+});
 await part('sizes', async () => {
   for (const [n, s, d] of [['small', '720x1280', 320], ['fold', '2208x1840', 420], ['usual', '1080x2400', 420]]) for (const [t, h] of [['day', 10], ['night', 20]]) {
     soft('adb shell am force-stop ' + ID); run('adb shell wm size ' + s); run('adb shell wm density ' + d); const c = await clock(h); await start(10); await tab('today'); await wait(2); say('fit ' + n + ' ' + t, [c, await ev(FIT)]); shot('1-' + n + '-' + t);
