@@ -101,8 +101,8 @@ await part('timer', async () => {
 await part('stone', async () => {
   await ev(`localStorage.setItem('vindica.lang','ru');setTimeout(()=>location.reload(),100);1`); await wait(9);
   for (const q of ['day', 'dark']) {
-    await ev(`S.settings.sv=1;S.settings.look='${q}';applyLook('${q}');1`); await wait(1); say('stone ' + q, await ev(`[document.documentElement.hasAttribute('data-mb'),document.documentElement.hasAttribute('data-nt'),document.querySelector('meta[name=theme-color]').content]`));
-    await tab('plan'); await ev(`plZoom('m');1`); await wait(2); shot('8-' + q + '-month'); await tab('entries'); await ev(`S.ev='cal';renderEntries();1`); await wait(1.5); shot('8-' + q + '-records'); await ev(`S.ev='list';renderEntries();1`);
+    await load({ settings: Object.assign({}, docs.settings, { look: q, sv: 1 }) }); await wait(8); await ev(`document.querySelector('[data-close]')?.click();1`); await wait(1); say('stone ' + q, await ev(`[document.documentElement.hasAttribute('data-mb'),document.documentElement.hasAttribute('data-nt'),document.querySelector('meta[name=theme-color]').content]`));
+    await tab('plan'); await ev(`plZoom('m');1`); await wait(2); shot('8-' + q + '-month'); await tab('entries'); await ev(`document.getElementById('vt-cal').click();1`); await wait(1.5); shot('8-' + q + '-records'); await ev(`document.getElementById('vt-list').click();1`);
     await tab('practices'); await ev(`renderPractices();document.getElementById('pr-stoic').scrollIntoView();1`); await wait(2); shot('8-' + q + '-list');
     for (const g of ['control', 'premed', 'timer', 'pause']) { await ev(`openGuide('${g}');1`); await wait(2); shot('8-' + q + '-' + g); await ev(`closeSheet();1`); await wait(1); }
   }
