@@ -1680,7 +1680,7 @@ html[data-tod=night] #cdial text,html[data-tod=night] .dst text{text-shadow:none
 .wd .pl-c svg{width:15px;height:15px;color:var(--brz)}
 .pl-now{font-size:14px;color:var(--brz)}
 .pl-sdr{display:flex;justify-content:center;padding:8px 0 2px}
-.pl-sdt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;margin-top:8px;border-top:1px solid var(--line);font-weight:600;font-size:15px;color:var(--mut);text-align:left}.pl-sdt .pl-caret{display:inline-flex;color:var(--brz);transition:transform .2s}.pl-sdt[aria-expanded=true] .pl-caret{transform:rotate(90deg)}
+.pl-sdt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;margin-top:8px;border-top:1px solid var(--line);font-weight:600;font-size:15px;color:var(--mut);text-align:left}.pl-sdt .pl-caret{display:inline-flex;color:var(--brz);transition:transform .2s}.pl-sdt[aria-expanded=false] .pl-caret{transform:rotate(-90deg)}
 .pl-sd{min-height:36px;padding:0 16px;border-radius:18px;font-size:14px;color:var(--mut);box-shadow:inset 0 0 0 1px var(--gline)}
 .pl-sd[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--brz);background:var(--glass)}
 .pl-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
@@ -1928,8 +1928,8 @@ html[data-tod=night] #cdial text,html[data-tod=night] .dst text{text-shadow:none
 @media (min-width:1000px){
   /* greeting | clock | motto and forecast in one band; the clock gives way on a narrow or low screen */
   #v-today>.hero{display:grid;grid-template-columns:minmax(16px,1fr) minmax(0,420px) minmax(200px,min(356px,27vw,calc(52vh - 120px))) minmax(0,420px) minmax(16px,1fr);grid-template-areas:". top top top ." ". greet dial motto ." "mz mz mz mz mz";align-items:center;column-gap:clamp(16px,2vw,24px);padding-bottom:10px}
-  #v-today>.hero>.topbar{grid-area:top;max-width:none;margin:0}
-  #v-today>.hero>.greet{grid-area:greet;max-width:none;margin:0;align-self:start;padding-top:28px}
+  #v-today>.hero .topbar{grid-area:top;max-width:none;margin:0}
+  #v-today>.hero .greet{grid-area:greet;max-width:none;margin:0;align-self:start;padding-top:28px}
   #v-today>.hero>.dial{grid-area:dial;width:100%;max-width:356px;margin:8px auto 0}
   #v-today>.hero>.motto{grid-area:motto;max-width:none;margin:0}
   #v-today>.hero>.meander{grid-area:mz;margin-top:14px}
@@ -1952,8 +1952,8 @@ html[data-tod=night] #cdial text,html[data-tod=night] .dst text{text-shadow:none
 /* a lower screen: the band is made tighter, so the cards keep about half of it */
 @media (min-width:1000px) and (min-height:600px) and (max-height:860px){
   #v-today>.hero{padding-bottom:4px}
-  #v-today>.hero>.topbar{height:calc(48px + var(--st));padding-top:calc(4px + var(--st))}
-  #v-today>.hero>.greet{padding-top:8px}
+  #v-today>.hero .topbar{height:calc(48px + var(--st));padding-top:calc(4px + var(--st))}
+  #v-today>.hero .greet{padding-top:8px}
   #v-today>.hero>.meander{margin-top:10px}
   #v-today .motto .la{font-size:13px;line-height:1.4}
   #v-today .motto .tr{font-size:13px}
@@ -2919,8 +2919,8 @@ html[data-nt] .ts{fill:rgba(0,0,0,.55)}html[data-nt] .te{stroke:#FFE6B0}
 .pr-h{margin:34px 20px 16px;font:400 35px/1.12 var(--disp);color:var(--ink);scroll-margin-top:calc(var(--st) + 14px)}
 html[data-mb] .pr-h .pr-fb>span:first-child{color:var(--cvc);-webkit-text-stroke:.6px currentColor;text-shadow:none;filter:var(--cvf)}
 .pr-fb{display:flex;align-items:center;gap:6px;min-width:0;min-height:44px;font:inherit;color:inherit;text-align:left}
-.pr-fb .pl-caret,.fold-h .pl-caret{flex:none;display:inline-flex;color:var(--brz);transition:transform .2s;transform:rotate(90deg)}
-.pr-fb[aria-expanded=false] .pl-caret,.fold-h[aria-expanded=false] .pl-caret{transform:none}
+.pr-fb .pl-caret,.fold-h .pl-caret{flex:none;display:inline-flex;color:var(--brz);transition:transform .2s}
+.pr-fb[aria-expanded=false] .pl-caret,.fold-h[aria-expanded=false] .pl-caret{transform:rotate(-90deg)}
 .fold-h{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin:-10px 0 0;text-align:left}
 .card[data-folded]{padding-bottom:8px}.card[data-folded]>:not(.fold-h){display:none!important}
 #v-practices[data-f-stoic] :is(#circles,#guides),
@@ -3174,6 +3174,19 @@ html[data-mb] #guides.gdl .gd-r b{font-size:21px}
 /* the sundial and Memento mori keep the night colours they had */
 .mmx{--mut:light-dark(#685D51,#A89E91)}
 html[data-nt] .ins-note{color:#F6A796}
+/* the top of the four main screens stands still, the rest goes under it. There is no bar: #pinb is a copy of the background
+   exactly where the background is, as high as the top, melting away over its last 20px (pinFit, pinDraw) */
+#pinb{position:fixed;left:0;right:0;top:0;height:0;z-index:20;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--pf,20px)),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - var(--pf,20px)),transparent)}
+#pinb[hidden]{display:none}
+#pinb>.sky{position:absolute;z-index:0}
+#pinb>canvas{position:absolute;left:0;top:0;z-index:1}
+.pin{display:block}
+@media (max-width:999.9px){#v-today>.hero{display:contents}}
+@media (min-width:1000px){.pin{display:contents}}
+html[data-pin] :is(.pin,#pl-col>.vhead,#v-practices>.col>.vhead,#v-entries>.col>.vhead){position:sticky;top:0;z-index:22}
+html[data-pin] :is(.pl-ca>.pl-week:not(.pl-vy),.pl-vy>.wk-head,#search-row){position:sticky;top:var(--p1,0px);z-index:21}
+@media (min-width:1000px){html[data-pin] :is(.pl-ca>.pl-week,.pl-vy>.wk-head){position:static!important}}
+html[data-mb] #v-plan .pl-vw .pl-zoom>span{white-space:nowrap}
 /* the title of a page: cut in the stone, a line of Latin in plain bronze under it. Without the marble it keeps its ink */
 .vh-t{min-width:0}
 .vhead .vh-t h2,.vh-h{font:400 43px/1.08 var(--disp);letter-spacing:0;text-transform:none}
@@ -3217,13 +3230,16 @@ html[data-mb] #v-plan .pl-vm .pl-mwd{margin-top:6px}
 <filter id="cv-n" x="-8%" y="-12%" width="116%" height="130%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx=".6" dy="1"/><feGaussianBlur stdDeviation=".4" result="o"/><feFlood flood-color="#3A2508" flood-opacity=".7"/><feComposite in2="SourceAlpha" operator="in"/><feComposite in2="o" operator="out" result="i"/><feOffset in="SourceAlpha" dx=".4" dy="1" result="e"/><feFlood flood-color="#FFF0D0" flood-opacity=".15"/><feComposite in2="e" operator="in"/><feComposite in2="SourceAlpha" operator="out" result="k"/><feMerge><feMergeNode in="k"/><feMergeNode in="SourceGraphic"/><feMergeNode in="i"/></feMerge></filter>
 </defs></svg>
 <div class="app">
+  <div id="pinb" aria-hidden="true" hidden></div>
   <section id="v-today" class="view" aria-label="Сегодня">
     <header class="hero">
+      <div class="pin">
       <div class="col topbar">
         <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="eb" d="M5 22a11 11 0 0 1 22 0"/><path class="eb" d="M16 22L9.5 15.5M16 22V11M16 22l6.5-6.5" style="stroke-width:1.1"/><path class="er" d="M16 22L7 18.5"/><path class="ei" d="M2.5 22h27"/></svg><span class="bn">Верни себя себе<span class="bl" lang="la">VINDICA TE TIBI</span></span></span>
         <span class="tb-r"></span>
       </div>
       <div class="col greet"><p class="date" id="g-date">&nbsp;</p><div class="ghead"><h1 id="g-hello">Доброе утро</h1><div class="gmm" id="g-mm"></div></div><p class="hour" id="g-hour">&nbsp;</p><p class="plc" id="g-place" hidden></p></div>
+      </div>
       <div class="dial"><div class="dflip" id="dflip" role="button" tabindex="0" aria-pressed="false" aria-label="Перевернуть часы: сколько осталось до отбоя"><div class="dflip-in"><div class="dface"><svg class="dst" id="dial-s" viewBox="0 0 400 344" aria-hidden="true"></svg><svg id="dial" viewBox="0 0 400 344" role="img" aria-label="Солнечные часы"></svg></div><div class="dface bk"><svg class="dst" id="cdial-s" viewBox="0 0 400 344" aria-hidden="true"></svg><svg id="cdial" viewBox="0 0 400 344" role="img" aria-label="Обратный отсчёт до отбоя"></svg></div></div></div></div>
       <div class="land-win" id="land-win" aria-hidden="true"></div>
       <div class="col motto"><p class="la" lang="la">OMNIA ALIENA SVNT<br>TEMPVS TANTVM NOSTRVM EST</p><p class="tr">Всё чужое, лишь время наше. Сенека</p><p class="astro" id="astro" hidden></p></div>
@@ -3725,7 +3741,7 @@ function skyUpdate(){
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=mr?(dark?'#0D1528':'#EEE9E1'):c[0];
   if(root.hasAttribute('data-nt')!==dark||!SKYC)try{localStorage.setItem('dnevnik.dk',dark?'1':'0')}catch(e){}
   root.toggleAttribute('data-nt',dark);root.toggleAttribute('data-mb',mr||!!window.__VINDICA_PLAY);
-  SKYC={g,dark};
+  SKYC={g,dark};if(typeof PIN==='object'&&PIN){PIN.sky=true;pinDraw()}
   sunUpdate(new Date(),dark);moonUpdate(new Date(),dark);
   root.classList.remove('boot');
 }
@@ -4651,7 +4667,7 @@ function plMonthHTML(tk,sel){
   let g='<span></span>'.repeat(lead);
   for(let dd=1;dd<=dim;dd++){const k=keyOf(new Date(y,m,dd)),L=plDayAll(k),n=L.length,dn=L.filter(z=>z.x).length;
     g+=`<button class="pl-md${k===tk?' today':''}${k===sel?' sel':''}" data-plmd="${k}" aria-label="${esc(dateLong(k))}${n?', дел: '+n+', сделано '+dn:''}"><span class="n" data-n="${dd}">${dd}</span><span class="pl-c">${n?(dn===n?ic('check'):dn+'/'+n):''}</span></button>`}
-  return`<div class="wk-head"><button class="pl-zoom" data-plv="y" aria-label="${MN[m]} ${y}. Показать год"><span>${MN[m]} ${y}</span>${plCaret()}</button>${now?'':'<button class="pl-now" data-plnow="1">К сегодня</button>'}</div><div class="pl-mwd" aria-hidden="true">${['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<span data-n="${trS(x)}">${x}</span>`).join('')}</div><div class="pl-mg">${g}</div>`;
+  return`<div class="wk-head"><button class="pl-zoom" data-plv="y" aria-label="${MN[m]} ${y}. Показать год"><span>${MN[m]} ${y}</span>${plCaret()}</button>${now?'':'<button class="pl-now" data-plnow="1">К сегодня</button>'}</div><div class="pl-mwd" aria-hidden="true">${['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<span data-n="${trS(x)}">${x}</span>`).join('')}</div><div class="pl-mgw"><div class="pl-mg">${g}</div></div>`;
 }
 /* the year: twelve small months; days with tasks stand out, today in bronze; a tap opens the month */
 function plYearHTML(tk){
@@ -12306,6 +12322,62 @@ document.addEventListener('click',e=>{
 });
 /* the tab bar is the way to all of them: a tap on any of its buttons ends the single part */
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.tabs [data-tab]'))prFocus('')},true);
+/* ---------- the top that stands ----------
+   Measured after every drawing of a screen: the pieces of its top one under another. A top higher than half of the window
+   (a low screen, large letters, the phone on its side, the keyboard) is not held, it scrolls as before. The month of the
+   plan folds into the week of the chosen day by as much as the page has gone, so its edge and the page move together */
+var PIN={on:false,h:0,fold:0,sh:0,k:'',raf:0,sky:true,ro:null,obs:[],mg:null,wk:null,cv:null};
+function pinList(){
+  const wide=innerWidth>=1000;
+  if(S.tab==='today')return wide?[]:[$('#v-today .pin')];
+  if(S.tab==='plan')return[$('#pl-col>.vhead'),wide?null:$('#pl-col .pl-vy>.wk-head')||$('#pl-col .pl-week')];
+  if(S.tab==='practices')return[$('#v-practices>.col>.vhead')];
+  if(S.tab==='entries'){const q=$('#search-row');return[$('#v-entries>.col>.vhead'),q&&!q.hidden?q:null]}
+  return[];
+}
+function pinFit(){
+  PIN.raf=0;const R=document.documentElement,L=pinList().filter(Boolean),y=scrollY;
+  let h=0;L.forEach((e,i)=>{if(i===1)R.style.setProperty('--p1',h+'px');h+=e.offsetHeight});
+  PIN.fold=PIN.sh=0;PIN.mg=PIN.wk=null;
+  const mg=S.tab==='plan'&&PL.view==='m'&&innerWidth<1000?$('#pl-col .pl-mg'):null;
+  if(mg){
+    const B=[...mg.children],rows=[...new Set(B.map(b=>b.offsetTop))].filter((v,i,a)=>!i||v-a[i-1]>8),sel=$('.pl-md.sel',mg)||$('.pl-md.today',mg),t0=rows[0]||0;
+    if(rows.length>1){PIN.fold=rows[rows.length-1]-t0;PIN.sh=sel?sel.offsetTop-t0:0;PIN.mg=mg;PIN.wk=mg.closest('.pl-week')}
+  }
+  PIN.h=h;PIN.on=h>0&&h-PIN.fold<=innerHeight*.5;
+  R.toggleAttribute('data-pin',PIN.on);R.style.scrollPaddingTop=PIN.on?Math.round(h-PIN.fold+8)+'px':'';
+  if(typeof ResizeObserver==='function'&&(L.length!==PIN.obs.length||L.some((e,i)=>e!==PIN.obs[i]))){
+    if(!PIN.ro)PIN.ro=new ResizeObserver(()=>pinSoon());PIN.ro.disconnect();PIN.obs=L;L.forEach(e=>PIN.ro.observe(e));
+  }
+  PIN.k=null;pinDraw();
+}
+function pinSoon(){if(!PIN.raf)PIN.raf=requestAnimationFrame(pinFit)}
+function pinSky(){
+  const b=$('#pinb'),k=document.querySelector('.sky');if(!b||!k)return;
+  const c=k.cloneNode(true);c.querySelectorAll('canvas,.sky-x').forEach(x=>x.remove());c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+  b.replaceChildren(c);PIN.sky=false;PIN.cv=null;
+}
+function pinDraw(){
+  const b=$('#pinb');if(!b)return;
+  const y=Math.max(0,scrollY),on=PIN.on&&y>0,f=on?Math.min(y,PIN.fold):0,k=on?f+'/'+Math.min(20,y):'';
+  if(k===PIN.k&&!(on&&PIN.sky))return;PIN.k=k;
+  b.hidden=!on;
+  if(on){if(PIN.sky)pinSky();const e=Math.min(20,y);b.style.height=(PIN.h-f+e)+'px';b.style.setProperty('--pf',e+'px')}
+  if(PIN.wk){
+    PIN.wk.style.clipPath=f?'inset(0 -20px '+f+'px -20px)':'';PIN.mg.style.transform=f?'translateY('+(-f*PIN.sh/PIN.fold).toFixed(2)+'px)':'';
+    PIN.mg.parentNode.style.clipPath=f?'inset(0 -20px)':'';
+  }
+}
+/* rain and snow fall behind the top as well */
+function pinRain(){
+  const b=$('#pinb');if(!b||b.hidden||!PX.cv)return;const d=PX.dpr,w=PX.cv.width,h=Math.round(Math.min(PX.h,PIN.h+20)*d);
+  let c=PIN.cv;if(!c){c=document.createElement('canvas');b.appendChild(c);PIN.cv=c}
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h;c.style.width=PX.w+'px';c.style.height=h/d+'px'}
+  const x=c.getContext('2d');x.clearRect(0,0,w,h);x.drawImage(PX.cv,0,0);
+}
+addEventListener('scroll',()=>pinDraw(),{passive:true});addEventListener('resize',pinSoon);
+{const f=renderPlan;renderPlan=function(){const r=f.apply(this,arguments);pinSoon();return r}}{const f=renderToday;renderToday=function(){const r=f.apply(this,arguments);pinSoon();return r}}{const f=renderEntries;renderEntries=function(){const r=f.apply(this,arguments);pinSoon();return r}}{const f=renderPractices;renderPractices=function(){const r=f.apply(this,arguments);pinSoon();return r}}{const f=prFocus;prFocus=function(){const r=f.apply(this,arguments);pinSoon();return r}}{const f=tdbSync;tdbSync=function(){const r=f.apply(this,arguments);pinSoon();return r}}{const f=showTab;showTab=function(){const r=f.apply(this,arguments);pinSoon();return r}}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pinSoon).catch(()=>{});
 /* «‹ Сегодня» on whatever was opened from «Сегодня»: a part of «Практики» after a row of «Аскеза», the plan after a day of
    the week, the kettlebell, the reader. One tap leads straight back to «Сегодня», to the card it all started from.
    A button of the tab bar below is an ordinary move between tabs: after it the way back is not offered.
@@ -12578,7 +12650,7 @@ function pxFrame(t){
   if(!pxRun()){pxGo();return}
   if(t-PX.dk>5000){PX.dark=pxDark();PX.dk=t}
   /* about thirty pictures a second is enough for snow and rain */
-  if(!PX.drawn||t-PX.drawn>=30){const dt=PX.drawn?Math.min(.08,(t-PX.drawn)/1000):0;PX.drawn=t;pxDraw(dt)}
+  if(!PX.drawn||t-PX.drawn>=30){const dt=PX.drawn?Math.min(.08,(t-PX.drawn)/1000):0;PX.drawn=t;pxDraw(dt);pinRain()}
   PX.raf=requestAnimationFrame(pxFrame);
 }
 function pxGo(){
@@ -13521,7 +13593,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.k&&!b.closest('#sheet'))return openDay(b.dataset.k);
   if(b.dataset.cal){const base=S.cal?fromKey(S.cal):new Date();S.cal=keyOf(new Date(base.getFullYear(),base.getMonth()+ +b.dataset.cal,1));return renderEntries()}
   if(b.id&&b.id.startsWith('vt-')){S.ev=b.id.slice(3);if(S.ev!=='list')$('#search-row').hidden=true;return renderEntries()}
-  if(b.id==='btn-search'){const r=$('#search-row'),open=r.hidden;r.hidden=!open;b.setAttribute('aria-expanded',open);if(open){S.ev='list';renderEntries();$('#q').focus()}else{S.q='';$('#q').value='';renderEntries()}}
+  if(b.id==='btn-search'){const r=$('#search-row'),open=r.hidden;r.hidden=!open;pinSoon();b.setAttribute('aria-expanded',open);if(open){S.ev='list';renderEntries();$('#q').focus()}else{S.q='';$('#q').value='';renderEntries()}}
 });
 $('#q').addEventListener('input',e=>{S.q=e.target.value;renderEntries()});
 $('#scrim').addEventListener('click',closeSheet);
