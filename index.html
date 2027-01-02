@@ -11772,8 +11772,8 @@ window.__kbRing=NLN?{
   set:async(at,nx)=>{try{
     const p=await NLN.checkPermissions();if(!p||p.display!=='granted')return;
     await NLN.createChannel({id:'kbr',name:trS('Конец отдыха'),importance:4,visibility:1,vibration:true,sound:'bell.ogg'});
-    await NLN.schedule({notifications:[{id:KB_N,title:trS('Отдых окончен'),body:nx?trS('Дальше')+': '+trS(nx):'',channelId:'kbr',autoCancel:true,isExactNotification:await nlEx(),extra:{kb:1},schedule:{at:new Date(at),allowWhileIdle:true}}]});
-  }catch(e){}},
+    await NLN.schedule({notifications:[{id:KB_N,title:trS('Отдых окончен'),body:nx?trS('Дальше')+': '+trS(nx):'',channelId:'kbr',autoCancel:true,isExactNotification:await nlEx(),extra:{kb:1},schedule:{at:new Date(at),allowWhileIdle:true}}]});return true;
+  }catch(e){}return false},
   clear:()=>{NLN.cancel({notifications:[{id:KB_N}]}).catch(()=>{})}
 }:null;
 /* тишина: пока идёт тень, телефон в режиме «Не беспокоить» (разрешение даётся один раз, в настройках телефона), после
@@ -15479,7 +15479,8 @@ class Component extends DCLogic {
         const ses = this.state.session;
         const nl = t.kind === 'warmEnd' ? (Array.isArray(ses.list) ? ses.list : (this.state.program[ses.main] || [])) : this.sesList(ses);
         const nx = nl[Math.max(0, Math.min(t.nextIdx, nl.length - 1))];
-        R.set(t.endsAt, nx ? nx.name : '');
+        this.rang = false;
+        R.set(t.endsAt, nx ? nx.name : '').then((v) => { this.rang = !!v; });
       }
     } else if (this.ringOn) {
       this.ringOn = false;
@@ -16002,7 +16003,9 @@ class Component extends DCLogic {
     const t = s.timer;
     if (!t || !s.session) return;
     this.lastSec = null;
-    if (!skipped) this.cue('end');
+    // the phone has rung itself: no second bell from behind
+    if (!skipped && !(this.rang && document.visibilityState === 'hidden')) this.cue('end');
+    this.rang = false;
     if (t.kind === 'warmEnd') {
       this.skipWarm();
       return;
