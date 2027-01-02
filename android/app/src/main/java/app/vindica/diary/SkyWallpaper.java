@@ -15,7 +15,7 @@ import android.view.MotionEvent;
 import android.view.SurfaceHolder;
 import android.view.ViewConfiguration;
 
-/* The live wallpaper: the background of «Сегодня» behind the home screen (the town's arms on the country's flag, the
+/* The live wallpaper: the background of «Сегодня» behind the home screen (the
    stoa under the sky of the hour or the marble, as chosen in the app), with the sundial, every counter and the weather.
    It draws once a second while it is in view and not at all otherwise. A tap on the dial turns it over, on the life
    total it changes years for weeks and hours, on the weather it asks for it anew. Its colours, bronze on the night
@@ -107,8 +107,7 @@ public class SkyWallpaper extends WallpaperService {
             }
         }
 
-        /* where the phone is (when allowed, at most every quarter of an hour), then the weather there and the town's
-           arms on the country's flag for «Флаг» */
+        /* where the phone is (when allowed, at most every quarter of an hour), then the weather there */
         private void weather(boolean force) {
             final Context app = getApplicationContext();
             HeroPlace.refresh(app, false, HeroData.load(app).str("lang", ""), changed -> h.post(() -> {
@@ -116,10 +115,6 @@ public class SkyWallpaper extends WallpaperService {
                     scene.invalidate();
                     frame();
                 }
-                HeroArms.refresh(app, () -> h.post(() -> {
-                    scene.invalidate();
-                    frame();
-                }));
                 HeroWeather.refresh(app, force || changed, () -> h.post(() -> {
                     scene.invalidate();
                     frame();

@@ -56,6 +56,36 @@ public class VindicaWidgetPlugin extends Plugin {
         });
     }
 
+    /* «Вибрация: Сильная»: the motor itself, whatever the phone's touch feedback is set to (VIBRATE is in the manifest) */
+    @PluginMethod
+    public void vibrate(PluginCall call) {
+        long ms = Math.max(5, Math.min(400, call.getData().optLong("ms", 35)));
+        try {
+            android.os.Vibrator v = (android.os.Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
+            if (v != null && v.hasVibrator()) {
+                if (android.os.Build.VERSION.SDK_INT >= 26) v.vibrate(android.os.VibrationEffect.createOneShot(ms, v.hasAmplitudeControl() ? 255 : android.os.VibrationEffect.DEFAULT_AMPLITUDE));
+                else v.vibrate(ms);
+            }
+        } catch (Exception e) { /* no motor */ }
+        call.resolve();
+    }
+
+    /* «Вибрация: Выключена»: the alarm's channel of the timer goes without it as well */
+    @PluginMethod
+    public void novib(PluginCall call) {
+        Quiet.sp(getContext()).edit().putBoolean("novib", Boolean.TRUE.equals(call.getBoolean("on", false))).apply();
+        call.resolve();
+    }
+
+    /* is a screen reader on: then the timer is set with buttons */
+    @PluginMethod
+    public void reader(PluginCall call) {
+        android.view.accessibility.AccessibilityManager m = (android.view.accessibility.AccessibilityManager) getContext().getSystemService(Context.ACCESSIBILITY_SERVICE);
+        JSObject r = new JSObject();
+        r.put("on", m != null && m.isEnabled() && m.isTouchExplorationEnabled());
+        call.resolve(r);
+    }
+
     @PluginMethod
     public void setShop(PluginCall call) {
         JSArray items = call.getArray("items", new JSArray());
