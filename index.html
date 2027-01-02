@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ECE7DF">
-<style>html{background:#ECE7DF}html.dk0{background:#0E1628}</style>
-<script>/* the colour of the last hour, before the page itself is read: no black or white flash at the start */try{if(localStorage.getItem('dnevnik.dk')==='1')document.documentElement.classList.add('dk0')}catch(e){}</script>
+<style>html.boot{background:#ECE7DF!important}html.boot.dk0{background:#0E1628!important}html.boot body{visibility:hidden}</style>
+<script>/* the colour of the last hour until the page knows its own (skyUpdate): no black, white or half-drawn flash at the start */
+(function(){var r=document.documentElement,d='',l='';try{d=localStorage.getItem('dnevnik.dk')||'';l=localStorage.getItem('dnevnik.look')||''}catch(e){}var h=new Date().getHours();
+r.classList.add('boot');if(d==='1'||(!d&&(l==='dark'||(l!=='day'&&(h<7||h>=19)))))r.classList.add('dk0');setTimeout(function(){r.classList.remove('boot')},8000)})()</script>
 <title>Верни себя себе</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1017,7 +1019,7 @@ html:root[data-look=dark]{color-scheme:dark !important}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none !important}
 html,body{height:100%}
-html,html.dk0{background:var(--bg)}
+html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--serif);overflow-x:clip}
 body.lock{overflow:hidden}
 button,input,textarea{font:inherit;color:inherit}
@@ -3137,6 +3139,11 @@ html[data-nt] .sheet.gst{background:var(--mb-n) 50% 50%/cover no-repeat,#0D1528}
 html[data-mb] :is(#v-plan .pl-md .n,#v-plan .wd .n,#elist .cd>span:first-child){font:400 25px/1.1 var(--disp)}
 html[data-mb] :is(#v-plan .pl-mwd span,#v-plan .wd .a,#elist .cal-wd span){display:inline-block;font:400 16px/1.25 var(--disp);-webkit-text-stroke-width:.35px}
 html[data-mb] :is(#v-plan :is(.pl-vm,.pl-vy) .pl-zoom,#elist .cal-head h3){font:400 30px/1.1 var(--disp)}
+/* the numbers and the day names are many and change with every month: the same cut without the filter, in two layers.
+   Below the letter in the colour of its inner shadow with the bright edge, over it a thinner one, moved down and right */
+:root{--cvs:light-dark(#120D08,#77592B);--cvr:light-dark(#FFF,rgba(255,240,208,.15))}
+html[data-mb] :is(#v-plan .pl-md .n,#v-plan .wd .n,#v-plan .wd .a,#v-plan .pl-mwd span,#elist .cd>span:first-child,#elist .cal-wd span){position:relative;justify-self:center;color:var(--cvs);filter:none;text-shadow:.5px 1.1px 0 var(--cvr)}
+html[data-mb] :is(#v-plan .pl-md .n,#v-plan .wd .n,#v-plan .wd .a,#v-plan .pl-mwd span,#elist .cd>span:first-child,#elist .cal-wd span)::after{content:attr(data-n);content:attr(data-n)/'';position:absolute;left:.4px;top:.75px;white-space:nowrap;color:var(--cvc);-webkit-text-stroke:0;text-shadow:none}
 html[data-mb] #v-plan .pl-vw .pl-zoom{font:400 22px/1.15 var(--disp)}
 html[data-mb] #v-plan .pl-ym b{-webkit-text-stroke-width:.35px}
 html[data-mb] #v-plan :is(.pl-md,.wd).today:not(.sel){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brz) 55%,transparent)}
@@ -3643,6 +3650,7 @@ function skyUpdate(){
   root.toggleAttribute('data-nt',dark);root.toggleAttribute('data-mb',mr||!!window.__VINDICA_PLAY);
   SKYC={g,dark};gbVeil(dark,h);
   sunUpdate(new Date(),dark);moonUpdate(new Date(),dark);
+  root.classList.remove('boot');
 }
 /* the scheme we want is pinned on <html>, so a host page cannot paint our night in day colours */
 function lookWant(){const r=document.documentElement,l=r.getAttribute('data-look');return l==='dark'||l==='light'?l:r.dataset.theme==='dark'||r.dataset.theme==='light'?r.dataset.theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
@@ -4559,8 +4567,8 @@ function plMonthHTML(tk,sel){
   const y=Math.floor(PL.ym/12),m=PL.ym-y*12,lead=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),now=PL.ym===plYM(fromKey(tk));
   let g='<span></span>'.repeat(lead);
   for(let dd=1;dd<=dim;dd++){const k=keyOf(new Date(y,m,dd)),L=plDayAll(k),n=L.length,dn=L.filter(z=>z.x).length;
-    g+=`<button class="pl-md${k===tk?' today':''}${k===sel?' sel':''}" data-plmd="${k}" aria-label="${esc(dateLong(k))}${n?', дел: '+n+', сделано '+dn:''}"><span class="n">${dd}</span><span class="pl-c">${n?(dn===n?ic('check'):dn+'/'+n):''}</span></button>`}
-  return`<div class="wk-head"><button class="pl-zoom" data-plv="y" aria-label="${MN[m]} ${y}. Показать год"><span>${MN[m]} ${y}</span>${plCaret()}</button>${now?'':'<button class="pl-now" data-plnow="1">К сегодня</button>'}</div><div class="pl-mwd" aria-hidden="true">${['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<span>${x}</span>`).join('')}</div><div class="pl-mg">${g}</div>`;
+    g+=`<button class="pl-md${k===tk?' today':''}${k===sel?' sel':''}" data-plmd="${k}" aria-label="${esc(dateLong(k))}${n?', дел: '+n+', сделано '+dn:''}"><span class="n" data-n="${dd}">${dd}</span><span class="pl-c">${n?(dn===n?ic('check'):dn+'/'+n):''}</span></button>`}
+  return`<div class="wk-head"><button class="pl-zoom" data-plv="y" aria-label="${MN[m]} ${y}. Показать год"><span>${MN[m]} ${y}</span>${plCaret()}</button>${now?'':'<button class="pl-now" data-plnow="1">К сегодня</button>'}</div><div class="pl-mwd" aria-hidden="true">${['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<span data-n="${trS(x)}">${x}</span>`).join('')}</div><div class="pl-mg">${g}</div>`;
 }
 /* the year: twelve small months; days with tasks stand out, today in bronze; a tap opens the month */
 function plYearHTML(tk){
@@ -6322,7 +6330,7 @@ function renderPlan(){
   const wl=(PL.week===0?'Эта неделя':PL.week===1?'Следующая неделя':PL.week===-1?'Прошлая неделя':'Неделя')+' · '+range+(sun.getFullYear()!==t0.getFullYear()?' '+sun.getFullYear():'');
   let w=`<div class="wk-head"><button class="pl-zoom" data-plv="m" aria-label="${esc(wl)}. Показать месяц"><span>${esc(wl)}</span>${plCaret()}</button>${PL.week?'<button class="pl-now" data-plw="0">К сегодня</button>':''}</div><div class="wk">`;
   for(let i=0;i<7;i++){const x=addDays(mon,i),k=keyOf(x),L=plDayAll(k),n=L.length,dn=L.filter(z=>z.x).length;
-    w+=`<button class="wd pl-d${k===tk?' today':''}${k===sel?' sel':''}${k<tk?' past':''}" data-pld="${k}" aria-pressed="${k===sel}" aria-label="${esc(dateLong(k))}${n?', дел: '+n+', сделано '+dn:''}"><span class="a">${WD[x.getDay()]}</span><span class="n">${x.getDate()}</span><span class="pl-c">${n?(dn===n?ic('check'):dn+'/'+n):''}</span></button>`}
+    w+=`<button class="wd pl-d${k===tk?' today':''}${k===sel?' sel':''}${k<tk?' past':''}" data-pld="${k}" aria-pressed="${k===sel}" aria-label="${esc(dateLong(k))}${n?', дел: '+n+', сделано '+dn:''}"><span class="a" data-n="${trS(WD[x.getDay()])}">${WD[x.getDay()]}</span><span class="n" data-n="${x.getDate()}">${x.getDate()}</span><span class="pl-c">${n?(dn===n?ic('check'):dn+'/'+n):''}</span></button>`}
   const sd=plTasks('someday').length;
   const sdr=`<div class="pl-sdr"><button class="pl-sd" data-pld="someday" aria-pressed="${sel==='someday'}">Без даты${sd?' · '+sd:''}</button></div>`;
   w=PL.view==='m'?plMonthHTML(tk,sel)+sdr:PL.view==='y'?plYearHTML(tk)+sdr:w+'</div>'+sdr;
@@ -6534,8 +6542,8 @@ function calHTML(){
   const base=S.cal?fromKey(S.cal):new Date(),y=base.getFullYear(),m=base.getMonth(),lead=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),tk=todayKey(),nw=new Date();
   let c='<span></span>'.repeat(lead),n=0;
   for(let dd=1;dd<=dim;dd++){const k=keyOf(new Date(y,m,dd)),d=S.days[k]||{},has=hasAny(d)||mainOf(k).length>0;if(has)n++;
-    c+=`<button class="cd${has?' has':''}${k===tk?' today':''}" data-k="${k}"${k>tk?' disabled':''} aria-label="${esc(dateLong(k))}"><span>${dd}</span><span class="dots">${has?(hasM(d)?'<i class="dm"></i>':'')+(hasE(d)?'<i class="de"></i>':'')+(!hasM(d)&&!hasE(d)?'<i class="dx"></i>':''):''}</span></button>`}
-  return`<div class="cal"><div class="cal-head"><button class="icon-btn" data-cal="-1" aria-label="Предыдущий месяц">${ic('chevL')}</button><h3>${MN[m]} ${y}</h3><button class="icon-btn" data-cal="1" aria-label="Следующий месяц"${y*12+m>=nw.getFullYear()*12+nw.getMonth()?' disabled':''}>${ic('chevR')}</button></div><div class="cal-wd">${['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cal-grid">${c}</div><p class="note-s center">${n?`${n} ${plural(n,'день','дня','дней')} с записями`:'В этом месяце записей нет'}</p></div>`;
+    c+=`<button class="cd${has?' has':''}${k===tk?' today':''}" data-k="${k}"${k>tk?' disabled':''} aria-label="${esc(dateLong(k))}"><span data-n="${dd}">${dd}</span><span class="dots">${has?(hasM(d)?'<i class="dm"></i>':'')+(hasE(d)?'<i class="de"></i>':'')+(!hasM(d)&&!hasE(d)?'<i class="dx"></i>':''):''}</span></button>`}
+  return`<div class="cal"><div class="cal-head"><button class="icon-btn" data-cal="-1" aria-label="Предыдущий месяц">${ic('chevL')}</button><h3>${MN[m]} ${y}</h3><button class="icon-btn" data-cal="1" aria-label="Следующий месяц"${y*12+m>=nw.getFullYear()*12+nw.getMonth()?' disabled':''}>${ic('chevR')}</button></div><div class="cal-wd">${['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<span data-n="${trS(x)}">${x}</span>`).join('')}</div><div class="cal-grid">${c}</div><p class="note-s center">${n?`${n} ${plural(n,'день','дня','дней')} с записями`:'В этом месяце записей нет'}</p></div>`;
 }
 
 /* render: practices — engraved line pictures in bronze on stone */
