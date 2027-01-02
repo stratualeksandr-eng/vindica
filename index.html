@@ -3174,7 +3174,7 @@ html[data-mb] :is(.vhead .vh-t h2,.vh-h){color:var(--cvc);-webkit-text-stroke:.7
 /* the workout's sundial: the same plate, cut and shadow as «Таймер решимости»; the time left stands on its lower half */
 .ks{--kz:min(312px,76vw,42vh);position:relative;flex:none;width:var(--kz);height:var(--kz);margin:4px auto 2px;border-radius:50%;background:var(--mb-d) 50% 50%/cover no-repeat,#EEE9E1;box-shadow:inset 1.5px 1.5px 1px rgba(255,255,255,.95),inset -2px -3px 7px rgba(70,58,44,.42),0 8px 22px rgba(40,30,20,.26)}
 html[data-nt] .ks{background:var(--mb-n) 50% 50%/cover no-repeat,#0D1528;box-shadow:inset 1.5px 1.5px 1px rgba(160,184,232,.5),inset -2px -3px 8px rgba(2,5,14,.75),0 8px 24px rgba(0,0,0,.5)}
-.ks.rs{--kz:min(312px,76vw,max(168px,calc(100vh - 448px)))}
+.kb-t1 .ks-o,.kb-t2 .ks-o,.kb-t2 .ks-x{display:none!important}
 .ks-s,.ks-d{position:absolute;inset:0;width:100%;height:100%}.ks-s svg{width:100%;height:100%}
 .ks .tp{opacity:.22}.ks .tn.s{font-size:17px}
 .ks-n{position:absolute;left:0;right:0;top:61%;margin:0;text-align:center;font:400 calc(var(--kz)*.25)/1 var(--disp);font-variant-numeric:lining-nums tabular-nums;color:light-dark(#1B1613,#F6EFDF);text-shadow:none}
@@ -14376,7 +14376,7 @@ if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.r
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mut)">{{ exPos }}</p>
 <h1 style="margin: 0; font-family: var(--disp); font-weight: 700; font-size: 38px; line-height: 1.06; text-transform: uppercase; text-wrap: balance">{{ exName }}</h1>
 <sc-if value="{{ exHasNote }}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 15px; line-height: 1.4; color: var(--mut)">{{ exNote }}</p>
+<p class="ks-o" style="margin: 0; font-size: 15px; line-height: 1.4; color: var(--mut)">{{ exNote }}</p>
 </sc-if>
 <sc-if value="{{ hasSides }}" hint-placeholder-val="{{ false }}">
 <div role="group" aria-label="Стороны" style="margin-top: 4px; width: 100%; max-width: 360px; box-sizing: border-box; padding: 4px; display: grid; grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr); align-items: center; background: var(--glass); -webkit-backdrop-filter: var(--gf); backdrop-filter: var(--gf); border-radius: 14px">
@@ -14399,11 +14399,11 @@ if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.r
 <sc-if value="{{ showTimed }}" hint-placeholder-val="{{ false }}">
 <p style="margin: 6px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{ phaseColor }}">{{ phaseText }}</p>
 <div class="ks {{ sunCls }}"><sc-html class="ks-s" value="{{ sunS }}"></sc-html><svg class="ks-d" viewBox="0 0 320 320" aria-hidden="true"><path class="tp ks-p"></path><path class="ts ks-f"></path><path class="te ks-e"></path><path class="gns" d="M155.400 160V98H164.600V160Z"></path><path class="tg" d="M160 160L155.400 98H160Z"></path><path class="tg k" d="M160 160L164.600 98H160Z"></path><circle class="tg" cx="160" cy="160" r="4"></circle></svg><p class="ks-n" role="timer">{{ workTime }}</p><sc-if value="{{ sunPause }}" hint-placeholder-val="{{ false }}"><span class="ks-u">Пауза</span></sc-if></div>
-<p style="margin: 0; font-size: 18px; line-height: 1.3; color: var(--mut)">{{ unitLabel }}</p>
+<p class="ks-o" style="margin: 0; font-size: 18px; line-height: 1.3; color: var(--mut)">{{ unitLabel }}</p>
 </sc-if>
 <button type="button" class="kb-mw" onClick="{{ openInfo }}" style="margin-top: 4px; height: 44px; padding: 0 16px; border: 1px solid var(--gline); border-radius: 22px; background: none; color: var(--ink); display: flex; align-items: center; gap: 8px; font-family: var(--disp); font-size: 15px; font-weight: 500; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.6v.4"></path></svg><span>Техника и видео</span></button>
 </div>
-<div style="margin: 0 20px; padding: 12px 16px; border-radius: 14px; background: var(--glass); -webkit-backdrop-filter: var(--gf); backdrop-filter: var(--gf); display: flex; flex-direction: column; gap: 2px">
+<div class="ks-x" style="margin: 0 20px; padding: 12px 16px; border-radius: 14px; background: var(--glass); -webkit-backdrop-filter: var(--gf); backdrop-filter: var(--gf); display: flex; flex-direction: column; gap: 2px">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mut)">Дальше</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.35">{{ nextText }}</p>
 </div>
@@ -14816,7 +14816,7 @@ class Component extends DCLogic {
     this.iv = setInterval(() => this.tick(), 250);
     this.sesFind();
     this.fitTitles();
-    try { addEventListener('resize', () => this.fitTitles()); } catch (e) {}
+    try { addEventListener('resize', () => { this.fitTitles(); this.fitSun(); }); } catch (e) {}
     this.onVis = () => {
       this.ringSync();
       try {
@@ -14836,6 +14836,8 @@ class Component extends DCLogic {
     if (ps.session !== this.state.session || ps.timer !== this.state.timer || ps.screen !== this.state.screen) this.sesKeep();
     this.sunRun();
     this.fitTitles();
+    cancelAnimationFrame(this.fitRaf);
+    this.fitRaf = requestAnimationFrame(() => this.fitSun());
     const want = (this.props && this.props.startScreen) || 'home';
     const before = (prevProps && prevProps.startScreen) || 'home';
     if (want !== before && want !== this.appliedStart) {
@@ -16350,6 +16352,47 @@ class Component extends DCLogic {
       if (z && z.left == null && document.querySelector('#kb-app .ks')) this.sunRaf = requestAnimationFrame(step);
     };
     this.sunRaf = requestAnimationFrame(step);
+  }
+
+  /* the plate takes what the texts around it leave, up to 312px; on a low screen the lines that only repeat go first, then «Дальше» */
+  fitSun() {
+    const box = document.querySelector('#kb-app .ks');
+    if (!box) { this.fitK = this.fitN = ''; return; }
+    const c = box.parentElement;
+    const sec = c.parentElement;
+    const W = document.documentElement.clientWidth;
+    const txt = Array.from(c.children).filter((e) => e !== box).map((e) => e.textContent).join('|');
+    const key = [W, innerHeight, sec.textContent.length - box.textContent.length, txt].join('/');
+    if (this.fitK === key && this.fitE === box) return;
+    this.fitK = key;
+    this.fitE = box;
+    const top = Math.min(312, W * 0.757);
+    const room = () => {
+      const cs = getComputedStyle(c);
+      let h = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      let n = 0;
+      Array.from(c.children).forEach((e) => {
+        const q = getComputedStyle(e);
+        if (q.display === 'none') return;
+        n++;
+        h += parseFloat(q.marginTop) + parseFloat(q.marginBottom) + (e === box ? 0 : e.offsetHeight);
+      });
+      return c.clientHeight - h - parseFloat(cs.rowGap || 0) * (n - 1) - 2;
+    };
+    // within one exercise the plate does not grow and shrink with the line above it
+    const name = [W, innerHeight, sec.getAttribute('aria-label'), (c.querySelector('h1') || {}).textContent].join('/');
+    let z = 0;
+    for (const t of ['', 'kb-t1', 'kb-t2']) {
+      sec.classList.remove('kb-t1', 'kb-t2');
+      if (t) sec.classList.add(t);
+      z = Math.min(top, room());
+      if (z >= Math.min(top, 200)) break;
+    }
+    z = Math.max(140, z);
+    if (this.fitN === name && this.fitZ < z) z = this.fitZ;
+    this.fitN = name;
+    this.fitZ = z;
+    box.style.setProperty('--kz', z.toFixed(0) + 'px');
   }
 
   /* a title stays on one line: a long one (a narrow screen, another language) is set smaller */
