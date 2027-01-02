@@ -1,0 +1,30 @@
+old: 1.0.78
+load: 1
+old keeps: ["day-2026-12-31","kb-program","kb-settings","kb-weights","mm-id","mm-in","mm-ip","mm-iw","plan-2027-01-05","plan-someday","rc","settings","sk","sk-ro"]
+old file: ["vindica","vindica-books","vindica-sync"]
+new: 1.0.79
+new keeps: ["day-2026-12-31","kb-program","kb-settings","kb-weights","mm-id","mm-in","mm-ip","mm-iw","plan-2027-01-05","plan-someday","rc","settings","sk","sk-ro"]
+changed: []
+map mm-id: {"kind":"mm","k":"","x":"Сделанная идея","t":[],"a":1,"c":4,"u":4,"ok":1}
+map mm-in: {"kind":"mm","k":"","x":"Новая идея","t":[],"c":1,"u":1}
+map mm-ip: {"kind":"mm","k":"","x":"Отложенная идея","t":[],"a":1,"c":3,"u":3}
+map mm-iw: {"kind":"mm","k":"","x":"Угловой шкаф","t":[],"c":2,"u":2}
+old user: [false,true,false,10]
+speech kept: [{"kind":"sk","l":3,"b":{"1":[95,2100,1767080000000]},"d":["2026-12-31"],"r":[]},"Речь · фразы по схемам\n\nАнглийский\nРумынский\nСтупень 4 · Будущее\n\nБудущее: will.\n\nДальше\nСтупени"]
+first start: Reclaim Yourself
+VINDICA TE TIBI
+5 minutes in the morning and 5 in the evening, to make the day yours
+
+No account. Your entries stay on your device.
+
+Русский
+Română
+English
+Start
+I already have entries
+today: ["Главное сегодня\n\nCall","Чтобы часы шли по твоему дню\n\nПодъём\nОтбой\nПозже\nСохранить",1.719954648526077,false]
+practices: 1.199546485260771
+after restart: [false,"Главное сегодня\n\nCall",true]
+maps card: [true,0]
+name on screens: false
+crashes: none
