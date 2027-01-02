@@ -43,7 +43,7 @@ const part = async (n, f) => { for (let i = 0; i < 2; i++) { try { await f(); re
 
 await wait(60); soft('adb shell settings put global hide_error_dialogs 1'); say('api', API);
 await part('update', async () => {
-  soft('adb uninstall ' + ID); run('adb install -r ' + process.argv[3]); await start(14); await ev(`localStorage.setItem('vindica.lang','en');localStorage.setItem('vindica.fabhint','1');setTimeout(()=>location.reload(),100);1`); await wait(8);
+  soft('adb uninstall ' + ID); run('adb install -r ' + process.argv[3]); soft(`adb shell pm grant ${ID} android.permission.POST_NOTIFICATIONS`); soft(`adb shell appops set ${ID} SCHEDULE_EXACT_ALARM allow`); await start(14); await ev(`localStorage.setItem('vindica.lang','en');localStorage.setItem('vindica.fabhint','1');setTimeout(()=>location.reload(),100);1`); await wait(8);
   await ev(`document.querySelector('#ob-go')?.click();1`); await wait(2); soft('adb shell input keyevent KEYCODE_BACK'); await start(3); await load(docs); await wait(9); await tab('today'); await wait(2);
   const a = await dump(); say('old land', await ev(`localStorage.getItem('vindica.land')`)); await tab('today'); shot('01-old');
   soft('adb shell am force-stop ' + ID); run('adb install -r ' + process.argv[2]); await start(16); const b = await dump();
@@ -76,7 +76,7 @@ await part('work', async () => {
   run(`adb shell am start -W -a android.intent.action.MAIN -n ${A} --es ${OPEN} note`); await wait(4); say('note', await ev(`!!document.querySelector('#frm #x0')`)); shot('40-note');
   await ev(`(()=>{document.querySelector('#x0').value='Kitchen';document.querySelector('#note-mm').click();return 1})()`); await wait(2);
   for (const w of ['First', 'Second', 'Third']) { await ev(`(()=>{const a=document.querySelector('[data-mma=add]');if(a)a.click();document.querySelector('#mm-in').value='${w}';document.querySelector('#mm-f').requestSubmit();return 1})()`); await wait(0.5); }
-  await ev(`document.querySelector('[data-mma=ok]')?.click();1`); await wait(1); const bx = await ev(`(()=>{const r=[...document.querySelectorAll('#mm-g [data-mmn]')].find(x=>x.textContent.includes('First')).getBoundingClientRect(),d=devicePixelRatio;return[(r.left+r.width/2)*d,(r.top+r.height/2)*d]})()`);
+  await ev(`document.querySelector('[data-mma=ok]')?.click();1`); await wait(1); const bx = await ev(`(()=>{const r=[...document.querySelectorAll('#mm-g [data-mmn]')].find(x=>x.textContent.includes('First')).getBoundingClientRect(),d=devicePixelRatio;return[(r.left+r.width/2)*d,(r.top+r.height/2+24)*d]})()`);
   const ins = +(soft('adb shell dumpsys window | grep -m1 -o "statusBars.*frame=\\[0,0\\]\\[[0-9]*,[0-9]*"').match(/,(\d+)$/) || [0, 0])[1]; say('inset', [ins, await ev('innerHeight*devicePixelRatio')]);
   run(`adb shell input tap ${Math.round(bx[0])} ${Math.round(bx[1])}`); await wait(1.2); say('tapped', await T('.mm-ti')); await ev(`document.querySelector('[data-mma=deed]')?.click();1`); await wait(1); say('map', await ev(`document.querySelector('#mm-g').textContent`)); shot('41-map');
   await ev(`history.back();1`); await wait(1); await ev(`closeSheet();1`); await wait(1);

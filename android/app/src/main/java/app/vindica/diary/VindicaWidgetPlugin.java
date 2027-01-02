@@ -224,6 +224,22 @@ public class VindicaWidgetPlugin extends Plugin {
         }
     }
 
+    /* with an older WebView the page does not reach under the bars of the phone: what shows there takes the page's colour */
+    @PluginMethod
+    public void bars(PluginCall call) {
+        try {
+            final int c = android.graphics.Color.parseColor(call.getString("color", "#ECE7DF"));
+            getActivity().runOnUiThread(() -> {
+                getActivity().getWindow().getDecorView().setBackgroundColor(c);
+                android.view.ViewParent p = getBridge().getWebView().getParent();
+                if (p instanceof android.view.View) ((android.view.View) p).setBackgroundColor(c);
+            });
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("color");
+        }
+    }
+
     /* «Удалить все данные»: the phone clears everything the app keeps, as its own settings do, and closes it */
     @PluginMethod
     public void wipe(PluginCall call) {

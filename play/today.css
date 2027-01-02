@@ -42,3 +42,8 @@ html.ant .wel:before{background:linear-gradient(180deg,transparent calc(var(--wy
   .t-now .td-go{grid-template-columns:minmax(0,420px) auto}
   #v-today>.hero>.meander{width:auto;min-width:100vw;margin-inline:calc(-1*var(--hp))}
 }
+/* the motto starts below the tabs, not behind them */
+@media (max-width:999px){#v-today>.hero>.motto{padding-top:88px}}
+.td-go .btn{white-space:nowrap}
+.toast-act{flex:none;white-space:nowrap}
+@media (max-width:345px){.td-go{gap:6px}.td-go .btn{padding:0 6px;font-size:15px}.td-l{padding:0 6px;font-size:15px}.px-r>span{font-size:12.5px;padding-left:1px;padding-right:1px}.px-h.rq,.px-r.rq{grid-template-columns:58px repeat(3,minmax(0,1fr))}.px-r.rq>i{padding-left:8px;font-size:11px}}
