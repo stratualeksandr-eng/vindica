@@ -80,6 +80,20 @@ await part('work', async () => {
   const ins = +(soft('adb shell dumpsys window | grep -m1 -o "statusBars.*frame=\\[0,0\\]\\[[0-9]*,[0-9]*"').match(/,(\d+)$/) || [0, 0])[1]; say('inset', [ins, await ev('innerHeight*devicePixelRatio')]);
   run(`adb shell input tap ${Math.round(bx[0])} ${Math.round(bx[1])}`); await wait(1.2); say('tapped', await T('.mm-ti')); await ev(`document.querySelector('[data-mma=deed]')?.click();1`); await wait(1); say('map', await ev(`document.querySelector('#mm-g').textContent`)); shot('41-map');
   await ev(`history.back();1`); await wait(1); await ev(`closeSheet();1`); await wait(1);
+  /* the workout: the sundial, the end of a rest behind a locked screen, a session cut short */
+  try {
+    const K = x => ev(`(()=>{const c=window.__kb;${x};return 1})()`), S = () => ev(`(()=>{const s=window.__kb.state,t=s.timer;return JSON.stringify([s.screen,s.session&&[s.session.type,s.session.idx,s.session.log.length],t&&[t.kind,t.total,t.left],!!s.resume])})()`);
+    await ev(`S.settings.mods.kb=1;openKb('home');1`); await wait(2); shot('60-kb-home');
+    await K(`c.setState({settings:Object.assign({},c.state.settings,{warmup:false})});c.startWorkout('min')`); await wait(1);
+    await K(`const s=Object.assign({},c.state.session,{type:'min',main:null,round:1,idx:1,log:[{id:'pull',name:'a',unit:'reps',plan:6,done:6,round:1,idx:0}]});const d=45000;c.setState({session:s,screen:'rest',timer:{kind:'rest',total:d,endsAt:Date.now()+d,left:null,nextRound:1,nextIdx:2}})`); await wait(2); shot('61-kb-rest');
+    const due = await ev(`window.__kb.state.timer.endsAt`); run('adb shell input keyevent 26'); let at = 0;
+    for (let i = 0; i < 70; i++) { if (soft('adb shell dumpsys notification --noredact').split('mArchive')[0].split('NotificationRecord(').slice(1).some(z => z.includes('kbr'))) { at = Date.now(); break; } await wait(2); }
+    say('kb rang after the end, s', at ? ((at - due) / 1000).toFixed(1) : 'no');
+    run('adb shell input keyevent 224'); run('adb shell wm dismiss-keyguard'); await wait(3); say('kb after', await S()); say('kb note left', soft('adb shell dumpsys notification --noredact').split('mArchive')[0].split('NotificationRecord(').slice(1).some(z => z.includes('kbr')));
+    await K(`c.setState({screen:'workout',timer:null,session:Object.assign({},c.state.session,{idx:4})})`); await wait(1); await K('c.startWork()'); await wait(8); shot('62-kb-plank'); run('adb shell am force-stop ' + ID); await wait(3); run(`adb shell am start -W -n ${A}`); await wait(12);
+    await ev(`openKb('home');1`); await wait(2); shot('63-kb-resume'); say('kb killed', await S()); await K('c.resumeGo()'); await wait(1); say('kb resumed', await S()); shot('64-kb-resumed');
+    await K(`c.finish(c.state.session,true)`); await wait(1); await K(`c.setState({screen:'home',lastResult:null})`); await wait(1); shot('65-kb-begun'); await ev(`window.__kbClose();1`); await wait(1);
+  } catch (e) { say('FAILED kb', String(e)); }
   await ev(`openDeed('${key(0)}');1`); await wait(1.5); await ev(`(()=>{document.querySelector('#pl-an').value='tomorrow at 9 sign the contract';document.querySelector('#pl-an').dispatchEvent(new Event('input',{bubbles:true}));return 1})()`); await wait(0.6); shot('42-deed'); await ev(`document.querySelector('[data-ddgo]').click();1`); await wait(2); await tab('plan'); say('plan', (await T('#pl-col') || '').slice(0, 300)); shot('43-plan');
   await ev(`openCalDay('${key(1)}');1`); await wait(1.5); say('calendar', (await T('#sheet') || '').slice(0, 240)); shot('44-calendar'); await ev(`closeSheet();1`); await wait(1);
   /* видимый календарь на рабочем столе */
