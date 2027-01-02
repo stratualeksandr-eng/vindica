@@ -9310,8 +9310,8 @@ function openSheet(html,full,cls){
   sh.className='sheet'+(full?' full':'')+(cls?' '+cls:'');
   $('#sheet-in').innerHTML=html;sh.hidden=false;sc.hidden=false;document.body.classList.add('lock');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{sh.classList.add('on');sc.classList.add('on')}));
-  /* a long name cut in stone keeps its words whole, also with a large system font */
-  if(/\bgst\b/.test(cls||'')){const h=$('.sh-title h2',sh);if(h)for(let z=23;z>14&&h.scrollWidth>h.clientWidth+1;)h.style.fontSize=--z+'px'}
+  /* a long name cut in stone keeps its words whole, also with a large system font (the quill beside it comes a moment later) */
+  if(/\bgst\b/.test(cls||'')){const fit=()=>{const h=$('.sh-title h2',sh);if(h)for(let z=parseFloat(h.style.fontSize)||23;z>14&&h.scrollWidth>h.clientWidth+1;)h.style.fontSize=--z+'px'};requestAnimationFrame(()=>requestAnimationFrame(fit));setTimeout(fit,120)}
   SH=true;appPush('sh');sh.focus({preventScroll:true});
   return $('#sheet-in');
 }

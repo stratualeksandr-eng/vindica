@@ -98,6 +98,18 @@ await part('timer', async () => {
   run('adb shell input keyevent KEYCODE_HOME'); await wait(45); const nt = soft('adb shell dumpsys notification --noredact'), live = nt.split('mArchive')[0]; say('timer rang', { shown: /770077/.test(live), zen: zen() });
   await start(4); say('question', (await T('#tm-x') || '').slice(0, 120)); await ev(`closeSheet();1`); await wait(1);
 });
+await part('stone', async () => {
+  await ev(`localStorage.setItem('vindica.lang','ru');setTimeout(()=>location.reload(),100);1`); await wait(9);
+  for (const q of ['day', 'dark']) {
+    await ev(`S.settings.sv=1;S.settings.look='${q}';applyLook('${q}');1`); await wait(1); say('stone ' + q, await ev(`[document.documentElement.hasAttribute('data-mb'),document.documentElement.hasAttribute('data-nt'),document.querySelector('meta[name=theme-color]').content]`));
+    await tab('plan'); await ev(`plZoom('m');1`); await wait(2); shot('8-' + q + '-month'); await tab('entries'); await ev(`S.ev='cal';renderEntries();1`); await wait(1.5); shot('8-' + q + '-records'); await ev(`S.ev='list';renderEntries();1`);
+    await tab('practices'); await ev(`renderPractices();document.getElementById('pr-stoic').scrollIntoView();1`); await wait(2); shot('8-' + q + '-list');
+    for (const g of ['control', 'premed', 'timer', 'pause']) { await ev(`openGuide('${g}');1`); await wait(2); shot('8-' + q + '-' + g); await ev(`closeSheet();1`); await wait(1); }
+  }
+  soft('adb shell settings put system font_scale 1.3'); soft('adb shell am force-stop ' + ID); await start(12); await tab('plan'); await ev(`plZoom('m');1`); await wait(2); shot('9-big-month'); await ev(`openGuide('premed');1`); await wait(2); shot('9-big-guide'); await ev(`closeSheet();1`); soft('adb shell settings put system font_scale 1.0');
+  soft('adb shell am force-stop ' + ID); soft('adb shell input keyevent KEYCODE_HOME'); await wait(2); soft(`adb shell "(screenrecord --time-limit 9 --size 484x1188 /data/local/tmp/r.mp4 &) ; sleep 1; am start -n ${A}; sleep 10"`); soft(`adb pull /data/local/tmp/r.mp4 ${OUT}/start.mp4`);
+  run(`adb shell am start -S -W -n ${ID}/app.vindica.diary.CalShot --ei w 340 --ei h 340`); await wait(5); shot('8-widget'); await start(8);
+});
 await part('wipe', async () => {
   await tab('entries'); await ev(`document.querySelector('#btn-settings').click();1`); await wait(2); await ev(`document.querySelector('[data-play=wipe]').click();1`); await wait(1); await ev(`setTimeout(()=>document.querySelector('[data-play=wipe2]').click(),300);1`); await wait(6); say('closed by wipe', !soft('adb shell pidof ' + ID));
   soft('adb root'); await wait(3); say('left on disk', soft(`adb shell find /data/data/${ID} -type f | head -20`));
