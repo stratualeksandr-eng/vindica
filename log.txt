@@ -1,0 +1,14 @@
+   !! crash buffer 0 -> 1
+old: 1.0.81
+load: 1
+   !! crash buffer 1 -> 83
+FAILED: Error: Command failed: adb forward tcp:9333 localabstract:webview_devtools_remote_6362 6861
+adb: forward takes two arguments
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execSync (node:child_process:988:15)
+    at run (file:///tmp/check.mjs:4:18)
+    at ev (file:///tmp/check.mjs:13:3)
+    at file:///tmp/check.mjs:50:23
