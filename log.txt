@@ -1,0 +1,63 @@
+api: 35
+old land: {"hz":"land","s":2}
+p2 old scroll today: [117,167]
+p2 new scroll today: [133,183]
+update: {"old":39,"now":39,"changed":[]}
+land kept: {"hz":"land","s":2}
+fit: {"w":320,"h":592,"nav":521,"dial":[235,321],"win":[321,409],"now":[409,521],"y":0,"ok":true,"stage":"2"}
+p2 lang: ERR ReferenceError: lgLs is not defined
+    at <anonymous>:1:98
+    at <anonymous>:1:230
+p2 scroll today: {"med":133.2,"p90":166.7,"top":[0]}
+p2 scroll plan: {"med":16.7,"p90":33.3,"top":[0]}
+p2 scroll practices: {"med":16.7,"p90":16.8,"top":[0]}
+p2 scroll entries: {"med":16.7,"p90":16.8,"top":[0]}
+p2 dragged: ["[102,177,222,193]",24,"45\nmin scroll 0"]
+p2 native: [false,true]
+fit small day: ["Sat Jan  2 10:10:00 UTC 2027",{"w":360,"h":592,"nav":521,"dial":[219,319],"win":[319,408],"now":[408,520],"y":0,"ok":true,"stage":"2"}]
+fit small night: ["Sat Jan  2 20:10:00 UTC 2027",{"w":360,"h":592,"nav":521,"dial":[243,329],"win":[329,409],"now":[409,521],"y":0,"ok":true,"stage":"2"}]
+fit fold day: ["Sat Jan  2 10:10:00 UTC 2027",{"w":732,"h":645,"nav":575,"dial":[267,353],"win":[353,450],"now":[450,574],"y":0,"ok":true,"stage":"2"}]
+fit fold night: ["Sat Jan  2 20:10:00 UTC 2027",{"w":732,"h":645,"nav":575,"dial":[267,353],"win":[353,450],"now":[450,574],"y":0,"ok":true,"stage":"2"}]
+fit usual day: ["Sat Jan  2 10:10:00 UTC 2027",{"w":412,"h":676,"nav":605,"dial":[262,364],"win":[364,481],"now":[481,605],"y":0,"ok":true,"stage":"2"}]
+fit usual night: ["Sat Jan  2 20:10:00 UTC 2027",{"w":412,"h":676,"nav":605,"dial":[285,371],"win":[371,481],"now":[481,605],"y":0,"ok":true,"stage":"2"}]
+first: Reclaim Yourself | VINDICA TE TIBI | 5 minutes in the morning and 5 in the evening, to make the day yours | No account. Your entries stay on your device. | Русский | Română | English | Start | I already have entries
+focus first: com.vindicatetibi.app/app.vindica.diary.MainActivity
+today: [{"w":320,"h":592,"nav":521,"dial":[203,319],"win":[319,409],"now":[409,521],"y":0,"ok":true,"stage":"0"},"Main: Call my father | Evening, 5 minutes | Morning"]
+focus after entry: com.vindicatetibi.app/app.vindica.diary.MainActivity
+notifications asked: com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity
+modules: ["banner","nw-card","as-card","tm-card"]
+entries: January 2027 | Sa | 2 | Main thing: Call my father
+towns: Brașov | Romania
+met: {"at":"45.65&lon=25.61","till":1798920705000,"t":[[1798916400000,0.4,60.9,2],[1798920000000,0,71.1,2],[1798923600000,-0.
+privacy: Privacy policy | In short: your entries stay on your phone. There is no account, no advertising and no analytics. We do 
+hour: Second watch of the night. Dawn around 06:00.
+language ro: {}
+language ru: {}
+language en: {}
+shortcut: id=note, flags=0x85 [DynIc-rStr]
+note: true
+inset: [24,592]
+tapped: First
+map: FirstThirdSecondKitchen
+kb rang after the end, s: 2.4
+kb after: ["workout",["min",2,1],null,false]
+kb note left: false
+kb killed: ["home",null,null,true]
+kb resumed: ["workout",["min",4,1],["work",30000,23681],false]
+plan: Plan | ORDO DIEI | This week · 28 Dec – 3 Jan | Mo | 28 | Tu | 29 | We | 30 | Th | 31 | Fr | 1 | Sa | 2 | 0/2 | Su | 3 | 0/1 | New task · today | Today | Tomorrow | Mo 4 | Tu 5 | We 6 | Th 7 | Fr 8 | Sa 9 | Su 10 | Someday | Another date… | Don't repeat | Every day | On weekdays | Every Saturday | M
+calendar: Tomorrow | 3 January | New task | Done 0/1 | 09:00 | Sign the contract
+widget: ["content-desc=\"Calendar\"","content-desc=\"Back\"","content-desc=\"January 2027\"","content-desc=\"Forward\"","content-desc=\"New task for today\"","content-desc=\"Monday, 28 December\""]
+modes: ["Voice*","Text","Myself"]
+listening: ["Stage 1 · The present | 1 / 12 | Does she wait? | Listening… | Show the answer | Table | Answer | Voice | Text | Myself","com.vindicatetibi.app/app.vindica.diary.MainActivity"]
+recogniser: com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService
+after listening: ["Stage 1 · The present | 1 / 12 | Does she wait? | Listening… | Show the answer | Table | Answer | Voice | Text | Myself",""]
+zen before: 0/ZEN_MODE_OFF
+timer: ["I | II | III | IV | V | TEMPVS FVGIT | 0:21 | This time will not come back. | Do Not Disturb until the bell | Finish early","1/ZEN_MODE_IMPORTANT_INTERRUPTIONS"]
+timer rang: {"shown":true,"zen":"0/ZEN_MODE_OFF"}
+question: I | II | III | IV | V | TEMPVS FVGIT | 5 minutes have passed. They are yours now, or no one's. | What did you spend this
+stone day: [true,false,"#d3dfe8"]
+stone dark: [true,true,"#121825"]
+closed by wipe: true
+left on disk: 
+after wipe: ["Reclaim Yourself | VINDICA TE TIBI | 5 minutes in the mornin",[["kb-trainer.v1.weights","kb-trainer.v1.history","kb-trainer.v1.health","vindica.lang","dnevnik.look","dnevnik.dk","vindica.land"],["vindica"]]]
+crashes: none
