@@ -3242,7 +3242,7 @@ html[data-nt] .ins-note{color:#F6A796}
 @media (max-width:999.9px){#v-today>.hero{display:contents}}
 @media (min-width:1000px){.pin{display:contents}}
 html[data-pin] :is(.pin,#pl-col>.vhead,#v-practices>.col>.vhead,#v-entries>.col>.vhead){position:sticky;top:0;z-index:22}
-html[data-pin] :is(.pl-ca>.pl-week:not(.pl-vy),.pl-vy>.wk-head,#search-row){position:sticky;top:var(--p1,0px);z-index:21}
+@media (max-width:999px){html[data-pin] :is(.pl-ca>.pl-week:not(.pl-vy),.pl-vy>.wk-head){position:sticky;top:var(--p1,0px);z-index:21}}html[data-pin] #search-row{position:sticky;top:var(--p1,0px);z-index:21}
 @media (min-width:1000px){html[data-pin] :is(.pl-ca>.pl-week,.pl-vy>.wk-head){position:static!important}}
 html[data-mb] #v-plan .pl-vw .pl-zoom>span{white-space:nowrap}
 /* the title of a page: cut in the stone, a line of Latin in plain bronze under it. Without the marble it keeps its ink */
