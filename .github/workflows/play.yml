@@ -70,7 +70,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
-        timeout-minutes: 34
+        timeout-minutes: 48
         with:
           api-level: ${{ matrix.api }}
           arch: x86_64
