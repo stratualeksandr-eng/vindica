@@ -228,6 +228,14 @@ public class VindicaWidgetPlugin extends Plugin {
     @PluginMethod
     public void wipe(PluginCall call) {
         android.app.ActivityManager am = (android.app.ActivityManager) getContext().getSystemService(android.content.Context.ACTIVITY_SERVICE);
+        /* the widgets on the home screen keep their last picture until they are drawn again: first draw them empty */
+        try {
+            prefs().edit().clear().commit();
+            TodayWidget.refreshAll(getContext());
+            ShopWidget.refreshAll(getContext());
+            CalWidget.refreshAll(getContext());
+            HeroWidget.renderAll(getContext());
+        } catch (Exception ignored) { }
         if (am == null || !am.clearApplicationUserData()) call.reject("wipe");
     }
 

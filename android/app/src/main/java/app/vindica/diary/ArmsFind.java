@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
    at 1280 pixels. A town without arms gets the country's. The memo keeps what was found per country and per town for
    a month. Plain Java and org.json, so it is also tried outside the phone (scripts/ArmsCheck.java). */
 final class ArmsFind {
-    static final String UA = "Vindica/1.0 (app.vindica.diary; +https://github.com/stratualeksandr-eng/vindica)";
+    static final String UA = "Vindica/1.0 (com.vindicatetibi.app)";
     static final long MONTH = 30L * 86400000L;
     /* what the lookup returns for an area wider than a town: no town arms there */
     private static final Pattern WIDE = Pattern.compile("country|state|region|province|county|state_district|district|continent|archipelago|island|islet|sea|ocean");

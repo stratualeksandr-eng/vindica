@@ -40,6 +40,9 @@ jobs:
           cp out/vindica-play-test.apk "out/Vindica-GooglePlay-1.0.${GITHUB_RUN_NUMBER}-test.apk"
           B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           $B/aapt2 dump badging out/vindica-play-test.apk > out/badging.txt
+          # в собранном файле не должно быть адресов личной версии; подпись запроса погоды — единственное исключение
+          mkdir -p /tmp/x && unzip -qo out/vindica-play-test.apk -d /tmp/x
+          (grep -raohiE '.{0,50}(github\.com|api\.github|githubusercontent|anthropic).{0,50}' /tmp/x || true) | sort | uniq -c | cut -c1-200 > out/addresses.txt; cat out/addresses.txt
           cat android/app/build/intermediates/merged_manifests/release/*/AndroidManifest.xml > out/manifest-release.xml
       - uses: actions/upload-artifact@v6
         with: { name: out, path: out }
@@ -61,12 +64,13 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/download-artifact@v6
         with: { name: out, path: out }
+      - run: git fetch -q origin play-prev && git show FETCH_HEAD:vindica-play-test.apk > /tmp/prev.apk && ls -l /tmp/prev.apk
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
-        timeout-minutes: 14
+        timeout-minutes: 34
         with:
           api-level: ${{ matrix.api }}
           arch: x86_64
@@ -76,7 +80,7 @@ jobs:
           disk-size: 6G
           disable-animations: true
           emulator-options: -no-window -gpu guest -noaudio -no-boot-anim -camera-back none
-          script: node scripts/play-check.mjs out/vindica-play-test.apk
+          script: node scripts/play-check.mjs out/vindica-play-test.apk /tmp/prev.apk
       - if: always()
         run: |
           mkdir -p shots && cd shots && git init -q && git checkout -q -b play-check-${{ matrix.api }} && git add -A

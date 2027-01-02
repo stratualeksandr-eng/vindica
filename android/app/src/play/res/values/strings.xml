@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">Reclaim Yourself</string>
-    <string name="title_activity_main">Reclaim Yourself</string>
-    <string name="package_name">com.vindicatetibi.app</string>
-    <string name="custom_url_scheme">com.vindicatetibi.app</string>
-</resources>

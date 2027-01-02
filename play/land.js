@@ -9,7 +9,7 @@ const antOn=()=>ANT.hz==='land'&&BG!=='marble';
 /* every day with any practice counts, in a row or not: an entry, a habit, a training, an exercise of the mind */
 function antDays(){
   const o=new Set(kbDays());for(const k in S.days)if(hasAny(S.days[k])||hasHb(S.days[k]))o.add(k);
-  for(const q of[S.sk,S.pz,S.gm])for(const k of(q&&q.d)||[])if(isDate(k))o.add(k);
+  for(const q of[S.sk,...Object.values(S.skx||{}),S.pz,S.gm])for(const k of(q&&q.d)||[])if(isDate(k))o.add(k);
   const h=S.en2&&S.en2.h;if(h&&typeof h==='object')for(const k of Array.isArray(h)?h.map(x=>x&&(x.d||x[0])):Object.keys(h))if(isDate(k))o.add(k);
   for(const v of(S.vid&&S.vid.t)||[])if(v&&v.dn>0)o.add(keyOf(new Date(v.dn)));
   return o.size;
@@ -77,13 +77,16 @@ function antSvg(s){
 /* ----- its place: the line of the motto falls on the dark foreground, the temple stays clear of the dial ----- */
 function antFit(){
   const el=$('#sky-ant');if(!el)return;const sky=el.parentNode,W=sky.clientWidth,H=sky.clientHeight;if(!W||!H)return;
-  const nav=$('nav.tabs'),r=nav&&nav.getBoundingClientRect(),base=r&&r.height>0&&r.top>H*.5?r.top:H,lw=$('#land-win'),mo=$('#v-today .motto'),mz=$('#v-today .meander');
+  const nav=$('nav.tabs'),r=nav&&nav.getBoundingClientRect(),base=r&&r.height>0&&r.top>H*.5?r.top:H,lw=$('#land-win');
   let k,y;
+  /* the first screen: the shore stands over the words, as high as they leave it */
+  const wl=OB.open&&$('#wel h1');
+  if(wl){const wy=Math.max(120,wl.getBoundingClientRect().top+24);document.documentElement.style.setProperty('--wy',Math.round(wy)+'px');ANT.over=0;k=Math.max(.5,Math.min(W/412,1.7,(wy-80)/158));y=wy;ANT.mh=90;ANT.k=k;ANT.x0=W/2-206*k;ANT.y0=y-168*k;ANT.hor=ANT.y0+106*k;ANT.W=W;ANT.H=H;ANT.k0=0;antBg();antSun();antMove();return}
   if(!lw||getComputedStyle(lw).display==='none'){k=Math.max(.9,Math.min(1.5,H*.3/170));y=base-54*k;if(lw)lw.style.height='0px'}
   else if(S.tab!=='today'||!lw.offsetParent){if(ANT.k0)return;k=Math.min(W/412,1.6);y=base-90}
   else{
-    const sc=(document.scrollingElement||document.documentElement).scrollTop,t=lw.getBoundingClientRect().top+sc,as=$('#astro'),mh=(mo?mo.offsetHeight:76)+(mz?mz.getBoundingClientRect().height:12)-(as&&!as.hidden?as.offsetHeight+18:0);
-    k=Math.max(.56,Math.min(W/412,1.7,(base-t-mh+4)/158));y=Math.max(base-mh-4,t+158*k);ANT.mh=mh;lw.style.height=Math.round(Math.max(0,y-t+2))+'px';ANT.k0=1;
+    const sc=(document.scrollingElement||document.documentElement).scrollTop,t=(tdDial(innerHeight<620?84:112),lw.getBoundingClientRect().top+sc),mh=tdDial(innerHeight<620?84:112)||110;
+    k=Math.max(.5,Math.min(W/412,1.7,(base-t-mh)/158));y=Math.max(base-mh,t+158*k);ANT.mh=mh;lw.style.height=Math.floor(Math.max(0,y-t))+'px';ANT.k0=1;
   }
   ANT.over=Math.max(0,y+(ANT.mh||90)-base);ANT.k=k;ANT.x0=W/2-206*k;ANT.y0=y-168*k;ANT.hor=ANT.y0+106*k;ANT.W=W;ANT.H=H;
   antBg();antSun();antMove();

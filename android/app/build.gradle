@@ -28,7 +28,7 @@ android {
     }
     if (play) sourceSets {
         release { manifest.srcFile 'src/play/AndroidManifest.xml'; res.srcDirs = ['src/play/res'] }
-        debug { manifest.srcFile 'src/play/AndroidManifest.xml'; res.srcDirs = ['src/play/res'] }
+        debug { manifest.srcFile 'src/playtest/AndroidManifest.xml'; res.srcDirs = ['src/play/res'] }
     }
     signingConfigs {
         /* the test version for Google Play: one key of its own for every build, so a new one installs over the last;
