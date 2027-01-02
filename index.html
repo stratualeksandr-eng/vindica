@@ -11782,7 +11782,7 @@ window.__kbRing=NLN?{
     await NLN.createChannel({id:'kbr',name:trS('Конец отдыха'),importance:4,visibility:1,vibration:true,sound:'bell.ogg'});
     await NLN.schedule({notifications:[{id:KB_N,title:trS('Отдых окончен'),body:nx?trS('Дальше')+': '+trS(nx):'',channelId:'kbr',autoCancel:true,isExactNotification:await nlEx(),extra:{kb:1},schedule:{at:new Date(at),allowWhileIdle:true}}]});return true;
   }catch(e){}return false},
-  clear:()=>{NLN.cancel({notifications:[{id:KB_N}]}).catch(()=>{})}
+  clear:()=>{const n={notifications:[{id:KB_N}]};NLN.cancel(n).catch(()=>{});try{NLN.removeDeliveredNotifications(n).catch(()=>{})}catch(e){}}
 }:null;
 /* тишина: пока идёт тень, телефон в режиме «Не беспокоить» (разрешение даётся один раз, в настройках телефона), после
    звона всё как было; если «Не беспокоить» было включено раньше, оно твоё и не трогается. Звон тогда приходит по своему
@@ -16343,7 +16343,8 @@ class Component extends DCLogic {
     const L = 70 + 41 * Math.min(1, Math.abs(-90 + 180 * f) / 70);
     const x = (160 + L * Math.sin(a)).toFixed(1);
     const y = (160 - L * Math.cos(a)).toFixed(1);
-    const key = x + ' ' + y + ' ' + f.toFixed(4);
+    // painted when the edge has moved a quarter of a pixel, not sixty times a second
+    const key = Math.round(x * 4) + ' ' + Math.round(y * 4) + ' ' + (f > 0 ? 1 : 0);
     const e = box.querySelector('.ks-e');
     if (!e || (this.sunK === key && this.sunE === e)) return;
     this.sunK = key;
