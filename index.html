@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ECE7DF">
+<style>html{background:#ECE7DF}html.dk0{background:#0E1628}</style>
+<script>/* the colour of the last hour, before the page itself is read: no black or white flash at the start */try{if(localStorage.getItem('dnevnik.dk')==='1')document.documentElement.classList.add('dk0')}catch(e){}</script>
 <title>Верни себя себе</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -71,6 +73,8 @@
     locate: (o) => NP.VindicaWidget.locate(o || {}).catch(() => null),
     /* живые обои сами узнают город, пока приложение закрыто: разрешение «всегда» */
     always: () => NP.VindicaWidget.allowAlways().catch(() => null),
+    /* полосы телефона сверху и снизу в цвет страницы */
+    bars: (c) => NP.VindicaWidget.bars({ color: c }).catch(() => null),
     on: (cb) => { try { NP.VindicaWidget.addListener('place', cb); } catch (e) {} }
   };
   else if (DESK) window.__VINDICA_PLACE = (() => {
@@ -1013,6 +1017,7 @@ html:root[data-look=dark]{color-scheme:dark !important}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none !important}
 html,body{height:100%}
+html,html.dk0{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--serif);overflow-x:clip}
 body.lock{overflow:hidden}
 button,input,textarea{font:inherit;color:inherit}
@@ -3152,7 +3157,7 @@ html[data-nt] .rt-i.now{background:linear-gradient(90deg,color-mix(in srgb,var(-
 .gst,html[data-mb] #guides.gdl{--mut:light-dark(#4F453A,#BDB6AB)}
 html[data-mb] #guides.gdl .gd-r em{color:light-dark(#62430F,#DDB677)}
 .gst .gart :is(.ab,.ab2){fill:none}
-.gst .sh-title{min-width:0;overflow-wrap:break-word}
+.gst .sh-title{min-width:0}
 @media(max-width:460px){.gst #listen{flex:none;gap:0;padding:0 11px;font-size:0}}
 html[data-mb] #v-plan .pl-vm .pl-mwd{margin-top:6px}
 @media (max-width:379px){#nw-card .birth{padding-left:8px;padding-right:6px;font-size:15px}}
@@ -3634,6 +3639,7 @@ function skyUpdate(){
   root.style.setProperty('--sk1',c[0]);root.style.setProperty('--sk2',c[1]);root.style.setProperty('--sk3',c[2]);root.style.setProperty('--stars',st.toFixed(2));
   landPaint(c[2],dark,h);
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=mr?(dark?'#0D1528':'#EEE9E1'):c[0];
+  if(root.hasAttribute('data-nt')!==dark||!SKYC)try{localStorage.setItem('dnevnik.dk',dark?'1':'0')}catch(e){}
   root.toggleAttribute('data-nt',dark);root.toggleAttribute('data-mb',mr||!!window.__VINDICA_PLAY);
   SKYC={g,dark};gbVeil(dark,h);
   sunUpdate(new Date(),dark);moonUpdate(new Date(),dark);
@@ -9304,6 +9310,8 @@ function openSheet(html,full,cls){
   sh.className='sheet'+(full?' full':'')+(cls?' '+cls:'');
   $('#sheet-in').innerHTML=html;sh.hidden=false;sc.hidden=false;document.body.classList.add('lock');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{sh.classList.add('on');sc.classList.add('on')}));
+  /* a long name cut in stone keeps its words whole, also with a large system font */
+  if(/\bgst\b/.test(cls||'')){const h=$('.sh-title h2',sh);if(h)for(let z=23;z>14&&h.scrollWidth>h.clientWidth+1;)h.style.fontSize=--z+'px'}
   SH=true;appPush('sh');sh.focus({preventScroll:true});
   return $('#sheet-in');
 }
@@ -13317,6 +13325,9 @@ function openMenu(){
   const r=([t,i,a,b],alt)=>{const h=`<button type="button" class="mi ${t}" data-new="${t}"><span class="mi-ic">${ic(i)}</span><span><span class="h3">${a}</span><span class="p">${b}</span></span>${alt?'':ic('chevR')}</button>`;return alt?`<div class="mi-w">${h}<button type="button" class="mi-alt ${alt[0]}" data-new="${alt[0]}">${ic(alt[1])}${alt[2]}</button></div>`:h};
   openSheet(`<div class="sh-head" translate="no"><button type="button" class="icon-btn" data-close aria-label="${gl('Закрыть','Închide','Close')}">${ic('x')}</button><div class="sh-title"><h2>${gl('Новая запись','Însemnare nouă','New entry')}</h2></div></div><div class="sh-body menu mi-5" translate="no">${r(A,B)}${r(['n','note',gl('Заметка','Notiță','Note'),gl('Текст, голос, фото или файл','Text, voce, poză sau fișier','Text, voice, photo or file')])}${r(['p','cal',gl('Дело','Sarcină','Task'),gl('С датой и напоминанием','Cu dată și memento','With a date and a reminder')])}${r(['i','mmap',gl('Карта','Hartă','Map'),gl('Идея в центре, от неё ветки','Ideea în centru, din ea ramuri','An idea in the middle, branches around')])}${modOn('shop')?r(['s','cart',gl('Покупки','Cumpărături','Shopping'),gl('Голосом или текстом','Cu vocea sau în scris','By voice or in writing')]):''}</div>`);
 }
+
+/* the bars of the phone take the colour of the page */
+{const m=document.querySelector('meta[name=theme-color]'),P=window.__VINDICA_PLACE;let w='';const f=()=>{const c=m&&m.content;if(!P||!P.bars||!/^#[0-9a-f]{6}$/i.test(c||'')||c===w)return;w=c;P.bars(c)};if(m){f();new MutationObserver(f).observe(m,{attributes:true})}}
 
 /* events */
 function logMood(v){const k=todayKey(),d=day(k),now=Date.now();d.moods=d.moods||[];const l=d.moods[d.moods.length-1];if(l&&now-l.t<20*6e4){l.v=v;l.t=now}else d.moods.push({v,t:now});d.upd=now;persist('day-'+k);renderToday();renderInsights();toast('Отмечено: '+EQ[v-1].toLowerCase())}
