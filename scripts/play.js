@@ -24,8 +24,6 @@ cut("  /* ---------- новая версия: приложение на теле
 if (process.env.VINDICA_VERSION) s = s.split('__VINDICA_VERSION__').join(process.env.VINDICA_VERSION);
 cut("  else if (DESK) window.__VINDICA_PLACE = (() => {", "  /* the app in English speaks", "");
 cut("/* sync through the person's own private", "/* the first start. A newcomer", "function syWire(){}\nfunction aiWire(){}\n");
-cut("function gbWhere(P){", "function gbN(s){", "");
-cut("function gbFiles(names){", "function gbImg(", "function gbGo(){}\n");
 r("return{ok:APP?(window.__VINDICA_SYNC&&window.__VINDICA_SYNC.state.on?'На этом устройстве и в твоём закрытом репозитории GitHub, поэтому они одинаковые на всех устройствах. Их видишь только ты.':'На этом устройстве, внутри приложения. Их видишь только ты. Чтобы записи были на всех устройствах, включи синхронизацию ниже.'):'В твоём аккаунте Claude. Их видишь только ты, они доступны и с телефона, и с компьютера.',", "return{ok:'На этом устройстве, внутри приложения. Их видишь только ты. Копию можно сохранить ниже.',");
 r("return { upload, list, delete: del, urlOf, blobOf };", "return { upload, list, delete: del, urlOf, blobOf, put: async (id, b) => { await FST.put(id, b); const u = urls.get(id); if (u) { try { URL.revokeObjectURL(u); } catch (e) {} urls.delete(id); } } };");
 /* большая копия пишется кусками: целиком она не проходит через мост */
@@ -72,7 +70,7 @@ r("var PT_SRC='https://raw.githubusercontent.com/stratualeksandr-eng/vindica/pri
 r("  if(!APP||PT.busy)return;", "  return;");
 r("function ptOn(){return APP&&modOn('pt')}", "function ptOn(){return false}");
 r("&&!(x[0]==='pt'&&!APP))}", "&&x[0]!=='pt')}");
-r("if(k==='pt'||k==='pz'||k==='gm'||k==='sk'||k==='vid'||k==='bw'||k==='rn'||k==='tm'||k==='rc')return true;", "");
+r("if(k==='pt'||k==='pz'||k==='gm'||k==='lg'||k==='vid'||k==='bw'||k==='rn'||k==='tm'||k==='rc')return true;", "");
 r("Погода — Open-Meteo, лицензия CC BY 4.0.", "Погода — MET Norway, города — GeoNames, лицензия CC BY 4.0.", '*');
 r("Weather — Open-Meteo, licence CC BY 4.0.", "Weather — MET Norway, towns — GeoNames, licence CC BY 4.0.");
 s = s.replace(/("Погода — MET Norway, города — GeoNames, лицензия CC BY 4\.0\.":")(?!Weather)[^"]*"/, '$1Vremea — MET Norway, orașele — GeoNames, licența CC BY 4.0."');
@@ -91,10 +89,10 @@ const NEW = { // русский: [ro, en]
   "Тема на каждую неделю и два вопроса в день, утром и вечером. Три дисциплины стоиков: восприятие, действие, воля.": ["O temă pentru fiecare săptămână și două întrebări pe zi, dimineața și seara. Cele trei discipline ale stoicilor: percepția, acțiunea, voința.", "A theme for every week and two questions a day, morning and evening. The three Stoic disciplines: perception, action, will."],
   "Солнечные часы, небо и погода — там, где ты.": ["Ceasul solar, cerul și vremea — acolo unde ești.", "The sundial, the sky and the weather — where you are."],
   "На этом устройстве, внутри приложения. Их видишь только ты. Копию можно сохранить ниже.": ["Pe acest dispozitiv, în aplicație. Le vezi doar tu. O copie se poate salva mai jos.", "On this device, inside the app. Only you can see them. You can save a copy below."],
-  "Все данные одной копией: дневник, план, привычки, карты, «Речь» и тренировки. Вложенные файлы входят, только если сохранить файлом.": ["Toate datele într-o singură copie: jurnal, plan, obiceiuri, hărți, „Vorbire” și antrenamente. Fișierele atașate intră doar dacă salvezi copia ca fișier.", "All data in one copy: journal, plan, habits, maps, Speaking and workouts. Attached files are included only when you save the copy as a file."],
+  "Все данные одной копией: дневник, план, привычки, карты, «Языки» и тренировки. Вложенные файлы входят, только если сохранить файлом.": ["Toate datele într-o singură copie: jurnal, plan, obiceiuri, hărți, „Limbi” și antrenamente. Fișierele atașate intră doar dacă salvezi copia ca fișier.", "All data in one copy: journal, plan, habits, maps, Speaking and workouts. Attached files are included only when you save the copy as a file."],
   "Восстанови данные из копии": ["Restaurează datele din copie", "Restore the data from a copy"],
   "Сравни с примером сам.": ["Compară singur cu exemplul.", "Compare with the example yourself."],
-  "Удалить все данные": ["Șterge toate datele", "Delete all data"], "Дневник, планы, календарь, карты, вложения, привычки, книги, «Речь», тренировки и настройки, вместе с тем, что показывают виджеты. Приложение закроется и откроется пустым.": ["Jurnalul, planurile, calendarul, hărțile, fișierele atașate, obiceiurile, cărțile, „Vorbire”, antrenamentele și setările, împreună cu ce arată widgeturile. Aplicația se va închide și se va deschide goală.", "Journal, plans, calendar, maps, attachments, habits, books, Speaking, workouts and settings, together with what the widgets show. The app will close and open empty."],
+  "Удалить все данные": ["Șterge toate datele", "Delete all data"], "Дневник, планы, календарь, карты, вложения, привычки, книги, «Языки», тренировки и настройки, вместе с тем, что показывают виджеты. Приложение закроется и откроется пустым.": ["Jurnalul, planurile, calendarul, hărțile, fișierele atașate, obiceiurile, cărțile, „Limbi”, antrenamentele și setările, împreună cu ce arată widgeturile. Aplicația se va închide și se va deschide goală.", "Journal, plans, calendar, maps, attachments, habits, books, Speaking, workouts and settings, together with what the widgets show. The app will close and open empty."],
   "Удалить всё без возврата? Сначала можно сохранить копию выше.": ["Ștergi totul definitiv? Mai întâi poți salva o copie mai sus.", "Delete everything for good? You can save a copy above first."],
   "Политика конфиденциальности": ["Politica de confidențialitate", "Privacy policy"], "Как приложение обходится с данными": ["Cum folosește aplicația datele", "How the app handles data"],
   "Или выбери город": ["Sau alege orașul", "Or choose a town"], "Город": ["Orașul", "Town"], "Ничего не нашлось. Напиши иначе или выбери город покрупнее.": ["Nu am găsit nimic. Scrie altfel sau alege un oraș mai mare.", "Nothing found. Spell it differently or choose a larger town."],
@@ -102,7 +100,7 @@ const NEW = { // русский: [ro, en]
   "Напоминания могут опаздывать": ["Mementourile pot întârzia", "Reminders may arrive late"], "Разрешить": ["Permite", "Allow"],
   "по выбранному городу": ["după orașul ales", "by the chosen town"],
 };
-r("Все данные одной копией: дневник, привычки, карты и тренировки. Скопируй здесь и вставь в другой версии «Верни себя себе»: в Claude или в приложении на телефоне.</p>", "Все данные одной копией: дневник, план, привычки, карты, «Речь» и тренировки. Вложенные файлы входят, только если сохранить файлом.</p>");
+r("Все данные одной копией: дневник, привычки, карты и тренировки. Скопируй здесь и вставь в другой версии «Верни себя себе»: в Claude или в приложении на телефоне.</p>", "Все данные одной копией: дневник, план, привычки, карты, «Языки» и тренировки. Вложенные файлы входят, только если сохранить файлом.</p>");
 r("    try{t=await text()}catch(er){toast('Не получилось собрать данные');return}\n    dl.save(", "    try{t=JSON.stringify(await bkFull());if(BKF.left)toast(gl('Не поместилось файлов: ','Fișiere care nu au încăput: ','Files that did not fit: ')+BKF.left)}catch(er){toast('Не получилось собрать данные');return}\n    dl.save(");
 r("inp.value=String(r.result||'');ask()", "inp.value=bkTake(String(r.result||''));ask()");
 r("toast('Подключи синхронизацию или восстанови данные из копии')", "toast('Восстанови данные из копии')");
@@ -122,7 +120,7 @@ has("'помощь коллеги','простой ужин'].map(trS);");
 const PLF = `<form class="nat-f" id="plc-f" autocomplete="off"><input class="birth" id="plc-in" maxlength="60" placeholder="Город" aria-label="Или выбери город" enterkeyhint="search"><button type="submit" class="btn ghost sm">\${ic('search')}Найти</button></form><div class="nat-res" id="plc-res" hidden></div>`;
 r("${ic('pin')}Определить место</button></div>", "${ic('pin')}Определить место</button></div>" + PLF);
 r('<h3 class="q">Где хранятся записи</h3>', `\${modOn('plan')&&NLN?'<h3 class="q">Точные напоминания</h3><p class="lead">Android может задерживать напоминания. Разреши приложению точное время, и они придут минута в минуту.</p><div class="btns"><button type="button" class="btn ghost" data-play="exact">'+ic('cal')+'Разрешить точное время</button></div>':''}<h3 class="q">Где хранятся записи</h3>`);
-r(`\${ic('trash')}Удалить все записи</button></div>`, `\${ic('trash')}Удалить все записи</button></div><h3 class="q">Удалить все данные</h3><p class="lead">Дневник, планы, календарь, карты, вложения, привычки, книги, «Речь», тренировки и настройки, вместе с тем, что показывают виджеты. Приложение закроется и откроется пустым.</p><div id="wipe"><button type="button" class="btn ghost danger" data-play="wipe">\${ic('trash')}Удалить все данные</button></div><h3 class="q">Политика конфиденциальности</h3><div class="btns"><button type="button" class="btn ghost" data-play="privacy">\${ic('book')}Как приложение обходится с данными</button></div>`);
+r(`\${ic('trash')}Удалить все записи</button></div>`, `\${ic('trash')}Удалить все записи</button></div><h3 class="q">Удалить все данные</h3><p class="lead">Дневник, планы, календарь, карты, вложения, привычки, книги, «Языки», тренировки и настройки, вместе с тем, что показывают виджеты. Приложение закроется и откроется пустым.</p><div id="wipe"><button type="button" class="btn ghost danger" data-play="wipe">\${ic('trash')}Удалить все данные</button></div><h3 class="q">Политика конфиденциальности</h3><div class="btns"><button type="button" class="btn ghost" data-play="privacy">\${ic('book')}Как приложение обходится с данными</button></div>`);
 { // поиск места: свой список городов вместо чужой службы
   const i = s.indexOf('async function natFind(q){'), j = s.indexOf('/* a search keeps the first place found at once', i);
   if (i < 0 || j < 0) throw new Error('play.js: natFind');
@@ -179,12 +177,12 @@ document.addEventListener('click',async e=>{
 /* ---------- «Античный пейзаж» вместо стои и холмов; на живых обоях и в виджетах всё как было ---------- */
 const rdp = f => fs.readFileSync(path.join(ROOT, 'play', f), 'utf8');
 r("\n/* events */\nfunction logMood", "\n" + rdp('land.js') + "\n" + rdp('today.js') + "\n" + rdp('backup.js') + "\n/* events */\nfunction logMood");
-r("concat([['stoa','Стоя'],['marble','Мрамор']])", "concat([['stoa','Небо'],['marble','Мрамор']])");
+r("const BGS=[['stoa','Стоя'],", "const BGS=[['stoa','Небо'],");
 r("<span>«Стоя»: колоннада, где учили стоики, и Акрополь под небом, которое идёт по солнцу. «Мрамор»: днём белый, ночью синий.</span>", "<span>«Небо»: идёт по солнцу и погоде, внизу горизонт. «Мрамор»: днём белый, ночью синий.</span>");
 r("' <span>Фон тот же на живых обоях и в виджете «Сегодня».</span>':''}</p>", "' <span>На живых обоях и в виджете «Сегодня» под небом остаётся Стоя.</span>':''}</p>${antSet()}");
 NEW["«Небо»: идёт по солнцу и погоде, внизу горизонт. «Мрамор»: днём белый, ночью синий."] = ["«Cerul»: urmează soarele și vremea, jos este orizontul. «Marmura»: albă ziua, albastră noaptea.", "Sky: follows the sun and the weather, with the horizon below. Marble: white by day, blue by night."];
 NEW["На живых обоях и в виджете «Сегодня» под небом остаётся Стоя."] = ["Pe fundalul animat și în widgetul «Astăzi», sub cer rămâne Stoa.", "On the live wallpaper and the Today widget the Stoa stays under the sky."];
-r(".gb-src{", rdp('land.css') + rdp('today.css') + ".gb-src{");
+r(":root{--cvc:", rdp('land.css') + rdp('today.css') + ":root{--cvc:");
 r('<div class="land-win" id="land-win" aria-hidden="true"></div>', '<div class="land-win" id="land-win" aria-hidden="true"></div>\n      <div class="t-now" id="t-now" translate="no"></div>');
 /* после первой записи «Сегодня» остаётся наверху: сначала часы и пейзаж целиком */
 r("obClose();modApply();const c=$('#main-card');if(c&&!c.hidden)setTimeout(()=>c.scrollIntoView({block:'center',behavior:'smooth'}),350)", "obClose();modApply();scrollTo(0,0);setTimeout(()=>{scrollTo(0,0);landFit()},60)");
@@ -192,7 +190,7 @@ r("function obClose(){OB.open=0;", "function obClose(){OB.open=0;setTimeout(land
 r("    const i=$('#ob-m',w);i.focus();", "    landFit();const i=$('#ob-m',w);i.focus();");
 r("  $$('[data-oblang]',w).forEach(b=>b.onclick=", "  setTimeout(landFit,0);$$('[data-oblang]',w).forEach(b=>b.onclick=");
 r("const t=document.getElementById('sy-box')||document.getElementById('bk-in');", "const t=document.getElementById('bk-in');");
-r(".gb-src{", ".pv-l{margin:8px 0 0;padding-left:20px}.pv-l li{margin:0 0 10px;line-height:1.5}.pv .p{max-width:none}\n.gb-src{");
+r(":root{--cvc:", ".pv-l{margin:8px 0 0;padding-left:20px}.pv-l li{margin:0 0 10px;line-height:1.5}.pv .p{max-width:none}\n:root{--cvc:");
 for (const k in NEW) if (!s.split('\n').some(x => x.includes(k) && !x.startsWith('<script type="application/json"')) ) throw new Error('play.js: перевод без места: ' + k.slice(0, 90));
 for (const [l, i] of [['ro', 0], ['en', 1]]) {
   const re = new RegExp('(id="i18n-' + l + '">)(.*?)(</script>)', 's'), m = re.exec(s), d = JSON.parse(m[2]);
@@ -205,9 +203,7 @@ for (const [l, i] of [['ro', 0], ['en', 1]]) {
   q(/const m=\{bad_key:'Ключ Claude API[^}]*\}/, 'const m={}');
   q(/local:'Только в этом браузере\. Открой дневник в Claude[^']*'/, "local:'Записи хранятся только в этом браузере.'");
   q(/\$\{APP&&window\.__VINDICA_AI\?'<h3 class="q">Claude для Наставника<\/h3><div id="ai-box"><\/div>':''\}/, '');
-  q(/\(BG==='flag'\?'<span class="gb-src">Гербы и флаги[^']*':''\)\+/, '');
 }
-for (const l of ['ro', 'en']) s = s.replace(new RegExp('(id="i18n-' + l + '">)(.*?)(</script>)', 's'), (m, a, b, c) => { const d = JSON.parse(b); for (const k in d) if (/Wikimedia/.test(k)) delete d[k]; return a + JSON.stringify(d).replace(/</g, '\\u003c') + c; });
 /* женский род: только для тех фраз, что остались в этой версии */
 s = s.replace(/(id="i18n-f">)(.*?)(<\/script>)/s, (m, a, b, c) => {
   const o = JSON.parse(b), d = JSON.parse(/id="i18n-ro">(.*?)<\/script>/s.exec(s)[1]), rest = s.replace(m, '');

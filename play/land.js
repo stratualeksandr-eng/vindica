@@ -149,7 +149,7 @@ renderAll=function(){const o=_all.apply(this,arguments);antGrow();return o}}
 /* the other pages lie on calm stone: white marble by day, basalt by night */
 function antCalm(){
   const sky=$('.sky');if(!sky)return;const kb=$('#kb-host'),on=S.tab!=='today'||!!kb&&!kb.hidden,dk=schemeDark();
-  sky.classList.toggle('calm',on);sky.classList.toggle('cn',on&&dk);
+  const was=sky.className;sky.classList.toggle('calm',on);sky.classList.toggle('cn',on&&dk);if(was!==sky.className){PIN.sky=true;pinSoon()}
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=on?(dk?'#0D1528':'#EEE9E1'):antOn()&&ANT.c?ANT.c.sky[0]:m.content;
 }
 /* «По солнцу»: the dark theme comes with the coloured sky, a little before the sunset, and goes a little after the sunrise */

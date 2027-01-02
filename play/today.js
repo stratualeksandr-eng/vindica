@@ -19,7 +19,7 @@ function tdDial(min){
   const d=$('#v-today .dial'),n=$('#t-now'),nav=$('nav.tabs');if(!d||!n||!nav)return 0;
   if(innerWidth>=1000||S.tab!=='today'||!n.offsetParent){if(innerWidth>=1000)d.style.maxWidth='';return n.offsetHeight}
   const sc=(document.scrollingElement||document.documentElement).scrollTop,t=d.getBoundingClientRect().top+sc,base=nav.getBoundingClientRect().top,nh=n.offsetHeight;
-  const w=Math.max(104,Math.min(356,(base-t-nh-min-6)*400/344+16));d.style.maxWidth=Math.round(w)+'px';return nh;
+  const w=Math.max(144,Math.min(356,(base-t-nh-min-6)*400/344+16));d.style.maxWidth=Math.round(w)+'px';return nh;
 }
 function tdFit(){if(S.tab==='today')landFit()}
 /* without the landscape (the skyline of a town, the marble) the same place is kept open under the clock */

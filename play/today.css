@@ -31,14 +31,11 @@ html.ant .wel:before{background:linear-gradient(180deg,transparent calc(var(--wy
   #v-today .dial{margin-top:2px}
   .t-now{padding-bottom:18px}.t-now .mn,.td-add,.td-f{margin-bottom:2px}.td-go .btn,.td-ok{min-height:46px}
 }
-/* an open Fold, a small tablet: the greeting on the left, the clock on the right, the shore under both */
+/* an open Fold, a small tablet: the greeting stands still at the top, the clock and the shore go under it */
 @media (min-width:560px) and (max-width:999px){
-  #v-today>.hero{--hp:max(18px,calc((100vw - 780px)/2));display:grid;grid-template-columns:minmax(270px,1fr) minmax(0,356px);column-gap:20px;padding-inline:var(--hp)}
-  #v-today>.hero>*{grid-column:1/-1}
-  #v-today>.hero>.topbar,#v-today>.hero>.greet{width:100%;max-width:none;box-sizing:border-box;padding-left:0;padding-right:0}
-  #v-today>.hero>.greet{grid-column:1;align-self:start;padding-top:22px}
-  #v-today>.hero>.dial{grid-column:2;width:100%;box-sizing:border-box;margin:0 auto}
-  #v-today>.hero>.t-now{width:100%;max-width:none;padding-left:0;padding-right:0}
+  #v-today>.hero{--hp:max(18px,calc((100vw - 780px)/2));padding-inline:var(--hp)}
+  #v-today>.hero>.pin>*,#v-today>.hero>.t-now{width:100%;max-width:none;box-sizing:border-box;padding-left:0;padding-right:0}
+  #v-today>.hero>.dial{width:min(100%,400px);margin:0 auto}
   .t-now .td-go{grid-template-columns:minmax(0,420px) auto}
   #v-today>.hero>.meander{width:auto;min-width:100vw;margin-inline:calc(-1*var(--hp))}
 }
