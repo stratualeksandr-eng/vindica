@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ECE7DF">
-<style>html{background:#ECE7DF}html.dk0{background:#0E1628}</style>
-<script>/* the colour of the last hour, before the page itself is read: no black or white flash at the start */try{if(localStorage.getItem('dnevnik.dk')==='1')document.documentElement.classList.add('dk0')}catch(e){}</script>
+<style>html.boot{background:#ECE7DF!important}html.boot.dk0{background:#0E1628!important}html.boot body{visibility:hidden}</style>
+<script>/* the colour of the last hour until the page knows its own (skyUpdate): no black, white or half-drawn flash at the start */
+(function(){var r=document.documentElement,d='',l='';try{d=localStorage.getItem('dnevnik.dk')||'';l=localStorage.getItem('dnevnik.look')||''}catch(e){}var h=new Date().getHours();
+r.classList.add('boot');if(d==='1'||(!d&&(l==='dark'||(l!=='day'&&(h<7||h>=19)))))r.classList.add('dk0');setTimeout(function(){r.classList.remove('boot')},8000)})()</script>
 <title>Верни себя себе</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1017,7 +1019,7 @@ html:root[data-look=dark]{color-scheme:dark !important}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none !important}
 html,body{height:100%}
-html,html.dk0{background:var(--bg)}
+html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--serif);overflow-x:clip}
 body.lock{overflow:hidden}
 button,input,textarea{font:inherit;color:inherit}
@@ -3648,6 +3650,7 @@ function skyUpdate(){
   root.toggleAttribute('data-nt',dark);root.toggleAttribute('data-mb',mr||!!window.__VINDICA_PLAY);
   SKYC={g,dark};gbVeil(dark,h);
   sunUpdate(new Date(),dark);moonUpdate(new Date(),dark);
+  root.classList.remove('boot');
 }
 /* the scheme we want is pinned on <html>, so a host page cannot paint our night in day colours */
 function lookWant(){const r=document.documentElement,l=r.getAttribute('data-look');return l==='dark'||l==='light'?l:r.dataset.theme==='dark'||r.dataset.theme==='light'?r.dataset.theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
