@@ -180,7 +180,7 @@ document.addEventListener('click',async e=>{
 const rdp = f => fs.readFileSync(path.join(ROOT, 'play', f), 'utf8');
 r("\n/* events */\nfunction logMood", "\n" + rdp('land.js') + "\n" + rdp('today.js') + "\n" + rdp('backup.js') + "\n/* events */\nfunction logMood");
 r("concat([['stoa','Стоя'],['marble','Мрамор']])", "concat([['stoa','Небо'],['marble','Мрамор']])");
-r("<span>«Стоя»: колоннада, где учили стоики, и Акрополь под небом, которое идёт по солнцу. «Мрамор»: днём белый, ночью чёрный.</span>", "<span>«Небо»: идёт по солнцу и погоде, внизу горизонт. «Мрамор»: днём белый, ночью чёрный.</span>");
+r("<span>«Стоя»: колоннада, где учили стоики, и Акрополь под небом, которое идёт по солнцу. «Мрамор»: днём белый, ночью синий.</span>", "<span>«Небо»: идёт по солнцу и погоде, внизу горизонт. «Мрамор»: днём белый, ночью синий.</span>");
 r("' <span>Фон тот же на живых обоях и в виджете «Сегодня».</span>':''}</p>", "' <span>На живых обоях и в виджете «Сегодня» под небом остаётся Стоя.</span>':''}</p>${antSet()}");
 NEW["«Небо»: идёт по солнцу и погоде, внизу горизонт. «Мрамор»: днём белый, ночью синий."] = ["«Cerul»: urmează soarele și vremea, jos este orizontul. «Marmura»: albă ziua, albastră noaptea.", "Sky: follows the sun and the weather, with the horizon below. Marble: white by day, blue by night."];
 NEW["На живых обоях и в виджете «Сегодня» под небом остаётся Стоя."] = ["Pe fundalul animat și în widgetul «Astăzi», sub cer rămâne Stoa.", "On the live wallpaper and the Today widget the Stoa stays under the sky."];
