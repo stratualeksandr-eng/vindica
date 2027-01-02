@@ -66,7 +66,8 @@ final class Quiet {
     static void stop(Context c) {
         disarm(c);
         if (!mine(c)) return;
-        sp(c).edit().clear().commit();
+        boolean nv = sp(c).getBoolean("novib", false);
+        sp(c).edit().clear().putBoolean("novib", nv).commit();
         if (!granted(c)) return;
         NotificationManager m = nm(c);
         /* from Android 15 the app's quiet is a mode of its own, and ending it leaves the person's alone; before, only
@@ -107,7 +108,10 @@ final class Quiet {
         NotificationManager m = nm(c);
         if (m == null) return;
         String label = name == null || name.trim().isEmpty() ? "Таймер решимости" : name.trim();
-        NotificationChannel ch = m.getNotificationChannel(CH);
+        /* a channel keeps its vibration for ever: without it there is another one */
+        boolean nv = sp(c).getBoolean("novib", false);
+        String id = nv ? CH + "v" : CH;
+        NotificationChannel ch = m.getNotificationChannel(id);
         if (ch != null) {
             if (!label.contentEquals(ch.getName())) {
                 ch.setName(label);
@@ -115,10 +119,10 @@ final class Quiet {
             }
             return;
         }
-        ch = new NotificationChannel(CH, label, NotificationManager.IMPORTANCE_HIGH);
+        ch = new NotificationChannel(id, label, NotificationManager.IMPORTANCE_HIGH);
         ch.setSound(Uri.parse("android.resource://" + c.getPackageName() + "/" + R.raw.bell),
             new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
-        ch.enableVibration(true);
+        ch.enableVibration(!nv);
         ch.setBypassDnd(true);
         ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         m.createNotificationChannel(ch);
