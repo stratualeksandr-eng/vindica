@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
-const FILES = ['index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'maskable-512.png', 'sc-idea.png', 'sc-idea-mask.png', 'sc-morning.png', 'sc-evening.png', 'sc-voice.png', 'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'lib/pdfjs-LICENSE.txt'];
+const FILES = ['index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'maskable-512.png', 'sc-idea.png', 'sc-idea-mask.png', 'sc-morning.png', 'sc-evening.png', 'sc-voice.png', 'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'lib/pdfjs-LICENSE.txt', 'lib/places.json', 'lib/places-LICENSE.txt'];
 const targets = process.argv.slice(2).length ? process.argv.slice(2) : ['www', 'desktop/www'];
 const VER = /^\d+\.\d+\.\d+$/.test(process.env.VINDICA_VERSION || '') ? process.env.VINDICA_VERSION : '';
 if (!fs.existsSync(path.join(ROOT, 'index.html'))) { console.error('Нет index.html в корне репозитория'); process.exit(1); }

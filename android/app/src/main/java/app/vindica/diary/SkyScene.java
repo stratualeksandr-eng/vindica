@@ -155,14 +155,13 @@ final class SkyScene {
         ink = new HeroMath.Ink(dark);
         String lang = d.str("lang", Locale.getDefault().getLanguage());
         String wx = HeroWeather.text(ctx, lang, now);
-        /* the background chosen in the app: «Флаг» (the town's arms on the country's flag, the sky and the town's skyline
-           until they are found; the personal version's own), «Стоя» (the stoa under the sky of the hour) or «Мрамор»;
-           clouds grey the sky, rain or snow falls over any of them */
+        /* the background chosen in the app: «Стоя» (the stoa under the sky of the hour) or «Мрамор»; «Флаг» is no more, who
+           had it has «Мрамор»; clouds grey the sky, rain or snow falls over any of them */
         String bg = d.str("bg", "");
-        marble = "marble".equals(bg);
-        stoa = "stoa".equals(bg);
+        stoa = "stoa".equals(bg) || (bg.isEmpty() && ctx.getPackageName().startsWith("com."));
+        marble = !stoa;
         double cover = marble ? 0 : HeroWeather.cover(ctx, now);
-        String key = w + "x" + h + "|" + (now / 60000) + "|" + dark + "|" + day + "|" + flipped + "|" + unit + "|" + System.identityHashCode(d) + "|" + wx + "|" + cover + "|" + bg + "|" + HeroPlace.key(ctx) + "|" + HeroArms.key(ctx);
+        String key = w + "x" + h + "|" + (now / 60000) + "|" + dark + "|" + day + "|" + flipped + "|" + unit + "|" + System.identityHashCode(d) + "|" + wx + "|" + cover + "|" + bg + "|" + HeroPlace.key(ctx);
         if (base == null || base.getWidth() != w || base.getHeight() != h) {
             base = Bitmap.createBitmap(Math.max(1, w), Math.max(1, h), Bitmap.Config.ARGB_8888);
             baseKey = "";
@@ -177,18 +176,9 @@ final class SkyScene {
     }
 
     /* the sky: its colours by the sun's altitude, greyer under cloud, the stars by night, the sun's glow, the moon, the
-       town's skyline or the stoa under it; with «Флаг» the town's arms on the country's flag where they are found
-       (HeroArms), with nothing under them; with «Мрамор» the slab, white by day and blue by night */
+       stoa under it; with «Мрамор» the slab, white by day and blue by night */
     private void sky(Context ctx, Canvas c, int w, int h, long now, TimeZone z, double cover) {
         double alt0 = HeroMath.sunAlt(HeroMath.sunPos(now, z));
-        if (!marble && !stoa && HeroArms.draw(ctx, c, w, h, dark, HeroMath.cl((-.833 - alt0) / 8, 0, 1))) {
-            landCity = null;
-            landBase = mzTopOf(h);
-            landK = Math.min(w / 940f, h * .24f / 432f);
-            landC2 = dark ? HeroMath.hex("#16203A") : HeroMath.hex("#F8F5EF");
-            landNight = HeroMath.cl((-3 - alt0) / 5, 0, 1);
-            return;
-        }
         if (marble) {
             HeroDraw.marbleInto(ctx, c, w, h, dark);
             landCity = null;
