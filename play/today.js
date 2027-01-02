@@ -38,5 +38,3 @@ document.addEventListener('click',e=>{
   TDN.ask=1;TDN.k='';tdNow();const i=$('#td-i');if(!i)return;i.focus({preventScroll:true});i.onblur=()=>setTimeout(()=>{if(document.activeElement===i||!TDN.ask)return;if(i.value.trim())return;TDN.ask=0;TDN.k='';tdNow()},150);
 });
 document.addEventListener('submit',e=>{if(!e.target||e.target.id!=='td-f')return;e.preventDefault();const v=$('#td-i').value.trim();TDN.ask=0;TDN.k='';if(v){plAdd(todayKey(),v,true);renderToday();renderPlan()}else tdNow()});
-/* the bars of the phone take the colour of the page */
-{const m=document.querySelector('meta[name=theme-color]'),P=window.__VINDICA_PLACE;let w='';const f=()=>{const c=m&&m.content;if(!P||!P.bars||!/^#[0-9a-f]{6}$/i.test(c||'')||c===w)return;w=c;P.bars(c)};if(m){f();new MutationObserver(f).observe(m,{attributes:true})}}
