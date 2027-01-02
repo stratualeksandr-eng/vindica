@@ -16732,6 +16732,7 @@ class Component extends DCLogic {
       v.exHasNote = !!(ex && ex.note);
       const timed = !!ex && this.isTimed(ex);
       const plan = ex ? this.planFor(ex, ses.round) : 0;
+      const arm = ex && ex.unit === 'secPerSide' && this.limbOf(ex) === 'arm';
       const val = ses.cur != null ? ses.cur : plan;
       v.showReps = !timed;
       v.showTimed = timed;
@@ -16751,7 +16752,6 @@ class Component extends DCLogic {
       const wrem = wt ? (wt.left != null ? wt.left : Math.max(0, wt.endsAt - now)) : plan * 1000;
       const wsec = Math.ceil(wrem / 1000);
       v.workTime = this.mmss(wsec);
-      const arm = ex && ex.unit === 'secPerSide' && this.limbOf(ex) === 'arm';
       if (!wt) v.phaseText = ex && ex.unit === 'secPerSide' ? (arm ? 'Начни с левой руки и нажми «Старт»' : 'Начни с левой стороны и нажми «Старт»') : 'Встань в позицию и нажми «Старт»';
       else if (wt.kind === 'switch') v.phaseText = (arm ? 'Смена руки: теперь правая' : 'Смена стороны: теперь правая') + (wt.left != null ? ' · пауза' : '');
       else v.phaseText = (wt.sides === 2 ? (wt.phase === 1 ? (arm ? 'Левая рука · 1 из 2' : 'Левая сторона · 1 из 2') : (arm ? 'Правая рука · 2 из 2' : 'Правая сторона · 2 из 2')) : this.timeWord(ex)) + (wt.left != null ? ' · пауза' : '');
